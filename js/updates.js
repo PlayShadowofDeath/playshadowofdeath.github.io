@@ -8,6 +8,20 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Blood skin &amp; new lobby</h2>
+  <div class="date">November 29, 2026</div>
+  <section id="blood-skin">
+    <h3><span class="icon">&#10070;</span>A new look for the hub</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Blood skin</b>: tick it in Menu Hub &rsaquo; Settings &rsaquo; Hub for a dark red, carved-stone look on the hub and every window opened from it. Untick it to go back to your colour.</li>
+      <li><span class="tag new">NEW</span> <b>New lobby</b> (with the skin on): your character, events, news and a row of tiles showing what to do next, including daily tasks, login streak, Slayer, Reaper task, contract, High Scores, rank progress and voting.</li>
+      <li><span class="tag changed">CHANGED</span> Home tiles fit without scrolling, and pages that scroll now show a scroll bar.</li>
+      <li><span class="tag new">NEW</span> Press <b>Esc</b> to close the Menu Hub.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>High Scores</h2>
   <div class="date">November 28, 2026</div>
 
