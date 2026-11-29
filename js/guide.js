@@ -85,7 +85,7 @@ window.GUIDE_HTML = `
       <li><b>Doubled gathering</b>: a chance that mined ore, chopped logs or caught fish come doubled, and a chance that a kill drop is doubled.</li>
       <li><b>Shop prices and task rewards</b>: cheaper or dearer shops, and bigger or smaller Slayer and Death contract rewards.</li>
       <li><b>Level 99 rewards</b>: an item the moment a skill reaches 99, chosen per skill by the owner. This can be the <b>$50 Bond (Untradeable)</b>: it gives $50 of rank and 50 Credits when claimed, but it can't be traded or sold.</li>
-      <li><b>Trading only with players on the same mode</b> (trades, duels and the Trading Post).</li>
+      <li><b>Trading only with players on the same mode</b> (trades, duels, the Trading Post and picking up items each other drops).</li>
       <li>Its own <b>chat icon and tag</b>, shown before your name in chat and in <code>::yell</code>.</li>
     </ul>
     <p>The mode's card and page in the picker show exactly what it does.</p>
