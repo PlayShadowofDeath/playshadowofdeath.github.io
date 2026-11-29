@@ -1222,8 +1222,51 @@
           <div class="panel-head"><h2>Download &amp; install</h2></div>
           <div class="client-install-body">${window.CLIENT_INSTALL_STEPS()}</div>
         </section>
+        <section class="guide panel realm-panel client-install" aria-labelledby="client-account">
+          <div class="panel-head"><h2 id="client-account">Your account</h2></div>
+          <div class="client-install-body grid">
+            <article class="card">
+              <h3>Create your game account</h3>
+              <p>There’s no game sign-up page. On the game’s login screen, enter a username and password and click Login. Your account is created the first time you log in.</p>
+              <p>Use 12 characters or fewer, including spaces. Only letters, numbers and spaces are allowed. Your name can’t start or end with a space or underscore, or contain “mod”, “admin” or “owner”.</p>
+            </article>
+            <article class="card">
+              <h3>Password and game mode</h3>
+              <p>Remember your password. It’s the only protection for your account, and there’s no email reset.</p>
+              <p>New accounts must choose a game mode before they can move. You can’t change it later.</p>
+            </article>
+            <article class="card">
+              <h3>Saved logins</h3>
+              <p>After your first login, a card with your name appears below the login box. Click it to log in next time. You can save up to four accounts. Click the small X to forget one.</p>
+            </article>
+          </div>
+        </section>
+        <section class="guide panel realm-panel client-install" aria-labelledby="client-forum-account">
+          <div class="panel-head"><h2 id="client-forum-account">Forum account vs game account</h2></div>
+          <div class="client-install-body">
+            <div class="card">
+              <p><strong>These are two separate accounts.</strong> Signing into one doesn’t sign you into the other. You can play without a forum account and use the forums without playing.</p>
+              <p>To link them, log into the game and type <code>::forums</code> in chat. Enter the six-letter code the game shows you in the website’s settings. Once linked, your forum profile shows your levels, rank and “In game now” status.</p>
+            </div>
+          </div>
+        </section>
+        <section class="guide panel realm-panel client-install" aria-labelledby="client-troubleshooting">
+          <div class="panel-head"><h2 id="client-troubleshooting">Troubleshooting</h2></div>
+          <div class="client-install-body">
+            <ul>
+              <li><strong>“Windows protected your PC”</strong> — Click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is new and isn’t from a big company.</li>
+              <li><strong>First launch feels slow</strong> — Antivirus software like AVG may scan the first launch. Wait for the scan to finish.</li>
+              <li><strong>Black screen when you maximise</strong> — Open the launcher’s Settings and turn on “safe graphics”.</li>
+              <li><strong>Can’t connect</strong> — The server may be restarting, which takes about a minute. Check the status in the launcher, then try again.</li>
+              <li><strong>Forgot your password</strong> — There’s no automatic reset. Ask staff.</li>
+              <li><strong>Picked the wrong game mode</strong> — You can’t change it. If you want a different mode, make a new account.</li>
+              <li><strong>Still stuck?</strong> Ask on the forums.</li>
+            </ul>
+          </div>
+        </section>
       </section>`;
   };
+
 
   const routes = [
     [/^\/?$/, views.home],
