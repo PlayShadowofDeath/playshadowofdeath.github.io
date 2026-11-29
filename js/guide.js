@@ -48,7 +48,7 @@ window.GUIDE_HTML = `
         <li>It can't contain <b>mod</b>, <b>admin</b> or <b>owner</b> (so nobody can fake a staff name)</li>
       </ul>
     </div>
-    <p><b>Saved accounts:</b> after your first successful login, a card with your name shows under the login box. Next time just click the card to log in. The small X forgets it. Up to 3 accounts can be saved.</p>
+    <p><b>Saved accounts:</b> after your first successful login, a card with your name shows under the login box. Next time just click the card to log in. The small X forgets it. Up to 4 accounts can be saved.</p>
   </div>
   <div class="card">
     <h3>The Lobby &amp; Welcome window</h3>
