@@ -71,8 +71,9 @@ window.GUIDE_HTML = `
       <tr><td><b>Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>+5% drop rate</td><td>Doing everything yourself (no trading, limited shops)</td></tr>
       <tr><td><b>Hardcore Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>+10% drop rate</td><td>Ironman, with higher stakes</td></tr>
       <tr><td><b>Ultimate Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>&mdash;</td><td>The hardest way to play</td></tr>
+      <tr><td><b>Realistic</b></td><td class="v">1x</td><td class="v">1x</td><td>+30% drop rate, rare drops 7x more often, 15% chance of double drops</td><td>Earning every level, with generous loot (closed economy)</td></tr>
     </table></div>
-    <p>Every mode starts with a starter kit: gear, weapons, runes, arrows and coins (1M, or 100K for Ironmen).</p>
+    <p>Every mode starts with a starter kit: gear, weapons, runes, arrows and coins (1M, 100K for Ironmen, 250K for Realistic).</p>
     <div class="tip"><b>Ironmen:</b> you can't trade, use the Trading Post, gamble or play Blackjack, and you only see the shops Ironmen are allowed to use, plus the two Ironman shops.</div>
     <h3>Special modes</h3>
     <p>The owner can add new game modes at any time, so the picker may show more than the six above. A special mode plays like one of the normal ones (its trading, Grand Exchange and bank rules) but can change things like:</p>
