@@ -79,6 +79,7 @@ window.GUIDE_HTML = `
     <ul>
       <li><b>Rare drops</b> 2x, 5x or 10x more often.</li>
       <li><b>No XP boosts</b>: weekend double XP, vote XP and XP items don't count.</li>
+      <li><b>Weekend XP for that mode only</b>: its own bonus on the weekend days, even when XP boosts are ignored.</li>\n      <li><b>New-account XP bonus</b>: extra XP in a skill while it is still low (set level), so the start is gentler.</li>\n      <li><b>No donator power perks</b>: donator rank XP and drop-rate boosts do not count (donators keep every other perk).</li>\n      <li><b>Doubled gathering</b>: a chance that mined ore, chopped logs or caught fish come doubled, and a chance that a kill drop is doubled.</li>\n      <li><b>Shop prices and task rewards</b>: cheaper or dearer shops, and bigger or smaller Slayer and Death contract rewards.</li>\n      <li><b>Level 99 rewards</b>: an item the moment a skill reaches 99, chosen per skill by the owner.</li>
       <li><b>Trading only with players on the same mode</b> (trades, duels and the Trading Post).</li>
       <li>Its own <b>chat icon and tag</b>, shown before your name in chat and in <code>::yell</code>.</li>
     </ul>
