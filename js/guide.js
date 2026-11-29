@@ -89,6 +89,17 @@ window.GUIDE_HTML = `
       <li>Its own <b>chat icon and tag</b>, shown before your name in chat and in <code>::yell</code>.</li>
     </ul>
     <p>The mode's card and page in the picker show exactly what it does.</p>
+    <h3>Realistic mode</h3>
+    <p>A slow, earned way to play: <b>1x XP</b> in every skill, but friendlier loot. These are the owner's current settings (the owner can change the numbers; the mode's card in the picker always shows the live ones).</p>
+    <div class="tbl"><table>
+      <tr><th>What</th><th>Realistic</th></tr>
+      <tr><td><b>XP</b></td><td>1x combat and skilling. Weekend double XP, vote XP and XP items don't count, but this mode has its own <b>2x XP on the weekend days</b>.</td></tr>
+      <tr><td><b>Drops</b></td><td>+30% drop rate, rare drops 7x more often, a 15% chance a drop is doubled, and a 15% chance mined ore, chopped logs and caught fish come doubled.</td></tr>
+      <tr><td><b>Slayer and Death contracts</b></td><td>150% rewards.</td></tr>
+      <tr><td><b>Start</b></td><td>250,000 coins and a basic kit (iron gear, leather, shortbow, staff of air with runes, Ghostly robes).</td></tr>
+      <tr><td><b>Level 99 reward</b></td><td>Every skill that reaches 99 gives a <b>$50 Bond (Untradeable)</b>: claiming it adds $50 to your donator rank and gives 50 Credits. It can't be traded or sold, and it never gives the drop boost. Four 99s reach Shade ($200); <b>20 of your 99s reach Death rank ($1,000)</b>; all 25 are $1,250 of rank progress.</td></tr>
+    </table></div>
+    <div class="tip"><b>You can:</b> use every donator perk you have unlocked, including the pen, elite Slayer and the Death Zone. <b>You can't:</b> trade, duel, use the Trading Post or pick up dropped items with players on other modes, and donator rank XP and drop-rate boosts don't count here.</div>
     <div class="tip"><b>If a mode is removed:</b> you keep all your items and levels. You'll see "This game mode has been discontinued" and get the picker to choose a new one.</div>
   </div>
 </section>
