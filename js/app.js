@@ -694,7 +694,7 @@
         <p class="muted">Log in to post, add friends and chat.</p>
         ${api.mode === 'demo' ? '<div class="note">Demo mode: log in as <b>Shadow</b> (owner) or <b>Kagemaru</b> (admin), password <b>demo123</b>.</div>' : ''}
         <form id="f" class="form">
-          <label>Email<input id="login" autocomplete="username" required></label>
+          <label>Username or email<input id="login" autocomplete="username" required></label>
           <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
           <button class="btn block">Log in</button>
         </form>

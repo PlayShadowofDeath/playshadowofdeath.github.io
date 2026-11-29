@@ -69,11 +69,23 @@ window.makeSupabaseBackend = (cfg) => {
       return { needsConfirm: false };
     },
     async signIn({ login, password }) {
+      if (!login.includes('@')) { // a username: the server-side function finds the email and signs in
+        const fn = await sb.functions.invoke('login-by-username', { body: { login, password } });
+        if (!fn.error && fn.data && fn.data.access_token) {
+          const set = await sb.auth.setSession({ access_token: fn.data.access_token, refresh_token: fn.data.refresh_token });
+          if (set.error) throw new Error(set.error.message);
+          return loadMe(set.data.session);
+        }
+        // Not deployed yet (or an error): fall back to the old way below, which only knows game-made accounts.
+        let status = 0;
+        try { status = fn.error && fn.error.context ? fn.error.context.status : 0; } catch (e) { status = 0; }
+        if (status === 401) throw new Error('Wrong username or password.');
+      }
       // Game-made accounts (future) log in with their game name.
       const email = login.includes('@') ? login : `${login.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_')}@${GAME_DOMAIN}`;
       const res = await sb.auth.signInWithPassword({ email, password });
       if (res.error) {
-        if (!login.includes('@')) throw new Error('Log in with the email address you signed up with.');
+        if (!login.includes('@')) throw new Error('Wrong username or password. (Or log in with your email address.)');
         throw new Error(res.error.message === 'Invalid login credentials' ? 'Wrong email or password.' : res.error.message);
       }
       return loadMe(res.data.session);
