@@ -150,6 +150,10 @@ window.makeSupabaseBackend = (cfg) => {
     async ownerDoc(key) {
       return ok(await sb.from('owner_docs').select('html, updated_at').eq('key', key).maybeSingle());
     },
+    // The owner's Feature Tests marks (supabase/owner-testrun.sql lets only the owner write this one row).
+    async saveOwnerDoc(key, html) {
+      return ok(await sb.from('owner_docs').upsert({ key, html, updated_at: new Date().toISOString() }));
+    },
 
     async touch() { if (me) await sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', uid()); },
 

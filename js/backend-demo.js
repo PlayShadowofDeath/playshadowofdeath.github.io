@@ -286,7 +286,10 @@ window.makeDemoBackend = () => {
     },
     async serverStatus() { return { online: true, players: 3, uptime_min: 754, updated_at: now() }; },
     // Demo mode has no owner patch notes: they only live in the real database.
+    async saveOwnerDoc(key, html) { localStorage.setItem('demo-owner-doc-' + key, html); },
     async ownerDoc(key) {
+      if (me?.role === 'owner' && key === 'feature-tests') return { html: JSON.stringify({ sections: [{ id: 'demo', title: 'Demo section', tag: 'Demo', intro: 'Demo steps.', tests: [{ id: 'demo-1', do: 'Click <b>Works</b>.', should: 'It turns green.' }, { id: 'demo-2', do: 'Click <b>Broken</b>.', should: 'A note box opens.' }] }] }), updated_at: now() };
+      if (me?.role === 'owner' && key === 'feature-test-marks') { const v = localStorage.getItem('demo-owner-doc-' + key); return v ? { html: v, updated_at: now() } : null; }
       if (me?.role !== 'owner' || key !== 'patch-notes') return null;
       return {
         html: `<div class="update"><h2>Demo patch notes</h2>

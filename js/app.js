@@ -105,7 +105,7 @@
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
       ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
-    if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/]);
+    if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
       + `<a href="#/play" class="play${path === '/play' ? ' on' : ''}">Play now</a>`;
     const box = document.getElementById('userbox');
@@ -1130,6 +1130,97 @@
     window.PatchBook.render($('#pb-root', view), doc.html);
   };
 
+  // Owner-only Feature Tests (#/tests): the checklist of new things to try in the game. The steps live in the database
+  // (owner_docs 'feature-tests', pushed from the owner's PC by push-test-checklist.sh) and the owner's marks and notes are
+  // saved there too ('feature-test-marks'), so Claude can read them when asked (read-test-marks.sh).
+  views.tests = async () => {
+    setTitle('Feature Tests');
+    if (!S.me) return needLogin();
+    if (S.me.role !== 'owner') return notFound();
+    let def = null, saved = null;
+    try { def = await api.ownerDoc('feature-tests'); saved = await api.ownerDoc('feature-test-marks'); }
+    catch (e) { console.warn('feature tests:', e); }
+    view.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a> › Feature tests</div>
+      <div class="guide ftests">
+        <header class="g-hero"><h1>Feature Tests</h1>
+          <p>Private: only the owner account can see this page. Mark each step <b>Works</b>, <b>Partly</b> or <b>Broken</b>. Your marks save by themselves, and Claude can read them when you ask.</p></header>
+        <div id="ft-root"></div></div>`;
+    const root = $('#ft-root', view);
+    if (!def) { root.innerHTML = '<div class="panel pad center muted">No checklist on the server yet. Run <code>push-test-checklist.sh</code> on your PC.</div>'; return; }
+    let data; try { data = JSON.parse(def.html); } catch (e) { root.innerHTML = '<div class="panel pad center muted">The checklist could not be read.</div>'; return; }
+    const KEY = 'sod-feature-tests-marks';
+    let st = { marks: {}, notes: {}, prio: {} };
+    try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
+    let total = 0;
+    root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
+      <button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear marks</button></div>`
+      + data.sections.map((s) => `<section class="ft-sec"><h2>${esc(s.title)} <small>${esc(s.tag || '')}</small></h2><p class="muted">${esc(s.intro || '')}</p><ol class="ft-tests">`
+        + s.tests.map((t) => { total++; return `<li class="ft-test" data-id="${esc(t.id)}"><div class="ft-do">${t.do}</div>
+          <div class="ft-marks"><button type="button" class="ft-mark ok">&#10003; Works</button><button type="button" class="ft-mark part">~ Partly</button><button type="button" class="ft-mark bad">&#10007; Broken</button></div>
+          <div class="ft-should">${t.should}</div>
+          <div class="ft-extra"><textarea placeholder="What happened? What did you see or press?" aria-label="What happened"></textarea>
+          <select aria-label="Priority"><option value="">Priority...</option><option>High</option><option>Medium</option><option>Low</option></select></div></li>`; }).join('')
+        + '</ol></section>').join('');
+    const status = $('.ft-status', root);
+    let timer = null;
+    const persist = () => {
+      const text = JSON.stringify(st);
+      try { localStorage.setItem(KEY, text); } catch (e) { /* private window */ }
+      clearTimeout(timer);
+      status.textContent = 'Saving...';
+      timer = setTimeout(async () => {
+        try { await api.saveOwnerDoc('feature-test-marks', text); status.textContent = 'Saved to the server'; }
+        catch (e) { status.textContent = 'Saved in this browser only (run owner-testrun.sql in Supabase to save to the server)'; }
+      }, 700);
+    };
+    const refresh = () => {
+      let ok = 0, part = 0, bad = 0;
+      $$('.ft-test', root).forEach((li) => {
+        const id = li.dataset.id, m = st.marks[id];
+        li.dataset.state = m || '';
+        if (m === 'ok') ok++; else if (m === 'part') part++; else if (m === 'bad') bad++;
+        const ta = $('textarea', li), sel = $('select', li);
+        if (document.activeElement !== ta) ta.value = st.notes[id] || '';
+        sel.value = st.prio[id] || '';
+      });
+      $('.ft-counts', root).innerHTML = `<b>${ok}</b> work · <b>${part}</b> partly · <b>${bad}</b> broken · <b>${total - ok - part - bad}</b> left`;
+      $('.ft-bar .g', root).style.width = (ok / total * 100) + '%';
+      $('.ft-bar .r', root).style.width = ((part + bad) / total * 100) + '%';
+    };
+    const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+    root.addEventListener('click', async (e) => {
+      const mk = e.target.closest('.ft-mark');
+      if (mk) {
+        const li = mk.closest('.ft-test'), id = li.dataset.id, want = mk.classList.contains('ok') ? 'ok' : mk.classList.contains('part') ? 'part' : 'bad';
+        if (st.marks[id] === want) delete st.marks[id]; else st.marks[id] = want;
+        persist(); refresh(); return;
+      }
+      const act = e.target.closest('[data-act]')?.dataset.act;
+      if (act === 'clear') {
+        if (!confirm('Clear every mark and note?')) return;
+        st = { marks: {}, notes: {}, prio: {} }; persist(); refresh();
+      } else if (act === 'copy') {
+        const lines = ['FEATURE TESTS REPORT'];
+        data.sections.forEach((s) => s.tests.forEach((t) => {
+          const m = st.marks[t.id]; if (m !== 'bad' && m !== 'part') return;
+          lines.push('', `[${m === 'bad' ? 'BROKEN' : 'PARTLY'}] ${s.title}: ${strip(t.do)}`, `  Should: ${strip(t.should)}`,
+            `  What happened: ${(st.notes[t.id] || '(no note)').trim()}`, `  Priority: ${st.prio[t.id] || 'not set'}`);
+        }));
+        if (lines.length === 1) lines.push('', 'Nothing marked Partly or Broken.');
+        try { await navigator.clipboard.writeText(lines.join('\n')); toast('Report copied'); } catch (err) { prompt('Copy this report:', lines.join('\n')); }
+      }
+    });
+    root.addEventListener('input', (e) => {
+      const li = e.target.closest('.ft-test'); if (!li) return;
+      if (e.target.tagName === 'TEXTAREA') st.notes[li.dataset.id] = e.target.value;
+      if (e.target.tagName === 'SELECT') st.prio[li.dataset.id] = e.target.value;
+      persist();
+    });
+    refresh();
+    status.textContent = saved ? 'Loaded from the server' : '';
+  };
+
   // ---------- High Scores ----------
   // Filled by the game server every minute (supabase/highscores.sql). Tabs per game mode, Overall + 25 skills,
   // and a player card with every skill (click a name, or look someone up).
@@ -1317,6 +1408,7 @@
     [/^\/donate(?:\/([\w-]+))?$/, views.donate],
     [/^\/updates$/, views.updates],
     [/^\/patches$/, views.patches],
+    [/^\/tests$/, views.tests],
     [/^\/highscores(?:\/([\w-]+)(?:\/(\w+)(?:\/(\d+))?)?)?$/, views.highscores],
   ];
   let routeToken = 0;
