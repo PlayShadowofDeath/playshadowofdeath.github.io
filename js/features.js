@@ -130,6 +130,21 @@
     return `<section class="feat" id="${s.id}"><h2>${s.title}</h2><p class="feat-lead">${s.lead}</p>${pts}${cards}${pics ? `<div class="feat-pics">${pics}</div>` : ''}</section>`;
   }).join('');
 
+
+  // Click a picture to see it big; click anywhere or press Esc to close.
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest && e.target.closest('.features .feat-pic img');
+    if (!img) return;
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt || ''}"><span>${img.alt || ''} &mdash; click or press Esc to close</span>`;
+    const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (k) => { if (k.key === 'Escape') close(); };
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(box);
+  });
+
   window.FEATURES_TOC = toc;
   window.FEATURES_HTML = html;
 })();
