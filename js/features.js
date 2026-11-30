@@ -40,10 +40,12 @@
       lead: 'Every hotbar key can be changed to any key, key combination or mouse button.',
       points: [
         'Bind a slot to Alt + a number, to the middle mouse button, to a side button, or to anything you like.',
-        'Three presets saved on your account. Each computer picks its own, so your PC and your laptop can have different keys.',
+        '<b>Presets:</b> a preset is a full set of your keys. You get three, saved on your account, so they follow you to any computer.',
+        'Each computer uses the preset you picked on it. Put your Mac on one preset and your Windows PC on another, and each keeps its own keys.',
+        '<b>Rename them:</b> click Rename and call a preset anything: Mac, Windows, Bob&rsquo;s PC. (A name is remembered on the computer you renamed it on.)',
         'A key that is already used tells you what uses it. One button puts everything back to factory.',
       ],
-      images: [],
+      images: [['keybinds.png', 'The Keybinds window']],
     },
     {
       id: 'f-deathzone', title: 'The Death Zone and Death\'s Contracts',
@@ -59,9 +61,10 @@
       id: 'f-modes', title: 'Pick how you play: game modes',
       lead: 'Easy to Ultimate Ironman, each with its own XP rate and drop bonus.',
       points: [
-        'Easy, Normal, Hard, Ironman, Hardcore Ironman and Ultimate Ironman, plus Realistic mode.',
-        'Higher risk means better drop bonuses and a place on the mode leaderboard.',
-        'Choose when you make your character and see exactly what each mode means.',
+        'Easy, Normal, Hard, Ironman, Hardcore Ironman and Ultimate Ironman, plus <b>Realistic</b> mode.',
+        'Higher risk means better drop bonuses. You choose when you make your character, and the picker shows exactly what each mode means.',
+        '<b>Realistic mode:</b> a slow, earned way to play with 1x XP in every skill, but generous loot: +30% drop rate, rare drops 7x more often and a 15% chance of double drops. It has its own 2x XP on weekends and a closed economy (you trade only with other Realistic players).',
+        '<b>Earn Death rank by playing:</b> in Realistic mode every skill you take to 99 gives a $50 Bond. Four 99s reach Shade, <b>20 of your 99s reach Death rank</b>, and all 25 give $1,250 of rank progress.',
       ],
       images: [['game-modes.png', 'The game modes table']],
     },
@@ -70,7 +73,7 @@
       lead: 'Nine ranks from Lost Soul to Oblivion, with perks you can read before you spend anything.',
       points: [
         'Every rank and every perk is listed in the Donation guide, in the game and on the Donate page.',
-        'Bonds let you get ranks in game, without paying real money.',
+        'Bonds let you get ranks in game, without paying real money. They drop from bosses, raids and events, and you earn them from milestones: your first 99, total level 2,000, <b>all 99s</b> and the Completionist cape.',
         'Rank icons show beside your name in chat.',
       ],
       images: [['donation-guide.png', 'The Donation guide']],
