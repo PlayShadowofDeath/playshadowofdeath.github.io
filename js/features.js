@@ -33,7 +33,7 @@
         '<b>Fight Mode:</b> one button and plain 1&ndash;9 use prayers and spells while Shift + 1&ndash;9 use items. Chat still works.',
         'Drag slots to swap them. Move and resize each bar however you like.',
       ],
-      images: [['hotbars.png', 'The Prayer and Spell Hotbar']],
+      images: [['hotbar-combat.png', 'The Combat Hotbar (items)'], ['hotbars.png', 'The Prayer and Spell Hotbar']],
     },
     {
       id: 'f-keys', title: 'Keybinds you control',
