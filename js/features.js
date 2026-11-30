@@ -22,7 +22,7 @@
         'Your own Home Shop and the Player Owned Shops board are in the same place.',
         'The Money Guide, Trading Post and prices are one click away too.',
       ],
-      images: [['player-shops.png', 'Player Owned Shops']],
+      images: [['hub-shops.webp', 'Shops & Money in the Menu Hub'], ['player-shops.png', 'Player Owned Shops']],
     },
     {
       id: 'f-hotbars', title: 'Hotbars and Fight Mode',
@@ -83,7 +83,7 @@
         'Santa\'s Workshop shop, a snow imp hunt for the Santa outfit, falling snow and a decorated Event Garden.',
         'Double XP and double drops events with a countdown box on screen.',
       ],
-      images: [['christmas.png', 'The Christmas AFK tree at home']],
+      images: [['christmas.webp', 'The Christmas AFK tree and Event Garden']],
     },
     {
       id: 'f-scores', title: 'High Scores and your Profile',
@@ -93,7 +93,7 @@
         'The same scores on the website, updated every minute.',
         'A Profile page with your levels, play time, login streak and boss kills.',
       ],
-      images: [['high-scores.png', 'The High Scores window'], ['profile.png', 'A player Profile']],
+      images: [['high-scores.webp', 'The High Scores window'], ['profile.webp', 'A player Profile']],
     },
     {
       id: 'f-daily', title: 'Daily Tasks and Login Streak',
