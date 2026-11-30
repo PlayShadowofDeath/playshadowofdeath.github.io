@@ -103,7 +103,7 @@
     view.classList.toggle('account-view', /^\/(register|forgot|finish)$/.test(path));
     view.classList.toggle('donation-view', /^\/donate(?:\/|$)/.test(path));
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
-      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/donate', 'Donate', /^\/donate/],
+      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
     if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
@@ -1061,6 +1061,32 @@
     if (section) setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'instant' }), 50);
   };
 
+  // Features: what makes the server different, with pictures of the real menus (text in js/features.js).
+  views.features = async (section) => {
+    setTitle('Features');
+    view.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a> › Features</div>
+      <div class="guide features">
+        <header class="g-hero">
+          <h1>What makes Shadow of Death different</h1>
+          <p>A full Menu Hub, shops from anywhere, hotbars, keybinds you control, and more. This is what you get here that you won't find on other servers.</p>
+        </header>
+        <div class="g-layout">
+          <nav class="toc"><b>Features</b>${window.FEATURES_TOC || ''}</nav>
+          <div class="g-main">${window.FEATURES_HTML || '<p class="muted">This page could not be loaded.</p>'}</div>
+        </div>
+      </div>`;
+    $('.guide', view).addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').startsWith('#/')) return;
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', '#/features/' + id);
+    });
+    if (section) setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'instant' }), 50);
+  };
+
   // New Updates: the big player-facing changes (text in js/updates.js, shown by js/patchbook.js).
   views.updates = async () => {
     setTitle('New Updates');
@@ -1287,6 +1313,7 @@
     [/^\/settings(?:\/(game))?$/, views.settings],
     [/^\/rules$/, views.rules],
     [/^\/guide(?:\/([\w-]+))?$/, views.guide],
+    [/^\/features(?:\/([\w-]+))?$/, views.features],
     [/^\/donate(?:\/([\w-]+))?$/, views.donate],
     [/^\/updates$/, views.updates],
     [/^\/patches$/, views.patches],

@@ -8,6 +8,26 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Hotbars, Fight Mode &amp; Keybinds</h2>
+  <div class="date">November 30, 2026</div>
+  <section id="hotbars">
+    <h3><span class="icon">&#9876;</span>Fast fights</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Combat Hotbar</b>: put food, potions and weapons on nine slots at the bottom of your screen and use them with a key. It shows how many you have left. Turn it on in Settings &rsaquo; Widgets.</li>
+      <li><span class="tag new">NEW</span> <b>Prayer and Spell Hotbar</b>: prayers, curses and spells from every book. A prayer lights up while it is on.</li>
+      <li><span class="tag new">NEW</span> <b>Fight Mode</b>: one button and plain 1&ndash;9 use prayers and spells while Shift + 1&ndash;9 use items. Chat still works.</li>
+      <li><span class="tag new">NEW</span> <b>Keybinds</b> (Settings &rsaquo; Keybinds): change any hotbar key to any key or mouse button, with three presets saved on your account and a reset to factory.</li>
+    </ul>
+  </section>
+  <section id="features-page">
+    <h3><span class="icon">&#11088;</span>Features page</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> A <b>Features</b> page on the website, and Help &rsaquo; Features in the Menu Hub, show what makes Shadow of Death different, with pictures of the real menus.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Christmas event &amp; Change My Look</h2>
   <div class="date">November 29, 2026</div>
   <section id="christmas-event">

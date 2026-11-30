@@ -483,3 +483,14 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .donate .d-table td.d-c { text-align: center; width: 50px; padding: 7px 2px; vertical-align: middle; }
 .donate .d-yes { color: #4cd964; font-weight: 800; }
 .donate .d-no { color: #444; }
+
+/* Features page */
+.features .feat { margin: 0 0 34px; padding-top: 6px; scroll-margin-top: 80px; }
+.features .feat h2 { font-size: 1.5rem; color: var(--gold); margin: 0 0 6px; }
+.features .feat-lead { color: var(--text); font-size: 1.05rem; margin: 0 0 10px; }
+.features .feat ul { margin: 8px 0 14px; padding-left: 22px; }
+.features .feat li { margin: 4px 0; }
+.features .feat-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 10px; }
+.features .feat-pic { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: #000; overflow: hidden; box-shadow: 0 0 18px rgba(200, 20, 30, .25); }
+.features .feat-pic img { display: block; width: 100%; height: auto; }
+.features .feat-pic figcaption { padding: 6px 10px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }

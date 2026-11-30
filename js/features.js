@@ -1,0 +1,135 @@
+// The Features page (#/features): what makes Shadow of Death different, with pictures of the real in-game menus.
+// Pictures live in img/features/. Keep this in step with the game: add a section when a big feature is added.
+(function () {
+  const sections = [
+    {
+      id: 'f-hub', title: 'One Menu Hub for everything',
+      lead: 'Press F1 (or the round gold button) and everything is in one glowing window. No hunting through tabs.',
+      points: [
+        'Home, Teleports, Tasks, Shops &amp; Money, My Account, Donator, Fun &amp; Events, Help and Settings, all in one place.',
+        'A search box finds any tile, teleport, setting or command by name.',
+        'Recent and favourite tiles for the things you use most. Right-click a tile to pin it.',
+        'Pick your own hub colour, or switch on the red Blood skin.',
+        'Turn the round buttons and on-screen boxes you want on or off in Settings &rsaquo; Widgets, and Shift + drag them anywhere on screen.',
+      ],
+      images: [['hub-home.png', 'The Menu Hub home page'], ['hub-teleports.png', 'The Teleports page of the Menu Hub']],
+    },
+    {
+      id: 'f-shop', title: 'Shop from anywhere',
+      lead: 'The Hub\'s shop button lets you open the shops without walking to them. Buy supplies in the middle of a task, a boss trip or a skilling session.',
+      points: [
+        'Open Shops &amp; Money in the Hub and pick a shop: no teleporting, no running back to town.',
+        'Your own Home Shop and the Player Owned Shops board are in the same place.',
+        'The Money Guide, Trading Post and prices are one click away too.',
+      ],
+      images: [['player-shops.png', 'Player Owned Shops']],
+    },
+    {
+      id: 'f-hotbars', title: 'Hotbars and Fight Mode',
+      lead: 'Two optional bars on your screen turn a fight into a few key presses.',
+      points: [
+        '<b>Combat Hotbar:</b> food, potions and weapons. Press a key to eat, drink or wield, and it shows how many you have left.',
+        '<b>Prayer and Spell Hotbar:</b> prayers, curses and spells from every book. Prayers light up while they are on.',
+        '<b>Fight Mode:</b> one button and plain 1&ndash;9 use prayers and spells while Shift + 1&ndash;9 use items. Chat still works.',
+        'Drag slots to swap them. Move and resize each bar however you like.',
+      ],
+      images: [['hotbars.png', 'The Prayer and Spell Hotbar']],
+    },
+    {
+      id: 'f-keys', title: 'Keybinds you control',
+      lead: 'Every hotbar key can be changed to any key, key combination or mouse button.',
+      points: [
+        'Bind a slot to Alt + a number, to the middle mouse button, to a side button, or to anything you like.',
+        'Three presets saved on your account. Each computer picks its own, so your PC and your laptop can have different keys.',
+        'A key that is already used tells you what uses it. One button puts everything back to factory.',
+      ],
+      images: [],
+    },
+    {
+      id: 'f-deathzone', title: 'The Death Zone and Death\'s Contracts',
+      lead: 'A whole zone built for grinding, with contracts, rewards and a way to sell what you kill.',
+      points: [
+        'Pens of monsters to fight, a Sell window for the loot, prestige, and Reaper\'s Mark.',
+        'Death\'s Contracts: take a contract, finish it, claim the reward. A box on screen tracks your current one.',
+        'Everything is reached from the Hub.',
+      ],
+      images: [],
+    },
+    {
+      id: 'f-modes', title: 'Pick how you play: game modes',
+      lead: 'Easy to Ultimate Ironman, each with its own XP rate and drop bonus.',
+      points: [
+        'Easy, Normal, Hard, Ironman, Hardcore Ironman and Ultimate Ironman, plus Realistic mode.',
+        'Higher risk means better drop bonuses and a place on the mode leaderboard.',
+        'Choose when you make your character and see exactly what each mode means.',
+      ],
+      images: [['game-modes.png', 'The game modes table']],
+    },
+    {
+      id: 'f-donor', title: 'Donator ranks and bonds',
+      lead: 'Nine ranks from Lost Soul to Oblivion, with perks you can read before you spend anything.',
+      points: [
+        'Every rank and every perk is listed in the Donation guide, in the game and on the Donate page.',
+        'Bonds let you get ranks in game, without paying real money.',
+        'Rank icons show beside your name in chat.',
+      ],
+      images: [['donation-guide.png', 'The Donation guide']],
+    },
+    {
+      id: 'f-events', title: 'Events that change the world',
+      lead: 'Halloween and Christmas are not just a message in chat: the whole home area changes.',
+      points: [
+        'The home AFK tree changes for each event, with its own drops and its own currency (candy and candy canes).',
+        'Santa\'s Workshop shop, a snow imp hunt for the Santa outfit, falling snow and a decorated Event Garden.',
+        'Double XP and double drops events with a countdown box on screen.',
+      ],
+      images: [['christmas.png', 'The Christmas AFK tree at home']],
+    },
+    {
+      id: 'f-scores', title: 'High Scores and your Profile',
+      lead: 'See where you stand, in the game and on this website.',
+      points: [
+        'A High Scores window in the game with real skill icons, a search box and a page for every player.',
+        'The same scores on the website, updated every minute.',
+        'A Profile page with your levels, play time, login streak and boss kills.',
+      ],
+      images: [['high-scores.png', 'The High Scores window'], ['profile.png', 'A player Profile']],
+    },
+    {
+      id: 'f-daily', title: 'Daily Tasks and Login Streak',
+      lead: 'A reason to log in, and a reward for coming back.',
+      points: [
+        'Daily Tasks with their own rewards, shown in the Hub.',
+        'A Login Streak that keeps count and pays out.',
+        'A welcome page that tells you what changed since you were last on.',
+      ],
+      images: [['welcome.png', 'The welcome page']],
+    },
+    {
+      id: 'f-more', title: 'And more',
+      lead: 'Things you will notice as you play.',
+      cards: [
+        ['Change My Look', 'Change your hair, skin, clothes and colours any time, free, with the full character editor.'],
+        ['Mystery boxes', 'Boxes with their own opening effects when you open them.'],
+        ['Ore Box and Metal Bank', 'Store ores and wood, and bank metals, without filling your bag.'],
+        ['Duo Slayer', 'Take a Slayer task with a partner and keep your own tasks.'],
+        ['Custom items and models', 'Items, NPCs and objects with their own looks, made for this server.'],
+        ['Your Player Info', 'Your levels, streaks, money pouch and play time in one tab.'],
+        ['Bug reports and suggestions', 'Report a bug or send an idea straight from the game. It goes to the owner, and fixes are announced in your Inbox.'],
+        ['The launcher', 'A small program that keeps your game up to date by itself.'],
+      ],
+      images: [['player-info.png', 'The Player Info tab']],
+    },
+  ];
+
+  const toc = sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join('');
+  const html = sections.map((s) => {
+    const pics = (s.images || []).map(([f, alt]) => `<figure class="feat-pic"><img src="img/features/${f}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`).join('');
+    const pts = s.points ? `<ul>${s.points.map((p) => `<li>${p}</li>`).join('')}</ul>` : '';
+    const cards = s.cards ? `<div class="grid">${s.cards.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>` : '';
+    return `<section class="feat" id="${s.id}"><h2>${s.title}</h2><p class="feat-lead">${s.lead}</p>${pts}${cards}${pics ? `<div class="feat-pics">${pics}</div>` : ''}</section>`;
+  }).join('');
+
+  window.FEATURES_TOC = toc;
+  window.FEATURES_HTML = html;
+})();
