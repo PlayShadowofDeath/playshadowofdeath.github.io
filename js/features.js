@@ -66,7 +66,15 @@
         '<b>Realistic mode:</b> a slow, earned way to play with 1x XP in every skill, but generous loot: +30% drop rate, rare drops 7x more often and a 15% chance of double drops. It has its own 2x XP on weekends and a closed economy (you trade only with other Realistic players).',
         '<b>Earn Death rank by playing:</b> in Realistic mode every skill you take to 99 gives a $50 Bond. Four 99s reach Shade, <b>20 of your 99s reach Death rank</b>, and all 25 give $1,250 of rank progress.',
       ],
-      images: [['game-modes.png', 'The game modes table']],
+      extra: '<div class="tbl"><table><tr><th>Mode</th><th>Combat XP</th><th>Skilling XP</th><th>Bonus</th><th>Good for</th></tr>'
+        + '<tr><td><b>Easy</b></td><td class="v">125x</td><td class="v">50x</td><td>&mdash;</td><td>Getting maxed fast and going straight to bossing</td></tr>'
+        + '<tr><td><b>Normal</b></td><td class="v">10x</td><td class="v">10x</td><td>+5% drop rate</td><td>A proper grind that still moves</td></tr>'
+        + '<tr><td><b>Hard</b></td><td class="v">5x</td><td class="v">5x</td><td>+10% drop rate, 5% chance of double drops</td><td>Veterans who want the best loot luck</td></tr>'
+        + '<tr><td><b>Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>+5% drop rate</td><td>Doing everything yourself (no trading, limited shops)</td></tr>'
+        + '<tr><td><b>Hardcore Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>+10% drop rate</td><td>Ironman, with higher stakes</td></tr>'
+        + '<tr><td><b>Ultimate Ironman</b></td><td class="v">25x</td><td class="v">15x</td><td>&mdash;</td><td>The hardest way to play</td></tr>'
+        + '<tr><td><b>Realistic</b></td><td class="v">1x</td><td class="v">1x</td><td>+30% drop rate, rare drops 7x more often, 15% chance of double drops</td><td>Earning every level, with generous loot (closed economy)</td></tr></table></div>',
+      images: [],
     },
     {
       id: 'f-donor', title: 'Donator ranks and bonds',
@@ -129,8 +137,9 @@
   const html = sections.map((s) => {
     const pics = (s.images || []).map(([f, alt]) => `<figure class="feat-pic"><img src="img/features/${f}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`).join('');
     const pts = s.points ? `<ul>${s.points.map((p) => `<li>${p}</li>`).join('')}</ul>` : '';
+    const extra = s.extra || '';
     const cards = s.cards ? `<div class="grid">${s.cards.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>` : '';
-    return `<section class="feat" id="${s.id}"><h2>${s.title}</h2><p class="feat-lead">${s.lead}</p>${pts}${cards}${pics ? `<div class="feat-pics">${pics}</div>` : ''}</section>`;
+    return `<section class="feat" id="${s.id}"><h2>${s.title}</h2><p class="feat-lead">${s.lead}</p>${pts}${extra}${cards}${pics ? `<div class="feat-pics">${pics}</div>` : ''}</section>`;
   }).join('');
 
 
