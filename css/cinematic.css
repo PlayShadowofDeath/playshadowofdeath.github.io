@@ -1714,3 +1714,6 @@ body:has(.donation-view) .topbar {
   .hs-skills a span { display: none; }
   .hs-table :is(th, td) { padding: 8px 10px; }
 }
+
+/* The menu wraps onto a second line when it does not fit (owners have extra tabs), instead of cutting tabs off. */
+.topbar #nav { flex-wrap: wrap; overflow: visible; row-gap: 0; }
