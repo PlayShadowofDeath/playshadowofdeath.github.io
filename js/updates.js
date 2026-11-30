@@ -8,6 +8,28 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Christmas event &amp; Change My Look</h2>
+  <div class="date">November 29, 2026</div>
+  <section id="christmas-event">
+    <h3><span class="icon">&#127876;</span>Christmas is here</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Christmas AFK tree</b>, a big decorated tree: every chop gives <b>candy canes</b>, with the same rare drops as the other AFK trees.</li>
+      <li><span class="tag new">NEW</span> <b>Santa</b> stands on the Home and Death Zone plazas with a <b>candy cane shop</b>: Santa and reindeer hats, snowballs, snowman toppings, crackers and a Mystery box.</li>
+      <li><span class="tag new">NEW</span> <b>Snow imp hunt</b>: find Santa's 10 snow imps around Home and the Death Zone (not in the pens). A counter at the top of the screen tracks them. Catch all 10 for the <b>Santa outfit</b>.</li>
+      <li><span class="tag new">NEW</span> <b>Snow</b> falls over Home and the Death Zone, and the Event Garden is decorated for Christmas.</li>
+    </ul>
+  </section>
+  <section id="change-look">
+    <h3><span class="icon">&#9986;</span>Change your look any time</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Change My Look</b> (Menu Hub &rsaquo; My Account): change your hair, skin, clothes and colours for free whenever you like. Take off all your armour first. Press <kbd>Esc</kbd> to leave without changing.</li>
+      <li><span class="tag changed">CHANGED</span> New accounts now get the full character editor after picking a game mode.</li>
+      <li><span class="tag changed">CHANGED</span> You can save <b>4 accounts</b> on the login screen (was 3).</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Blood skin &amp; new lobby</h2>
   <div class="date">November 29, 2026</div>
   <section id="blood-skin">
