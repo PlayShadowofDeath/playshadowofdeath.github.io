@@ -8,6 +8,26 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Satchel bones, toolkit Wield &amp; Christmas box fix</h2>
+  <div class="date">December 2, 2026</div>
+  <section id="satchel-toolkit">
+    <h3><span class="icon">&#128128;</span>Death Zone gear</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Offer bones from your satchel</b>: use the Death satchel (or bones it holds) on an altar and it offers every bone, from your bag first and then the satchel, for double Prayer XP.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Death satchel menu</b>: Fill is now at the top, with a new Empty option to take everything out with a right-click.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Reaper's toolkit Wield</b>: the toolkit now has a proper Wield option, and Auto-bank, Auto-smelt and Auto-cook do what they say.</li>
+    </ul>
+  </section>
+  <section id="xmas-box-fix">
+    <h3><span class="icon">&#127873;</span>Fixes</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Christmas box opens again</b>: the spin window closed straight after opening. It stays open now.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Shop prices</b>: some weapons, the amulet of glory and Smiddi's shop items now cost more, so they fit the economy.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Hotbars, Fight Mode &amp; Keybinds</h2>
   <div class="date">November 30, 2026</div>
   <section id="hotbars">
