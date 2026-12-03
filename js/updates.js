@@ -8,7 +8,7 @@
 window.UPDATES_HTML = `
 
 <div class="update">
-  <h2>Satchel bones, toolkit Wield &amp; Christmas box fix</h2>
+  <h2>Open all rewards window, satchel bones &amp; fixes</h2>
   <div class="date">December 2, 2026</div>
   <section id="satchel-toolkit">
     <h3><span class="icon">&#128128;</span>Death Zone gear</h3>
@@ -21,6 +21,8 @@ window.UPDATES_HTML = `
   <section id="xmas-box-fix">
     <h3><span class="icon">&#127873;</span>Fixes</h3>
     <ul>
+      <li><span class="tag new">NEW</span> <b>Open all rewards window</b>: Open all on a mystery box now shows everything you got in one window, with pictures, the value of each reward and the total. Rare rewards shine gold.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Buy 1b ticket</b> on the money pouch works now.</li>
       <li><span class="tag fixed">FIXED</span> <b>Christmas box opens again</b>: the spin window closed straight after opening. It stays open now.</li>
       <li><span class="tag changed">CHANGED</span> <b>Shop prices</b>: some weapons, the amulet of glory and Smiddi's shop items now cost more, so they fit the economy.</li>
     </ul>
