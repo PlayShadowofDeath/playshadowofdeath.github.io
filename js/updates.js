@@ -8,6 +8,27 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Realistic Grand Exchange &amp; box rewards in chat</h2>
+  <div class="date">December 5, 2026</div>
+  <section id="realistic-market">
+    <h3><span class="icon">&#128176;</span>Realistic market</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>A Grand Exchange for solo Realistic players</b>: with nobody to trade with, Realistic now has a pretend market. Every tradeable item is for sale and wanted at a fixed price: you buy for 10% more than the guide price, sell for 10% less, and 2% tax comes off sales. No haggling.</li>
+      <li><span class="tag new">NEW</span> <b>Offers take a few minutes</b>: they fill in pieces over 1 to 10 minutes, even while you are logged out. Collect them at the Grand Exchange. Very expensive items have a small buy limit every 4 hours.</li>
+      <li><span class="tag changed">CHANGED</span> Player shops in the Trading Post work exactly as before.</li>
+    </ul>
+  </section>
+  <section id="box-chat-update">
+    <h3><span class="icon">&#127873;</span>Boxes, items &amp; profile</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Box rewards in chat</b>: every mystery box and chest now tells you what you got and what it was worth, not only Open all.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Chaotic weapons and Korasi's sword</b> can now be traded and sold (Chaotic claws are still untradeable).</li>
+      <li><span class="tag new">NEW</span> <b>Game mode on your Profile</b>: your Profile card now shows which game mode you are playing.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Open all rewards window, satchel bones &amp; fixes</h2>
   <div class="date">December 2, 2026</div>
   <section id="satchel-toolkit">
