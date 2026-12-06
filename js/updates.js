@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Cities tab and Old Home</h2>
+  <div class="date">December 6, 2026</div>
+  <section id="cities-tab">
+    <h3><span class="icon">&#127984;</span>Teleports</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Cities tab</b> in the Teleport Manager (T button): Home and the Old Home, with more places to come.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Old Home</b> is now open to everyone: type <code>::oldhome</code> or use the Cities tab.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>HD graphics (optional)</h2>
   <div class="date">December 6, 2026</div>
   <section id="hd-graphics">
