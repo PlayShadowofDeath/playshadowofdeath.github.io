@@ -1328,7 +1328,8 @@
           </article>
           <article class="client-platform client-mac" tabindex="0">
             <h2>Mac</h2>
-            <p class="client-soon">Coming soon</p>
+            <p>HD test version (early test, may show a black screen).</p>
+            <a class="btn client-download" href="download/Shadow-of-Death-HD-TEST-Mac.tar.gz" download="Shadow-of-Death-HD-TEST-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 88 MB</span></a>
           </article>
           <article class="client-platform client-mobile" tabindex="0">
             <h2>Mobile</h2>
