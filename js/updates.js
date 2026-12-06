@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>HD graphics (optional)</h2>
+  <div class="date">December 6, 2026</div>
+  <section id="hd-graphics">
+    <h3><span class="icon">&#127751;</span>HD graphics</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>HD graphics, on or off</b>: type <code>::hd</code> in the chat box, then close and reopen the game. You get a day and night sky with a golden sun and drifting clouds (a star-filled galaxy at night), richer colours, cool blue shadows, and sharper textures. Type <code>::hd</code> again to go back. It is off until you turn it on, and your normal game is unchanged. Needs a decent graphics card; Mac players do not see the HD effects yet.</li>
+      <li><span class="tag new">NEW</span> <b>Shared day and night</b>: in HD everyone sees the same time. It switches between day and night (10 minutes each by default; the owner can change both lengths), with a soft dusk or dawn glow and a chat warning one minute and ten seconds before. A small sun/moon badge near the minimap shows it; its rim empties as the phase runs out and hovering it shows the exact time left. Shift + drag moves it.</li>
+      <li><span class="tag new">NEW</span> <b>Options tab buttons</b>: <b>View</b> turns the free camera (::view) on or off, and <b>Time</b> picks Auto (the shared clock), always Day or always Night (the Menu Hub > Settings > Widgets tiles Always Day and Always Night do the same; both off = Auto). Your choice is remembered.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Realistic Grand Exchange &amp; box rewards in chat</h2>
   <div class="date">December 5, 2026</div>
   <section id="realistic-market">
