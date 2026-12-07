@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Home lighting &amp; floors</h2>
+  <div class="date">December 6, 2026</div>
+  <section id="home-lighting">
+    <h3><span class="icon">&#9728;</span>HD lighting</h3>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> HD daytime and night lighting is softer at <b>Shadow Home, the Pens and the Death Zone</b>: no more washed-out white, and night lamps glow a warmer orange.</li>
+      <li><span class="tag new">NEW</span> New stone floor tiles in the halls and darker paths between them at Home and the Pens.</li>
+      <li><span class="tag fixed">FIXED</span> Clicking some floor tiles no longer shows a Look-at menu: you just walk.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Pens for everyone &amp; Elite Slayer button</h2>
   <div class="date">December 6, 2026</div>
   <section id="pens-everyone">
