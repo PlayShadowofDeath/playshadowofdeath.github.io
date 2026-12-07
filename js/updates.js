@@ -16,6 +16,7 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> <b>Pens area</b>: a new place, open to <b>everyone</b>, with the same five monster pens, the <b>Death's Contracts</b> board and the <b>Elite Slayer Master</b>. Get there from the Menu Hub (Teleports tab, <b>Pens Area</b>), the Teleport Manager (Minigames) or the portal at home. The Death Zone stays Death rank only.</li>
       <li><span class="tag new">NEW</span> Take a contract and fill a pen (or get an Elite task and fill a pen) exactly like the Death Zone. Rewards here are <b>about half</b>: monster drops, contract coins, boxes and Elite points. The Death Zone pays full.</li>
       <li><span class="tag new">NEW</span> <b>Elite Slayer</b> button in the Menu Hub next to Slayer Task (Home and Tasks tabs). Needs 99 Slayer.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Home map is now a real map</b>: the map (world map button at Home, the Death Zone and the Pens area) now shows the actual ground, with the real floors, walls and doors, trees, stalls, portals and water drawn where they really stand, so it follows the island (and anything built in Edit Mode). Names, your flashing dot, other players, click to walk and resize all work as before. The Pens area now has its own map too.</li>
       <li><span class="tag fixed">FIXED</span> You can now scroll the <b>Keybinds</b> window (mouse wheel and the scroll bar).</li>
     </ul>
   </section>
