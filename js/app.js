@@ -1328,8 +1328,8 @@
           </article>
           <article class="client-platform client-mac" tabindex="0">
             <h2>Mac</h2>
-            <p>HD test version, same client as Windows with the HD on/off switch (type <code>::hd</code> in game). Early test: may show a black screen.</p>
-            <a class="btn client-download" href="download/Shadow-of-Death-HD-TEST-Mac.tar.gz" download="Shadow-of-Death-HD-TEST-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 88 MB</span></a>
+            <p><b>NEW build, December 7:</b> fixes the login crash that gave a black screen. Same client as Windows with the HD on/off switch (type <code>::hd</code> in game). On a Mac the full HD effects can't run yet, so it uses the basic graphics. Already downloaded the old one? Delete it and download this one again.</p>
+            <a class="btn client-download" href="download/Shadow-of-Death-HD-TEST-Mac.tar.gz?v=20261207" download="Shadow-of-Death-HD-TEST-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 88 MB</span></a>
           </article>
           <article class="client-platform client-mobile" tabindex="0">
             <h2>Mobile</h2>
