@@ -8,6 +8,20 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Pens for everyone &amp; Elite Slayer button</h2>
+  <div class="date">December 6, 2026</div>
+  <section id="pens-everyone">
+    <h3><span class="icon">&#9876;</span>Pens area</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Pens area</b>: a new place, open to <b>everyone</b>, with the same five monster pens, the <b>Death's Contracts</b> board and the <b>Elite Slayer Master</b>. Get there from the Menu Hub (Teleports tab, <b>Pens Area</b>), the Teleport Manager (Minigames) or the portal at home. The Death Zone stays Death rank only.</li>
+      <li><span class="tag new">NEW</span> Take a contract and fill a pen (or get an Elite task and fill a pen) exactly like the Death Zone. Rewards here are <b>about half</b>: monster drops, contract coins, boxes and Elite points. The Death Zone pays full.</li>
+      <li><span class="tag new">NEW</span> <b>Elite Slayer</b> button in the Menu Hub next to Slayer Task (Home and Tasks tabs). Needs 99 Slayer.</li>
+      <li><span class="tag fixed">FIXED</span> You can now scroll the <b>Keybinds</b> window (mouse wheel and the scroll bar).</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Cities tab and Old Home</h2>
   <div class="date">December 6, 2026</div>
   <section id="cities-tab">

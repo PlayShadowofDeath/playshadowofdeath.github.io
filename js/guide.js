@@ -177,6 +177,8 @@ window.GUIDE_HTML = `
       <p>Three random tasks every day: kill bosses, a certain boss, monsters, slayer kills, slayer tasks or raids. Resets at midnight. See <a href="#daily">Daily tasks</a>.</p></div>
     <div class="card"><h3>Slayer Task <span class="how">::slayertask</span></h3>
       <p>Your task, who gave it, kills left and a progress bar. Shows the exact coins and points it will pay, plus box chances. <b>Teleport to task</b> button, and your streak and points at the bottom.</p></div>
+    <div class="card"><h3>Pens area <span class="how">::pensarea / Hub, Teleports</span></h3>
+      <p>Open to everyone. Same five monster pens as the Death Zone, a Death's Contracts board and the <b>Elite Slayer Master</b> (99 Slayer). Take a contract or Elite task, then fill a pen: only you can fight those monsters for 30 minutes. Rewards here are about half of the Death Zone's. <b>Elite Slayer</b> (<code>::eliteslayer</code>) is also a button in the Menu Hub next to Slayer Task.</p></div>
     <div class="card"><h3>Reaper Task <span class="how">::reapertask</span></h3>
       <p>Your boss task from Death: progress, kills left, the Reaper points it pays, a <b>Teleport to task</b> button, your Reaper keys, chests opened and everything the Reaper chest has given you.</p></div>
     <div class="card"><h3>Skilling Contracts <span class="how">::contracts</span></h3>
