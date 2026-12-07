@@ -1328,7 +1328,7 @@
           </article>
           <article class="client-platform client-mac" tabindex="0">
             <h2>Mac</h2>
-            <p>HD test version (early test, may show a black screen).</p>
+            <p>HD test version, same client as Windows with the HD on/off switch (type <code>::hd</code> in game). Early test: may show a black screen.</p>
             <a class="btn client-download" href="download/Shadow-of-Death-HD-TEST-Mac.tar.gz" download="Shadow-of-Death-HD-TEST-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 88 MB</span></a>
           </article>
           <article class="client-platform client-mobile" tabindex="0">
