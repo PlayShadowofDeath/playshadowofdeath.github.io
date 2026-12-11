@@ -353,7 +353,7 @@ window.GUIDE_HTML = `
       <tr><td><b>Smithing</b></td><td>Smelt and smith the bars you mined. The <a href="#smithing">smithing corner</a> at home uses ore and bars straight from your Metal Bank.</td><td>Rune bar 350K</td></tr>
       <tr><td><b>Fishing</b></td><td>Barbarian, Draynor or <b>Catherby</b> (best) via <code>::skilling</code>.</td><td>Rocktails 50K raw / 70K cooked, mantas 35K / 50K</td></tr>
       <tr><td><b>Cooking</b></td><td>Cook your catch on a range.</td><td>Cooked fish sell for more than raw</td></tr>
-      <tr><td><b>Herblore</b></td><td>Clean herbs and make potions.</td><td>Torstol 120K, snapdragon 70K, ranarr 50K (clean)</td></tr>
+      <tr><td><b>Herblore</b></td><td>Clean herbs and make potions. Sanfew serum takes three steps: unicorn horn dust on a super restore (Mixture - step 1), then snake weed (step 2), then nail beast nails.</td><td>Torstol 120K, snapdragon 70K, ranarr 50K (clean)</td></tr>
       <tr><td><b>Crafting</b></td><td>Cut gems and make jewellery and armour.</td><td>Cut dragonstone 120K</td></tr>
       <tr><td><b>Fletching</b></td><td>Cut logs into bows and arrows.</td><td>Contracts pay for fletched items</td></tr>
       <tr><td><b>Thieving</b></td><td>Ardougne market stalls (Teleport Manager &gt; Skilling).</td><td>Coins and stall items</td></tr>

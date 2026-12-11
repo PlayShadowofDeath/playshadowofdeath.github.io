@@ -8,6 +8,20 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Herblore fixes</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="herblore-fixes">
+    <h3><span class="icon">&#9879;</span>Herblore and potions</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Combat potions</b> and <b>Magic essence</b> you make can now be drunk. The Magic essence flask and Hunter flask (1) work too.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Sanfew serum</b> is made the proper way: Mixture - step 1, then snake weed for Mixture - step 2, then nail beast nails. The doses carry through each step.</li>
+      <li><span class="tag fixed">FIXED</span> The <b>Ranging flask</b> gives the same boost as the Ranging potion.</li>
+      <li><span class="tag fixed">FIXED</span> Attack potion needs Herblore 3; Crafting potion needs 42 and gives 95 xp.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Play on your phone</h2>
   <!-- updated: December 11, 2026 -->
   <!-- launcher: Shadow of Death is now on iPhone, iPad and Android - same server, same account. -->
