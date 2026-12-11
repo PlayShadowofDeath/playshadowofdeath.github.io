@@ -18,7 +18,11 @@ window.UPDATES_HTML = `
       <li><span class="tag fixed">FIXED</span> The <b>Ranging flask</b> gives the same boost as the Ranging potion.</li>
       <li><span class="tag fixed">FIXED</span> Attack potion needs Herblore 3; Crafting potion needs 42 and gives 95 xp.</li>
       <li><span class="tag changed">CHANGED</span> <b>Unfinished potions</b> need the herb's Herblore level, like the real game (guam 3, ranarr 30, snapdragon 63, torstol 78 and so on). The full list is in the Player Guide.</li>
-      <li><span class="tag fixed">FIXED</span> <b>Potion flasks</b>: use any potion on an empty potion flask, or on a flask of the same potion, to pour it in. Works for every potion that has a flask.</li>\n      <li><span class="tag fixed">FIXED</span> 15 swamp tar and one herb make <b>15 tars</b>. Cleaning grimy fellstalk needs Herblore 91.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Potion flasks</b>: use any potion on an empty potion flask, or on a flask of the same potion, to pour it in. Works for every potion that has a flask.</li>
+      <li><span class="tag fixed">FIXED</span> 15 swamp tar and one herb make <b>15 tars</b>. Cleaning grimy fellstalk needs Herblore 91.</li>
+      <li><span class="tag new">NEW</span> <b>Every Herblore ingredient can be bought</b>: the Herblore Shop has all the secondaries, and the new <b>Herb Shop</b> sells every grimy herb, vials, a pestle and mortar, swamp tar and coconut milk. Both are in ::shops, Skilling tab.</li>
+      <li><span class="tag fixed">FIXED</span> The Crafting potion is made with Frog spawn, and the Herblore Shop sells Blamish snail slime (it was selling the finished oil).</li>
+
     </ul>
   </section>
 </div>
