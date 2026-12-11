@@ -18,6 +18,8 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> Big tab buttons down the right side with the game's own pictures, an <b>Esc</b> button that closes windows, a phone keyboard button, and buttons to hide the chat or the hotbars. The top buttons fold away, and hide on their own when the bank or Menu Hub is open.</li>
       <li><span class="tag new">NEW</span> Your combat and prayer/spell hotbars work by touch. The <b>+</b> button lets you add prayers and spells, move the hotbars and move the round buttons (Hub, T and the rest), and &#8634; puts them all back.</li>
       <li><span class="tag new">NEW</span> The bank fills the phone screen, small buttons are easier to hit, and the side panels sit low so the minimap stays clear.</li>
+      <li><span class="tag new">NEW</span> A loading bar while the game downloads, and a banner that tells you when a newer version is ready (tap it to reload).</li>
+      <li><span class="tag fixed">FIXED</span> The big tab buttons on the right now open the right tab every time, and tapping a hotbar no longer pops up the phone keyboard.</li>
       <li><span class="tag changed">CHANGED</span> It's new: some phones stutter for a moment now and then. Close the app fully and reopen it to get the newest version. Found a bug? Use the round <b>!</b> button.</li>
     </ul>
   </section>

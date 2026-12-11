@@ -408,7 +408,9 @@ main.home-view, main.donation-view {
   font: 800 1.4rem/1.15 var(--cinematic-lettering);
 }
 .client-platform p { margin: 0; color: #e0c7c8; }
-.client-mobile { grid-column: 1 / -1; justify-self: center; width: min(100%, 363px); }
+.client-mobile { grid-column: 1 / -1; justify-self: center; width: min(100%, 520px); }
+.client-mobile-steps { margin: 4px 0 0; padding-left: 1.3em; text-align: left; color: #e0c7c8; font-size: .9rem; line-height: 1.45; }
+.client-mobile-steps b { color: #ffe1c6; }
 .client-download.btn { display: grid; gap: 2px; padding: 8px 13px; font-size: .82rem; }
 .client-download span { font-size: .73rem; letter-spacing: normal; text-transform: none; }
 .client-platform .client-smartscreen { max-width: 32ch; font-size: .82rem; line-height: 1.4; color: #cbb0b9; }

@@ -1333,7 +1333,14 @@
           </article>
           <article class="client-platform client-mobile" tabindex="0">
             <h2>Mobile</h2>
-            <p class="client-soon">Coming soon</p>
+            <p><b>NEW:</b> play on your iPhone, iPad or Android phone. Same server, same account. Open this on your phone and tap the button below.</p>
+            <a class="btn client-download" href="http://shadowofdeath.duckdns.org:43602" target="_blank" rel="noopener">Play on your phone <span>opens in your browser</span></a>
+            <ol class="client-mobile-steps">
+              <li>Tap the button above on your phone (Safari on iPhone and iPad, Chrome on Android).</li>
+              <li><b>Put it on your home screen.</b> iPhone and iPad: tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>. Android: tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</li>
+              <li>Open <b>Shadow of Death</b> from your home screen and turn the phone sideways. The first start takes a moment while the game downloads.</li>
+            </ol>
+            <p class="client-smartscreen">It is new, so expect a few rough edges. Found a bug? Use the round <b>!</b> button in game. Full help: Player Guide, chapter 1.</p>
           </article>
         </div>
         <section class="guide panel realm-panel client-install">
