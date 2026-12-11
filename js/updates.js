@@ -9,6 +9,8 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>Play on your phone</h2>
+  <!-- updated: December 11, 2026 -->
+  <!-- launcher: Shadow of Death is now on iPhone, iPad and Android - same server, same account. -->
   <div class="date">December 11, 2026</div>
   <section id="phone-version">
     <h3><span class="icon">&#128241;</span>Phone version</h3>
@@ -70,6 +72,7 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>HD graphics (optional)</h2>
+  <!-- launcher: Turn on HD for glowing lights, better shadows and a brand new look. -->
   <div class="date">December 6, 2026</div>
   <section id="hd-graphics">
     <h3><span class="icon">&#127751;</span>HD graphics</h3>
@@ -83,6 +86,7 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>Realistic Grand Exchange &amp; box rewards in chat</h2>
+  <!-- launcher: A living Grand Exchange for Realistic mode, and your box rewards show in chat. -->
   <div class="date">December 5, 2026</div>
   <section id="realistic-market">
     <h3><span class="icon">&#128176;</span>Realistic market</h3>
@@ -126,6 +130,7 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>Hotbars, Fight Mode &amp; Keybinds</h2>
+  <!-- launcher: Combat and prayer hotbars, Fight Mode and your own key binds. -->
   <div class="date">November 30, 2026</div>
   <section id="hotbars">
     <h3><span class="icon">&#9876;</span>Fast fights</h3>
@@ -146,6 +151,7 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>Christmas event &amp; Change My Look</h2>
+  <!-- launcher: The Christmas event is here, and you can now change your look any time. -->
   <div class="date">November 29, 2026</div>
   <section id="christmas-event">
     <h3><span class="icon">&#127876;</span>Christmas is here</h3>
@@ -475,6 +481,7 @@ window.UPDATES_HTML = `
 
 <div class="update">
   <h2>The Death Zone</h2>
+  <!-- launcher: Enter the Death Zone: fight, survive and earn big rewards. -->
   <div class="date">November 21, 2026</div>
 
   <section id="death-zone">
