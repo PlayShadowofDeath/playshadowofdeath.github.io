@@ -48,6 +48,7 @@ window.GUIDE_HTML = `
     </ol>
     <h4>Controls</h4>
     <ul>
+      <li><b>Sound</b> starts after your first tap (phones need a tap before they play sound). On iPhone, turn the volume up; if it is still quiet, check the game's own volume sliders.</li>
       <li><b>Tap</b> = click. <b>Hold your finger still</b> for half a second = right-click menu (the rows are extra tall on phones).</li>
       <li><b>Drag one finger</b> on the world to turn the camera. Drag items in the inventory or bank to move them.</li>
       <li><b>Pinch</b> or <b>slide two fingers</b> to zoom. In windows and lists, drag to scroll.</li>
