@@ -38,6 +38,38 @@ window.GUIDE_HTML = `
     <h3>Download &amp; install</h3>
     ${window.CLIENT_INSTALL_STEPS(true)}
   </div>
+  <div class="card" id="phone">
+    <h3>Playing on your phone (new)</h3>
+    <p>There's also a phone version. It's the same game, the same server and the same accounts, so you can log in with your normal name and password. It's new, so expect a few rough edges and send a bug report (the round <span class="btn-ico">!</span> button) if something's off.</p>
+    <ol class="steps">
+      <li>On your phone, open <b>Safari</b> (iPhone) or <b>Chrome</b> (Android) and go to <b>http://shadowofdeath.duckdns.org:43602</b></li>
+      <li>Add it to your home screen. On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>. On Android: tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</li>
+      <li>Open <b>Shadow of Death</b> from your home screen and turn the phone sideways. The first start takes a little while because it downloads the game.</li>
+    </ol>
+    <h4>Controls</h4>
+    <ul>
+      <li><b>Tap</b> = click. <b>Hold your finger still</b> for half a second = right-click menu (the rows are extra tall on phones).</li>
+      <li><b>Drag one finger</b> on the world to turn the camera. Drag items in the inventory or bank to move them.</li>
+      <li><b>Pinch</b> or <b>slide two fingers</b> to zoom. In windows and lists, drag to scroll.</li>
+      <li>The big buttons down the right side open your tabs (inventory, stats, prayer and the rest).</li>
+    </ul>
+    <h4>The buttons along the top</h4>
+    <table>
+      <tr><td><b>&#8249;</b></td><td>Fold the top buttons away (tap again to bring them back)</td></tr>
+      <tr><td><b>100%</b></td><td>Game size: smaller text and windows or bigger</td></tr>
+      <tr><td><b>&#x26F6;</b></td><td>Full screen (Android)</td></tr>
+      <tr><td><b>Esc</b></td><td>Closes the open window (graphics, bank and so on)</td></tr>
+      <tr><td><b>&#9000;</b></td><td>Opens the phone keyboard for chatting</td></tr>
+      <tr><td><b>GPU / CPU</b></td><td>Drawing mode. GPU is faster; try CPU if the screen goes black</td></tr>
+      <tr><td><b>Chat</b></td><td>Hide or show the chat box</td></tr>
+      <tr><td><b>Bars</b></td><td>Hide or show the combat and prayer/spell hotbars</td></tr>
+      <tr><td><b>+</b></td><td>Set-up mode: tap a prayer or spell to add it to a hotbar, tap a hotbar slot to empty it, drag a hotbar or a round button (Hub, T and the rest) to move it</td></tr>
+      <tr><td><b>&#8634;</b></td><td>Shows while <b>+</b> is on: puts the round buttons and hotbars back where they started</td></tr>
+    </table>
+    <p>When a window like the bank or the Menu Hub is open, only <b>Esc</b> and the keyboard stay on screen, and the hotbars step aside.</p>
+    <div class="tip"><b>Getting the latest version:</b> close the app fully and open it again.</div>
+    <div class="warn"><b>Good to know:</b> the phone version needs a fairly new phone. Some phones stutter or freeze for a moment, especially when switching tabs; if it gets bad, close the app fully and reopen it. It's been tested on iPhone; Android should work but hasn't been tested much yet.</div>
+  </div>
   <div class="card">
     <h3>Making your account</h3>
     <p>There's no sign-up page. Type a name and a password on the login screen and that account is created the first time you log in. <b>Remember the password</b>, because it's the only thing that protects your account.</p>

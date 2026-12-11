@@ -8,6 +8,22 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Play on your phone</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="phone-version">
+    <h3><span class="icon">&#128241;</span>Phone version</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Shadow of Death on your phone</b>: same game, same server, same accounts. On your phone open <b>http://shadowofdeath.duckdns.org:43602</b> in Safari (iPhone) or Chrome (Android), then <b>Add to Home Screen</b> and play sideways. See the Player Guide, chapter 1, <b>Playing on your phone</b>.</li>
+      <li><span class="tag new">NEW</span> Touch controls: tap to click, hold for the right-click menu (with extra-tall rows), drag to turn the camera, pinch to zoom, drag lists to scroll.</li>
+      <li><span class="tag new">NEW</span> Big tab buttons down the right side with the game's own pictures, an <b>Esc</b> button that closes windows, a phone keyboard button, and buttons to hide the chat or the hotbars. The top buttons fold away, and hide on their own when the bank or Menu Hub is open.</li>
+      <li><span class="tag new">NEW</span> Your combat and prayer/spell hotbars work by touch. The <b>+</b> button lets you add prayers and spells, move the hotbars and move the round buttons (Hub, T and the rest), and &#8634; puts them all back.</li>
+      <li><span class="tag new">NEW</span> The bank fills the phone screen, small buttons are easier to hit, and the side panels sit low so the minimap stays clear.</li>
+      <li><span class="tag changed">CHANGED</span> It's new: some phones stutter for a moment now and then. Close the app fully and reopen it to get the newest version. Found a bug? Use the round <b>!</b> button.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Home lighting &amp; floors</h2>
   <div class="date">December 6, 2026</div>
   <section id="home-lighting">

@@ -117,6 +117,16 @@
       images: [['welcome.png', 'The welcome page']],
     },
     {
+      id: 'f-phone', title: 'Play on your phone',
+      lead: 'The same game, server and account on your phone. Open shadowofdeath.duckdns.org:43602, add it to your home screen and play sideways.',
+      points: [
+        'Touch controls: tap to click, hold for the right-click menu (with extra-tall rows), drag to turn the camera, pinch to zoom.',
+        'Big tab buttons with the game\'s own pictures, an Esc button that closes windows and a phone keyboard button.',
+        'Your hotbars work by touch. The + button adds prayers and spells and moves the bars and the round buttons.',
+        'Hide the chat, the hotbars or all the top buttons when you want a clean screen. It\'s new, so tell us about any bugs with the round ! button.',
+      ],
+    },
+    {
       id: 'f-more', title: 'And more',
       lead: 'Things you will notice as you play.',
       cards: [
