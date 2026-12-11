@@ -17,6 +17,7 @@ window.UPDATES_HTML = `
       <li><span class="tag fixed">FIXED</span> <b>Sanfew serum</b> is made the proper way: Mixture - step 1, then snake weed for Mixture - step 2, then nail beast nails. The doses carry through each step.</li>
       <li><span class="tag fixed">FIXED</span> The <b>Ranging flask</b> gives the same boost as the Ranging potion.</li>
       <li><span class="tag fixed">FIXED</span> Attack potion needs Herblore 3; Crafting potion needs 42 and gives 95 xp.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Unfinished potions</b> need the herb's Herblore level, like the real game (guam 3, ranarr 30, snapdragon 63, torstol 78 and so on). The full list is in the Player Guide.</li>
     </ul>
   </section>
 </div>
