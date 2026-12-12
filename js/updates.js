@@ -16,6 +16,7 @@ window.UPDATES_HTML = `
       <li><span class="tag changed">CHANGED</span> <b>Donator rank icons are now HD</b>: every rank (Lost Soul to Oblivion) uses the same art as the website's Donate page, in place of the old blocky pixel icons. You see them in chat, in <code>::yell</code> and in the Donator Panel rank table.</li>
       <li><span class="tag new">NEW</span> Bigger HD rank pictures in the Menu Hub: the <b>Donation Guide</b> Ranks list, the <b>Profile</b> "Donator rank" row and the <b>Donator Panel</b> tile (it shows your own rank).</li>
       <li><span class="tag changed">CHANGED</span> Forum donator badges on the website use small, sharp copies of the same art, so pages load faster.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Donation Guide pictures</b>: every row now shows the real item it is about. Each perk has its own potion, box or item (Prayer potion, Super antifire, Legendary chest, Reaper's Elixir and so on), Raids show the Twisted bow, and your progress row shows your own rank.</li>
     </ul>
   </section>
 </div>
