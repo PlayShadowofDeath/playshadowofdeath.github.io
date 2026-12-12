@@ -8,6 +8,21 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Crafting fixes</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="crafting-fixes">
+    <h3><span class="icon">&#128142;</span>Crafting</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Amulets and bracelets</b> had each other's levels and xp. Amulets now need 8 / 24 / 31 / 50 / 70 / 80 / 90 and give 30-165 xp; bracelets need 7 / 23 / 30 / 42 / 58 / 74 / 84 and give 25-125 xp,.</li>
+      <li><span class="tag fixed">FIXED</span> Making jewellery at a furnace now needs the right <b>mould</b> (ring, necklace, amulet or bracelet). Before, you could make any of them without one.</li>
+      <li><span class="tag fixed">FIXED</span> The <b>tanning</b> list showed the wrong levels for dragonhides (one place off): green 57, blue 66, red 73, black 79, royal 87.</li>
+      <li><span class="tag new">NEW</span> The <b>Crafting Shop</b> (::shops, Skilling tab) now sells every Crafting supply: all four moulds, glassblowing pipe, molten glass, bucket of sand, soda ash, seaweed, clay, soft clay, gold bars, cowhide, snake hide, flax, wool, balls of wool, sinew, yak hair, limestone and uncut gems from opal to diamond. Dragonhides, dragonstones, onyx, zenyte and hydrix are still drops only, so they keep their value.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Herblore fixes</h2>
   <div class="date">December 11, 2026</div>
   <section id="herblore-fixes">

@@ -105,7 +105,7 @@
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
       ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
-    if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/]);
+    if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
       + `<a href="#/play" class="play${path === '/play' ? ' on' : ''}">Play now</a>`;
     const box = document.getElementById('userbox');
@@ -1130,6 +1130,39 @@
     window.PatchBook.render($('#pb-root', view), doc.html);
   };
 
+  // Owner-only Skilling (#/skilling): which skills have been fully checked and tested. The list lives in the database
+  // (owner_docs 'skilling-status', pushed from the owner's PC by push-skilling-status.sh from "Skilling Status.json").
+  views.skilling = async () => {
+    setTitle('Skilling');
+    if (!S.me) return needLogin();
+    if (S.me.role !== 'owner') return notFound();
+    let doc = null;
+    try { doc = await api.ownerDoc('skilling-status'); } catch (e) { console.warn('skilling status:', e); }
+    const data = doc ? JSON.parse(doc.html) : { skills: [] };
+    const tabs = [['working', 'Working'], ['testing', 'Testing'], ['untested', 'Untested / not checked']];
+    let cur = (location.hash.split('?tab=')[1]) || 'testing';
+    view.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a> › Skilling</div>
+      <div class="guide">
+        <header class="g-hero"><h1>Skilling</h1>
+          <p>Private: only the owner account can see this page. <b>Working</b> = checked by Claude and fully tested by you. <b>Testing</b> = checked and fixed, your test is open on <a href="#/tests">Feature Tests</a>. <b>Untested</b> = not gone through yet.</p>
+          ${data.updated ? `<p class="muted">Last updated ${esc(data.updated)}</p>` : ''}</header>
+        <div id="sk-tabs" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0"></div>
+        <div id="sk-list" class="panel pad"></div></div>`;
+    const draw = () => {
+      $('#sk-tabs', view).innerHTML = tabs.map(([k, l]) => {
+        const n = data.skills.filter(s => s.status === k).length;
+        return `<button class="btn${k === cur ? ' primary' : ''}" data-k="${k}">${l} (${n})</button>`;
+      }).join('');
+      const list = data.skills.filter(s => s.status === cur);
+      $('#sk-list', view).innerHTML = list.length
+        ? list.map(s => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><b>${esc(s.name)}</b>${s.note ? `<div class="muted">${esc(s.note)}</div>` : ''}</div>`).join('')
+        : '<p class="muted center">Nothing here yet.</p>';
+      $('#sk-tabs', view).querySelectorAll('button').forEach(b => b.onclick = () => { cur = b.dataset.k; draw(); });
+    };
+    draw();
+  };
+
   // Owner-only Feature Tests (#/tests): the checklist of new things to try in the game. The steps live in the database
   // (owner_docs 'feature-tests', pushed from the owner's PC by push-test-checklist.sh) and the owner's marks and notes are
   // saved there too ('feature-test-marks'), so Claude can read them when asked (read-test-marks.sh).
@@ -1417,6 +1450,7 @@
     [/^\/updates$/, views.updates],
     [/^\/patches$/, views.patches],
     [/^\/tests$/, views.tests],
+    [/^\/skilling$/, views.skilling],
     [/^\/highscores(?:\/([\w-]+)(?:\/(\w+)(?:\/(\d+))?)?)?$/, views.highscores],
   ];
   let routeToken = 0;
