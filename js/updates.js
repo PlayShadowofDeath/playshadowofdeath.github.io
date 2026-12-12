@@ -8,6 +8,32 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Fletching, Cooking and Smithing fixes</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="fletch-cook-smith-fixes">
+    <h3><span class="icon">&#127993;</span>Fletching</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Stringing a <b>steel crossbow</b> gave a runite crossbow (u). It gives a Steel crossbow now.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Iron and steel bolts</b> wanted sapphire and ruby bolts instead of the unfinished bolts. <b>Jade bolts</b> are made from blurite bolts (not unfinished ones), and cutting an <b>opal</b> gives opal bolt tips (it gave jade tips).</li>
+      <li><span class="tag fixed">FIXED</span> Levels: bronze arrows and headless arrows 1 (was 15), emerald bolts 58 (was 26), mithril crossbow 54 (was 52), bronze darts 10 (was 1).</li>
+      <li><span class="tag new">NEW</span> A knife on <b>teak logs</b> makes a teak stock (level 46) and on <b>mahogany logs</b> a mahogany stock (level 61). Steel and adamant crossbows could not be made before.</li>
+      <li><span class="tag new">NEW</span> <b>Fletching Shop</b> (::shops, Skilling tab): knife, bow strings, crossbow strings, feathers, every log, arrowtips, dart tips, crossbow limbs and unfinished bolts (bronze to rune). Dragon tips stay drop-only.</li>
+    </ul>
+    <h3><span class="icon">&#127859;</span>Cooking</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Cooking a <b>raw karambwan</b> gave karambwanji. It now makes a Cooked karambwan (level 30, 190 xp).</li>
+      <li><span class="tag fixed">FIXED</span> Burning a <b>pike</b> left it raw; it gives burnt fish now. <b>Rocktail</b> needs Cooking 93 (was 92).</li>
+      <li><span class="tag new">NEW</span> The <b>Cooking Store</b> (::shops, Skilling) sells raw fish from shrimp to rocktail, raw beef, raw chicken and potatoes.</li>
+    </ul>
+    <h3><span class="icon">&#9874;</span>Smithing</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>Smithing</b> shop (::shops, Skilling) sells every ore (copper to runite, coal, blurite) and every bar (bronze to rune, silver, gold). The Ore box and Metal Bank work as before.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Crafting fixes</h2>
   <div class="date">December 11, 2026</div>
   <section id="crafting-fixes">
