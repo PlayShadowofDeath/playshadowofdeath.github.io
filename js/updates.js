@@ -8,6 +8,22 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Farming, Hunter, Woodcutting, Thieving, Agility and Construction check-up</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="skill-checkup-4">
+    <h3><span class="icon">&#127793;</span>Farming</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>General Seeds</b> farming shop also sells ranarr (30K), snapdragon (40K), torstol (60K) and fellstalk seeds, cactus, belladonna and morchella seeds, and every bush seed. Patch levels and xp were already right.</li>
+    </ul>
+    <h3><span class="icon">&#129419;</span>Hunter</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Pirate impling jars</b> were used up with no loot (and sometimes caused an error). Jars with no loot set up now stay closed and tell you so.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Summoning, Dungeoneering, Runecrafting, Fishing and Mining check-up</h2>
   <div class="date">December 11, 2026</div>
   <section id="skill-checkup-3">
