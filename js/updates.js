@@ -8,6 +8,28 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Link Accounts: Discord + website in one click</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="link-accounts">
+    <h3><span class="icon">&#128279;</span>Link Accounts</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Menu Hub &gt; Home &gt; Link Accounts</b>: two big buttons, <b>Link Discord</b> and <b>Link Website</b>. One click each.</li>
+      <li><span class="tag new">NEW</span> <b>Link Discord</b>: you get a 6-letter code and Discord opens. Click <b>Verify</b> in our Discord and type the code (or type <code>/link CODE</code> in any channel). Done! Your Discord name becomes your game name.</li>
+      <li><span class="tag new">NEW</span> <b>Free Legendary mystery chest</b> the first time you link Discord (one per account; it waits for your next login if you're offline).</li>
+      <li><span class="tag new">NEW</span> <b>Link Website</b>: the website opens already knowing who you are. Just log in or make an account and it links by itself. No code to type.</li>
+      <li><span class="tag changed">CHANGED</span> Discord Verify now uses the code from the hub, so nobody can take your name.</li>
+    </ul>
+    <h3><span class="icon">&#127881;</span>Discord rewards</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Discord giveaways</b>: click <b>Enter</b> on a giveaway post. If you win, the prize goes straight into your game account. Only linked players can enter.</li>
+      <li><span class="tag new">NEW</span> <b>Game nights</b>: linked players who join the game-night voice channel (or react to the post) get the reward in game.</li>
+      <li><span class="tag new">NEW</span> <b>Your game rank is your Discord rank</b>: donator and staff ranks become Discord roles, and change when your rank does.</li>
+      <li><span class="tag new">NEW</span> Big drops, pets, 99s and maxing get posted in <b>#drops-and-achievements</b> (linked players get a ping). The bot shows how many players are online.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>HD donator rank icons</h2>
   <div class="date">December 12, 2026</div>
   <section id="hd-rank-icons">

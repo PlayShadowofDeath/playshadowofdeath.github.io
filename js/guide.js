@@ -92,10 +92,15 @@ window.GUIDE_HTML = `
     <p>News, patch notes, events, help and the community are on our Discord: <a href="https://discord.gg/NMSgZaPEKT">discord.gg/NMSgZaPEKT</a> (also the <b>Discord</b> button at the top of the website, <code>::discord</code> in game, or the Menu Hub's <b>Help &gt; Discord</b> tile).</p>
     <ol>
       <li>Make your game account first and log in once.</li>
+      <li>Open the <b>Menu Hub</b> (<kbd>F1</kbd>) &gt; <b>Home</b> &gt; <b>Link Accounts</b> &gt; <b>Link Discord</b>. You get a 6-letter code and the Discord invite opens.</li>
       <li>Join the Discord. At first you only see <b>The Gates</b> (welcome, rules, ranks, how to play).</li>
-      <li>In <b>#verify</b>, click <b>Verify</b> and type your in-game username. Your server name becomes your in-game name (players can't change it) and the rest of the server opens.</li>
+      <li>In <b>#verify</b>, click <b>Verify</b> and type the code (or type <code>/link CODE</code> in any channel). Done: your server name becomes your in-game name, your game rank becomes your Discord rank and the rest of the server opens.</li>
     </ol>
-    <div class="tip">Verify only works while the game server is online. Someone else already linked your name? Message a staff member.</div>
+    <div class="tip">You get a free <b>Legendary mystery chest</b> the first time you link Discord. The code works for 10 minutes; click Link Discord again for a new one. Verify only works while the game server is online.</div>
+    <h3>Link the website</h3>
+    <p>Menu Hub &gt; <b>Link Accounts</b> &gt; <b>Link Website</b>. The website opens already knowing your character: log in, or make an account, and it links by itself (no code to type). Your forum profile then shows your levels and rank. Unlink either one from the same window.</p>
+    <h3>Discord giveaways and game nights</h3>
+    <p>Only linked players can join. On a giveaway post click <b>Enter</b>; if you win, the prize goes straight into your game account (or waits for your next login). On game nights, linked players in the voice channel (or who react to the post) get the reward in game. Big drops, pets, 99s and maxing are posted in <b>#drops-and-achievements</b>.</p>
   </div>
 </section>
 
