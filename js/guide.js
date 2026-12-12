@@ -93,7 +93,7 @@ window.GUIDE_HTML = `
     <ol>
       <li>Make your game account first and log in once.</li>
       <li>Join the Discord. At first you only see <b>The Gates</b> (welcome, rules, ranks, how to play).</li>
-      <li>In <b>#verify</b>, click <b>Verify</b> and type your in-game username. Your server name becomes your in-game name and the rest of the server opens.</li>
+      <li>In <b>#verify</b>, click <b>Verify</b> and type your in-game username. Your server name becomes your in-game name (players can't change it) and the rest of the server opens.</li>
     </ol>
     <div class="tip">Verify only works while the game server is online. Someone else already linked your name? Message a staff member.</div>
   </div>
