@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Prize Wheel</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="prize-wheel">
+    <h3><span class="icon">&#127905;</span>Spin to win</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>Prize Wheel</b>: every so often a wheel with the names of everyone online pops up and spins. Whoever it lands on wins a prize, straight into their inventory (or bank).</li>
+      <li><span class="tag new">NEW</span> The spin also shows live in our Discord, in #announcements, with the winner pinged if they linked Discord.</li>
+      <li><span class="tag new">NEW</span> It never gets in the way: if you're fighting, in the Wilderness or in a minigame you only get a chat line. Don't want the pop-up? Menu Hub &gt; Settings &gt; Widgets &gt; <b>Prize Wheel</b> (you can still win).</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Discord help tickets and reports</h2>
   <div class="date">December 12, 2026</div>
   <section id="discord-tickets">

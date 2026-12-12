@@ -103,6 +103,8 @@ window.GUIDE_HTML = `
     <p>Only linked players can join. On a giveaway post click <b>Enter</b>; if you win, the prize goes straight into your game account (or waits for your next login). On game nights, linked players in the voice channel (or who react to the post) get the reward in game. Big drops, pets, 99s and maxing are posted in <b>#drops-and-achievements</b>.</p>
     <h3>Need help? Open a ticket</h3>
     <p>In our Discord, <b>#open-a-ticket</b> has two buttons: <b>Get help</b> and <b>Report someone</b> (where it happened: In game, Discord or Website). Fill in the short form and you get your own private ticket that only you and the staff can see. One open ticket at a time; you don't need to link your account first.</p>
+    <h3>Prize Wheel</h3>
+    <p>Every so often the owner spins the <b>Prize Wheel</b>: a wheel with everyone online pops up in the middle of your screen, and whoever it lands on wins a prize straight into their inventory. It shows live in Discord too. Busy players (fighting, Wilderness, minigames) only get a chat line. Turn the pop-up off in Menu Hub &gt; Settings &gt; Widgets &gt; Prize Wheel; you can still win.</p>
   </div>
 </section>
 
