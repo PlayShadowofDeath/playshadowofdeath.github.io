@@ -101,6 +101,8 @@ window.GUIDE_HTML = `
     <p>Menu Hub &gt; <b>Link Accounts</b> &gt; <b>Link Website</b>. The website opens already knowing your character: log in, or make an account, and it links by itself (no code to type). Your forum profile then shows your levels and rank. Unlink either one from the same window.</p>
     <h3>Discord giveaways and game nights</h3>
     <p>Only linked players can join. On a giveaway post click <b>Enter</b>; if you win, the prize goes straight into your game account (or waits for your next login). On game nights, linked players in the voice channel (or who react to the post) get the reward in game. Big drops, pets, 99s and maxing are posted in <b>#drops-and-achievements</b>.</p>
+    <h3>Need help? Open a ticket</h3>
+    <p>In our Discord, <b>#open-a-ticket</b> has two buttons: <b>Get help</b> and <b>Report someone</b> (where it happened: In game, Discord or Website). Fill in the short form and you get your own private ticket that only you and the staff can see. One open ticket at a time; you don't need to link your account first.</p>
   </div>
 </section>
 

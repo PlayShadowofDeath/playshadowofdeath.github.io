@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Discord help tickets and reports</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="discord-tickets">
+    <h3><span class="icon">&#127915;</span>Tickets</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> In our Discord, <b>#open-a-ticket</b> has two buttons: <b>Get help</b> and <b>Report someone</b>. You don't need to link your account to use them.</li>
+      <li><span class="tag new">NEW</span> Pick what it's about (Account, Bug, Donation, Other) or where it happened (<b>In game, Discord or Website</b>), fill in a short form, and you get your own <b>private ticket</b>. Only you and the staff can see it.</li>
+      <li><span class="tag new">NEW</span> One open ticket at a time. When it's sorted, the ticket closes; you can <b>Reopen</b> it for a day if you still need help.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Link Accounts: Discord + website in one click</h2>
   <div class="date">December 12, 2026</div>
   <section id="link-accounts">
