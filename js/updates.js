@@ -8,6 +8,21 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Drop parties</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="drop-party">
+    <h3><span class="icon">&#127880;</span>Balloons in the Falador Party Room</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>Falador Party Room</b> works now. Type <b>::party</b> to get there.</li>
+      <li><span class="tag new">NEW</span> Open the <b>party chest</b> and put items in (Deposit, 5, 10, All or X). Once they are in they can&#39;t be taken back out.</li>
+      <li><span class="tag new">NEW</span> Pull the <b>lever</b> for a Balloon Bonanza (1,000 coins): after 30 seconds, balloons fall all over the room. Click <b>Burst</b> on one: some hold an item, some are empty. What you pop is yours for a minute before anyone else can see it.</li>
+      <li><span class="tag new">NEW</span> Owner drop parties: the owner can throw big parties with free prizes, announced in game and in our Discord with reminders. During an owner party only staff can add to the chest.</li>
+      <li><span class="tag new">NEW</span> Balloons nobody pops burst by themselves after 2 minutes and drop for anyone.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Prize Wheel</h2>
   <div class="date">December 12, 2026</div>
   <section id="prize-wheel">
