@@ -129,7 +129,7 @@ window.GUIDE_HTML = `
       <li><b>Shop prices and task rewards</b>: cheaper or dearer shops, and bigger or smaller Slayer and Death contract rewards.</li>
       <li><b>Level 99 rewards</b>: an item the moment a skill reaches 99, chosen per skill by the owner. This can be the <b>$50 Bond (Untradeable)</b>: it gives $50 of rank and 50 Credits when claimed, but it can't be traded or sold.</li>
       <li><b>Trading only with players on the same mode</b> (trades, duels, the Trading Post and picking up items each other drops).</li>
-      <li>Its own <b>chat icon and tag</b>, shown before your name in chat and in <code>::yell</code>.</li>
+      <li>Its own <b>HD chat icon and tag</b>, shown before your name in chat and in <code>::yell</code>; the same art shows in the Donation Guide, your Profile and the Donator Panel tile.</li>
     </ul>
     <p>The mode's card and page in the picker show exactly what it does.</p>
     <h3>Realistic mode</h3>
@@ -591,7 +591,7 @@ window.GUIDE_HTML = `
 <section class="ch" id="donator">
   <h2><span class="num">17</span>Donator ranks</h2>
   <div class="card">
-    <p>Reaper-themed ranks, lowest to highest, by how much you've donated in total (bonds count). Each has its own chat icon and name colour, plus XP and drop boosts, and every perk of the ranks below it. <code>::donateguide</code> (also the <b>Donation guide</b> button in the <b>M</b> Welcome menu, or the website's <a href="https://playshadowofdeath.github.io/#/donate">Donate</a> page) lists every rank, every perk by type and how to get them; <code>::donator</code> shows your own perks.</p>
+    <p>Reaper-themed ranks, lowest to highest, by how much you've donated in total (bonds count). Each has its own HD chat icon (the same art as the website's Donate page) and name colour, plus XP and drop boosts, and every perk of the ranks below it. <code>::donateguide</code> (also the <b>Donation guide</b> button in the <b>M</b> Welcome menu, or the website's <a href="https://playshadowofdeath.github.io/#/donate">Donate</a> page) lists every rank, every perk by type and how to get them; <code>::donator</code> shows your own perks.</p>
     <p>
       <span class="rank" style="color:#bbb">Lost Soul</span>
       <span class="rank" style="color:#9fd0ff">Wraith</span>

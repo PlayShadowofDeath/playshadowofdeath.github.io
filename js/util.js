@@ -67,7 +67,7 @@ window.U = (() => {
   const donorRanks = new Set(['lost-soul', 'wraith', 'phantom', 'shade', 'revenant', 'reaper', 'death', 'eternal', 'oblivion']);
   const donorArt = (p) => {
     const key = p?.game?.donator_rank?.trim().toLowerCase().replace(/\s+/g, '-');
-    return donorRanks.has(key) ? `rank-${key}-reforged.png` : '';
+    return donorRanks.has(key) ? `${key}-small.png` : '';
   };
 
   const validAvatarPhoto = (photo) => typeof photo === 'string' && photo.length <= 32768
@@ -83,7 +83,7 @@ window.U = (() => {
   }
   // Donator rank from the game ("Death", "Reaper", ...) in that rank's in-game colour.
   const donor = (p) => p?.game?.donator_rank
-    ? `<span class="donor" style="--d:#${esc(/^[0-9a-f]{6}$/i.test(p.game.donator_color) ? p.game.donator_color : 'd4a63a')}">${donorArt(p) ? `<img src="img/cinematic/${donorArt(p)}" alt="">` : ''}<span>${esc(p.game.donator_rank)}</span></span>` : '';
+    ? `<span class="donor" style="--d:#${esc(/^[0-9a-f]{6}$/i.test(p.game.donator_color) ? p.game.donator_color : 'd4a63a')}">${donorArt(p) ? `<img src="img/ranks/${donorArt(p)}" alt="">` : ''}<span>${esc(p.game.donator_rank)}</span></span>` : '';
   // The game server updates this every minute, so an old "online" means the server is down.
   const serverUp = (s) => !!s && s.online && Date.now() - new Date(s.updated_at).getTime() < 3 * 60000;
   const inGame = (p, s) => !!p?.game?.online && serverUp(s);

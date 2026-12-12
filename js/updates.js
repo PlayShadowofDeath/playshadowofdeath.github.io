@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>HD donator rank icons</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="hd-rank-icons">
+    <h3><span class="icon">&#128128;</span>Rank icons</h3>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> <b>Donator rank icons are now HD</b>: every rank (Lost Soul to Oblivion) uses the same art as the website's Donate page, in place of the old blocky pixel icons. You see them in chat, in <code>::yell</code> and in the Donator Panel rank table.</li>
+      <li><span class="tag new">NEW</span> Bigger HD rank pictures in the Menu Hub: the <b>Donation Guide</b> Ranks list, the <b>Profile</b> "Donator rank" row and the <b>Donator Panel</b> tile (it shows your own rank).</li>
+      <li><span class="tag changed">CHANGED</span> Forum donator badges on the website use small, sharp copies of the same art, so pages load faster.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>The Shadow of Death Discord</h2>
   <div class="date">December 12, 2026</div>
   <section id="discord-server">
