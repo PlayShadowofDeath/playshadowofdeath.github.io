@@ -96,6 +96,7 @@
   }
 
   // ---------- header ----------
+  const discordBadge = () => cfg.discordUrl ? `<a href="${esc(cfg.discordUrl)}" class="btn sm discord-badge" target="_blank" rel="noopener" title="Join our Discord" aria-label="Join our Discord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.8a13.7 13.7 0 0 0-.63 1.3 18.4 18.4 0 0 0-5.5 0 13 13 0 0 0-.64-1.3 19.7 19.7 0 0 0-4.93 1.53C.6 9.05-.24 13.6.18 18.1a19.9 19.9 0 0 0 6.04 3.06c.49-.67.92-1.38 1.3-2.12a12.9 12.9 0 0 1-2.04-.98l.5-.39a14.2 14.2 0 0 0 12.07 0l.5.39c-.65.39-1.33.71-2.04.98.37.74.81 1.45 1.3 2.12a19.8 19.8 0 0 0 6.04-3.06c.5-5.2-.84-9.72-3.53-13.73ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.33-.95 2.42-2.16 2.42Z"/></svg><span>Discord</span></a>` : "";
   function renderHeader() {
     const path = location.hash.slice(1) || '/';
     view.classList.toggle('home-view', path === '/');
@@ -111,7 +112,7 @@
     const box = document.getElementById('userbox');
     if (!S.me) {
       previousUnread = 0;
-      box.innerHTML = `<a href="#/login" class="btn ghost sm">Log in</a><a href="#/register" class="btn sm">Register</a>`;
+      box.innerHTML = `${discordBadge()}<a href="#/login" class="btn ghost sm">Log in</a><a href="#/register" class="btn sm">Register</a>`;
       return;
     }
     const unread = Object.values(S.unread).reduce((a, b) => a + b, 0);
@@ -119,6 +120,7 @@
     previousUnread = unread;
     const reqs = S.requests.incoming.length;
     box.innerHTML = `
+      ${discordBadge()}
       <a href="#/friends" class="icon-btn header-icon${reqs ? ' has-activity' : ''}" title="Friends" aria-label="Friends${reqs ? `, ${reqs} pending requests` : ''}"><span class="nav-glyph glyph-friends" aria-hidden="true"></span>${reqs ? `<b class="count" aria-hidden="true">${reqs}</b>` : ''}</a>
       <a href="#/inbox" class="icon-btn header-icon${unread ? ' has-activity' : ''}${newMessage ? ' new-message' : ''}" title="Messages" aria-label="Messages${unread ? `, ${unread} unread` : ''}"><span class="nav-glyph glyph-message" aria-hidden="true"></span>${unread ? `<b class="count" aria-hidden="true">${unread}</b>` : ''}</a>
       <div class="menu">
@@ -1393,6 +1395,11 @@
               <p>Remember your password. It’s the only protection for your account, and there’s no email reset.</p>
               <p>New accounts must choose a game mode before they can move. You can’t change it later.</p>
             </article>
+            ${cfg.discordUrl ? `<article class="card client-discord">
+              <h3>Join the Discord</h3>
+              <p>News, patch notes, events, help and the community. When you join, click <b>Verify</b> in #verify and type your in-game username to open the server. Make your game account first.</p>
+              <p><a class="btn" href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Join the Discord</a></p>
+            </article>` : ""}
             <article class="card">
               <h3>Saved logins</h3>
               <p>After your first login, a card with your name appears below the login box. Click it to log in next time. You can save up to four accounts. Click the small X to forget one.</p>

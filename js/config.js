@@ -13,5 +13,5 @@ window.SOD_CONFIG = {
   // Windows installer with Java bundled.
   downloadUrl: 'download/Shadow-of-Death-Installer.exe',
   downloadName: 'Shadow of Death Installer.exe',
-  discordUrl: '',        // e.g. 'https://discord.gg/xxxx' (leave empty to hide)
+  discordUrl: 'https://discord.gg/NMSgZaPEKT',      // e.g. 'https://discord.gg/xxxx' (leave empty to hide)
 };

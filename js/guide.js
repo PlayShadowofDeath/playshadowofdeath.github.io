@@ -88,6 +88,14 @@ window.GUIDE_HTML = `
     <h3>The Lobby &amp; Welcome window</h3>
     <p>After logging in you see the <b>Lobby</b>. It shows your character, players online, any double XP or drops running, the latest news and the latest big drop. Click <b>Click here to play</b> (or press <kbd>Enter</kbd>).</p>
     <p>In game, the <b>Welcome window</b> pops up. It lists everything worth doing right now (double XP, events, daily tasks, slayer, Reaper task, contracts), and each row opens its window. Reopen it any time with the round <span class="btn-ico">M</span> button, <code>::welcome</code> or the Menu Hub's <b>Help &gt; New Player Guide</b> tile.</p>
+    <h3>Join the Discord</h3>
+    <p>News, patch notes, events, help and the community are on our Discord: <a href="https://discord.gg/NMSgZaPEKT">discord.gg/NMSgZaPEKT</a> (also the <b>Discord</b> button at the top of the website, <code>::discord</code> in game, or the Menu Hub's <b>Help &gt; Discord</b> tile).</p>
+    <ol>
+      <li>Make your game account first and log in once.</li>
+      <li>Join the Discord. At first you only see <b>The Gates</b> (welcome, rules, ranks, how to play).</li>
+      <li>In <b>#verify</b>, click <b>Verify</b> and type your in-game username. Your server name becomes your in-game name and the rest of the server opens.</li>
+    </ol>
+    <div class="tip">Verify only works while the game server is online. Someone else already linked your name? Message a staff member.</div>
   </div>
 </section>
 

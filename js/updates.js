@@ -8,6 +8,21 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>The Shadow of Death Discord</h2>
+  <div class="date">December 12, 2026</div>
+  <section id="discord-server">
+    <h3><span class="icon">&#128172;</span>Join us</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The official <b>Discord</b> is open: <a href="https://discord.gg/NMSgZaPEKT">discord.gg/NMSgZaPEKT</a>. News, patch notes, events, suggestions, bug reports and help.</li>
+      <li><span class="tag new">NEW</span> <b>Verify with your in-game name:</b> new members click <b>Verify</b> in #verify and type their in-game username. Their server name becomes their game name and the rest of the server opens. The game server has to be online.</li>
+      <li><span class="tag new">NEW</span> <b>#ranks</b> shows every donator rank with its in-game icon and perks.</li>
+      <li><span class="tag new">NEW</span> A <b>Discord</b> button at the top of the website, a Join the Discord card on the Play page, and <code>::discord</code> in game now opens the invite.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Prayer, Magic, Ranged and Firemaking check-up</h2>
   <div class="date">December 11, 2026</div>
   <section id="skill-checkup-5">

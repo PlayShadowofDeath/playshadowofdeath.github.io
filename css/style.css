@@ -522,3 +522,7 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .ftests .ft-test[data-state="part"] .ft-extra, .ftests .ft-test[data-state="bad"] .ft-extra { display: flex; }
 .ftests .ft-extra textarea { flex: 1 1 320px; min-height: 54px; background: #0e0e11; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: 14.5px/1.4 Inter, sans-serif; }
 .ftests .ft-extra select { background: #0e0e11; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px; }
+
+/* Discord badge left of Log in (2026-12-12) */
+.discord-badge { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 560px) { .discord-badge span { display: none; } }
