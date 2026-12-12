@@ -8,6 +8,30 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Summoning, Dungeoneering, Runecrafting, Fishing and Mining check-up</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="skill-checkup-3">
+    <h3><span class="icon">&#10024;</span>Summoning</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> The <b>Rune minotaur pouch</b> asked for 1,000 spirit shards. It needs 1, like the real game. The <b>Unicorn stallion pouch</b> needs Summoning 88 (was 89).</li>
+      <li><span class="tag new">NEW</span> The <b>Summoning Shop</b> (::shops, Skilling) now sells the special charms at 5K each (abyssal, obsidian, talon beast and the four void charms), so void, abyssal, obsidian golem, lava titan and talon beast pouches can be made. It also sells chinchompas, yak-hide, flowers, bronze claws, thin snails, granite (5kg) and clean guam.</li>
+    </ul>
+    <h3><span class="icon">&#9876;</span>Dungeoneering</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Crafting cloth or leather inside Daemonheim listed shields and orbs that don't exist in this game; picking one could give a blank item. Those now say they can't be made yet. Everything else in Dungeoneering is unchanged.</li>
+    </ul>
+    <h3><span class="icon">&#9670;</span>Runecrafting, Fishing and Mining</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>Runecrafting Store</b> sells air, mind, water, earth, fire and body talismans (mind and body were nowhere before, so those altars couldn't be entered without a tiara).</li>
+      <li><span class="tag fixed">FIXED</span> <b>Nature runes</b> need Runecrafting 44 (was 45).</li>
+      <li><span class="tag new">NEW</span> <b>Fishing Shop</b> (::shops, Skilling): every net, rod, harpoon and lobster pot, the barbarian rod, bait, feathers and living minerals (for rocktails).</li>
+      <li><span class="tag new">NEW</span> The <b>Mining</b> shop also sells a rune pickaxe.</li>
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Fletching, Cooking and Smithing fixes</h2>
   <div class="date">December 11, 2026</div>
   <section id="fletch-cook-smith-fixes">
