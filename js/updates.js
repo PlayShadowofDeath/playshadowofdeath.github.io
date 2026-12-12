@@ -8,6 +8,26 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Prayer, Magic, Ranged and Firemaking check-up</h2>
+  <div class="date">December 11, 2026</div>
+  <section id="skill-checkup-5">
+    <h3><span class="icon">&#10013;</span>Prayer and Magic</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Drake bones</b> and <b>hydra bones</b> had each other's xp (burying and on an altar). Drake bones give 80, hydra bones 110.</li>
+      <li><span class="tag new">NEW</span> <b>Lava dragon bones</b> can be buried (85 xp) and <b>ancient bones</b> can be offered on an altar (180 xp).</li>
+      <li><span class="tag fixed">FIXED</span> <b>Varrock Teleport</b> gives 35 Magic xp (was 19).</li>
+      <li><span class="tag new">NEW</span> The <b>Runes</b> shop sells body runes.</li>
+    </ul>
+    <h3><span class="icon">&#127993;</span>Ranged and Firemaking</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The <b>Crossbows &amp; Bolts</b> shop sells bronze and iron crossbows for low levels.</li>
+      
+    </ul>
+  </section>
+</div>
+
+
+<div class="update">
   <h2>Farming, Hunter, Woodcutting, Thieving, Agility and Construction check-up</h2>
   <div class="date">December 11, 2026</div>
   <section id="skill-checkup-4">
