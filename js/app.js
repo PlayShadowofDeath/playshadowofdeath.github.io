@@ -1156,7 +1156,7 @@
       }).join('');
       const list = data.skills.filter(s => s.status === cur);
       $('#sk-list', view).innerHTML = list.length
-        ? list.map(s => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><b>${esc(s.name)}</b>${s.note ? `<div class="muted">${esc(s.note)}</div>` : ''}</div>`).join('')
+        ? list.map(s => { const fx = s.fixes || []; const head = `<b>${esc(s.name)}</b>${fx.length ? ` <span class="muted" style="font-size:.85em">· ${fx.length} fix${fx.length > 1 ? 'es' : ''}</span>` : ''}`; return fx.length ? `<details style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><summary style="cursor:pointer">${head}</summary>${s.note ? `<p class="muted" style="margin:6px 0">${esc(s.note)}</p>` : ''}<ul style="margin:4px 0 0 18px;padding:0">${fx.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ul></details>` : `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">${head}${s.note ? `<div class="muted">${esc(s.note)}</div>` : ''}</div>`; }).join('')
         : '<p class="muted center">Nothing here yet.</p>';
       $('#sk-tabs', view).querySelectorAll('button').forEach(b => b.onclick = () => { cur = b.dataset.k; draw(); });
     };
