@@ -273,6 +273,7 @@ window.makeDemoBackend = () => {
 
     async usernameStatus(name) { return (await api.usernameAvailable(name)) ? 'free' : 'taken'; },
     async linkGame() { throw new Error('Demo mode: linking a game account works on the live site.'); },
+    async checkLinkCode() { return null; },
     async unlinkGame() { throw new Error('Demo mode: linking a game account works on the live site.'); },
     async highscores() {
       const people = [['Kagemaru', 'normal', 'Normal', 0], ['Valorcall97', 'normal', 'Normal', 0], ['Redtester', 'normal', 'Normal', 0], ['Test1', 'normal', 'Normal', 0],

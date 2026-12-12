@@ -134,6 +134,10 @@ window.makeSupabaseBackend = (cfg) => {
       await loadMe((await sb.auth.getSession()).data.session);
       return name;
     },
+    // One-click link from the game (Menu Hub > Link Accounts): the game name the ticket belongs to, or null.
+    async checkLinkCode(code) {
+      return ok(await sb.rpc('check_link_code', { p_code: (code || '').trim().toUpperCase() }));
+    },
     async unlinkGame() {
       ok(await sb.rpc('unlink_game_account'));
       await loadMe((await sb.auth.getSession()).data.session);

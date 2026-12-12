@@ -713,6 +713,43 @@
     };
   };
 
+  // One-click link from the game (Menu Hub > Link Accounts > Link Website, 2026-12-12). The game opens
+  // #/link/TICKET; logged in = it links straight away, otherwise log in or sign up and it links by itself.
+  const LINK_KEY = 'sod_link_ticket';
+  views.link = async (ticket) => {
+    ticket = (ticket || '').trim().toUpperCase();
+    setTitle('Link your game account');
+    try { sessionStorage.setItem(LINK_KEY, ticket); } catch (e) { /* private mode */ }
+    const done = (html) => { view.innerHTML = `<div class="auth panel center">${html}</div>`; };
+    const again = '<p class="muted">In the game open <b>Menu Hub &gt; Link Accounts &gt; Link Website</b> to get a new link.</p>';
+    if (S.me) {
+      view.innerHTML = '<div class="auth panel center"><h1>Linking...</h1></div>';
+      try {
+        const name = await api.linkGame(ticket);
+        try { sessionStorage.removeItem(LINK_KEY); } catch (e) { /* ignore */ }
+        S.me = api.me(); renderHeader();
+        done(`<h1>&#9989; Linked!</h1><p>Your website account <b>${esc(S.me.username)}</b> is now linked to <b>${esc(name)}</b>.</p>
+          <p class="muted">You can close this page and go back to the game.</p>
+          <p><a class="btn" href="#/u/${encodeURIComponent(S.me.username)}">See my profile</a></p>`);
+        toast(`Linked to your game account ${name}!`, 'ok');
+      } catch (e) {
+        done(`<h1>That link didn't work</h1><p>${esc(errText(e))}</p>${again}`);
+      }
+      return;
+    }
+    let game = null;
+    try { game = await api.checkLinkCode(ticket); } catch (e) { /* shown below */ }
+    if (!game) return done(`<h1>That link ran out</h1><p>Links work once, for 15 minutes (or this character is already linked).</p>${again}`);
+    const shown = game.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    done(`<h1>Link ${esc(shown)}</h1>
+      <p class="muted">One last step: log in or make a website account. It links by itself.</p>
+      <p><a class="btn lg block" id="link-login" href="#/login">I have an account: Log in</a></p>
+      <p><a class="btn lg ghost block" id="link-reg" href="#/register">I'm new: Make an account</a></p>`);
+    $('#link-login').onclick = (e) => { e.preventDefault(); afterLogin = '#/link/' + ticket; go('#/login'); };
+  };
+  // The ticket the game opened this page with (for the sign-up form), or ''.
+  const linkTicket = () => { try { return sessionStorage.getItem(LINK_KEY) || ''; } catch (e) { return ''; } };
+
   views.register = async () => {
     if (S.me) return go('#/');
     setTitle('Register');
@@ -722,7 +759,7 @@
         <p class="muted">Create your community account. Tip: use your in-game name.</p>
         <form id="f" class="form">
           <label>Username<input id="name" maxlength="12" required autocomplete="nickname" placeholder="3–12 letters, numbers, spaces"><small id="name-hint" class="meta"></small></label>
-          <label>Game code <span class="meta">(optional)</span><input id="code" maxlength="6" autocomplete="off" placeholder="Play Shadow of Death? Type ::forums in-game" style="text-transform:uppercase">
+          <label>Game code <span class="meta">(optional)</span><input id="code" maxlength="12" autocomplete="off" placeholder="Play Shadow of Death? Type ::forums in-game" style="text-transform:uppercase">
             <small class="meta">Links your character: your forum profile shows your levels and donator rank, and staff get their rank here too.</small></label>
           <label>Email<input id="email" type="email" required autocomplete="email"></label>
           <label>Password<input id="pw" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>
@@ -733,6 +770,15 @@
         <p class="center meta">Already have an account? <a href="#/login">Log in</a></p>
       </div>`;
     let t;
+    const ticket = linkTicket(); // came from the game's Link Website button: fill in the code and the game name
+    if (ticket) {
+      $('#code').value = ticket;
+      api.checkLinkCode(ticket).then((g) => {
+        if (!g || !$('#name')?.isConnected) return;
+        if (!$('#name').value) { $('#name').value = g.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).slice(0, 12); $('#name').oninput(); }
+        $('#f').insertAdjacentHTML('beforebegin', `<div class="note">&#128279; This account will be linked to your game character <b>${esc(g.replace(/_/g, ' '))}</b>.</div>`);
+      }).catch(() => {});
+    }
     $('#name').oninput = () => {
       clearTimeout(t);
       const v = $('#name').value.trim(), hint = $('#name-hint');
@@ -757,6 +803,7 @@
           view.innerHTML = `<div class="auth panel center"><h1>Check your email</h1><p>We sent a link to <b>${esc(email)}</b>. Click it to finish making your account, then log in.</p></div>`;
           return;
         }
+        try { sessionStorage.removeItem(LINK_KEY); } catch (err) { /* ignore */ }
         await onLogin(); toast(`Welcome to Shadow of Death, ${username}!`, 'ok'); go('#/u/' + encodeURIComponent(username));
       });
     };
@@ -1447,6 +1494,7 @@
     [/^\/inbox(?:\/(.+))?$/, views.inbox],
     [/^\/login$/, views.login],
     [/^\/register$/, views.register],
+    [/^\/link\/([A-Za-z0-9]+)$/, views.link],
     [/^\/forgot$/, views.forgot],
     [/^\/finish$/, views.finish],
     [/^\/settings(?:\/(game))?$/, views.settings],

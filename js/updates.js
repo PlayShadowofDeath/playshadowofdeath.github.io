@@ -17,6 +17,7 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> Bigger HD rank pictures in the Menu Hub: the <b>Donation Guide</b> Ranks list, the <b>Profile</b> "Donator rank" row and the <b>Donator Panel</b> tile (it shows your own rank).</li>
       <li><span class="tag changed">CHANGED</span> Forum donator badges on the website use small, sharp copies of the same art, so pages load faster.</li>
       <li><span class="tag changed">CHANGED</span> <b>Donation Guide pictures</b>: every row now shows the real item it is about. Each perk has its own potion, box or item (Prayer potion, Super antifire, Legendary chest, Reaper's Elixir and so on), Raids show the Twisted bow, and your progress row shows your own rank.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Donator Panel pictures</b>: <code>::donator</code> (both the normal panel and the Death, Eternal and Oblivion Edition) now shows the real item beside every perk, command and button: the Elite box or Legendary chest on the daily claim button, the scythe on Death Zone, the slayer helmet on Pick a Slayer task, your rank icon on Rank progress, and so on. Lines are a little taller to fit them.</li>
     </ul>
   </section>
 </div>
