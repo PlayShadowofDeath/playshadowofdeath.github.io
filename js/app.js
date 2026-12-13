@@ -104,7 +104,7 @@
     view.classList.toggle('account-view', /^\/(register|forgot|finish)$/.test(path));
     view.classList.toggle('donation-view', /^\/donate(?:\/|$)/.test(path));
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
-      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/donate', 'Donate', /^\/donate/],
+      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/items', 'Items', /^\/items/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
     if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
     else if (S.beta) nav.push(['#/beta', 'My Tests', /^\/beta/]);
@@ -1407,7 +1407,102 @@
   };
 
 
+  // ---------- Roadmap, Item lookup, Vote ----------
+  const ideaRows = (list, mine, buttons) => {
+    const total = list.reduce((a, b) => a + b.votes, 0) || 1;
+    return list.map((o) => `<div class="vote-row"><div class="vote-top"><b>${esc(o.title)}</b><span class="muted">${o.votes} vote${o.votes === 1 ? '' : 's'}</span>
+      ${buttons ? `<button type="button" class="btn sm${mine === o.id ? '' : ' ghost'}" data-vote="${o.id}">${mine === o.id ? 'Your vote' : 'Vote'}</button>` : ''}
+      ${buttons && S.me?.role === 'owner' ? `<button type="button" class="btn sm ghost" data-close="${o.id}">Remove</button>` : ''}</div>
+      <span class="vote-bar"><i style="width:${o.votes / total * 100}%"></i></span></div>`).join('');
+  };
+
+  views.roadmap = async () => {
+    setTitle('Roadmap');
+    const pic = (file, title) => `<h2>${title}</h2><p class="muted">Tap the picture to see it full size.</p>
+      <a href="img/roadmap/${file}" target="_blank" rel="noopener"><img class="road-pic" src="img/roadmap/${file}" alt="${title}"></a>`;
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Roadmap</div>
+      <div class="panel pad">${pic('roadmap-wide.png', 'The road so far')}${pic('roadmap-before-after.png', 'Before and after')}
+        <h2>Coming next?</h2><div id="road-next"><p class="muted">You will be able to vote on what gets built next.</p></div>
+        <p><a class="btn" href="#/vote">Vote on what comes next</a></p></div>`;
+    try {
+      const list = await api.pollResults();
+      if (list.length && $('#road-next')) $('#road-next').innerHTML = '<p class="muted">Ideas players are voting on right now.</p>' + ideaRows(list);
+    } catch (e) { /* the vote table is not set up yet */ }
+  };
+
+  views.vote = async () => {
+    setTitle('Vote');
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Vote</div>
+      <div class="panel pad vote-page"><h1>What should we build next?</h1>
+        <p class="muted">One vote each. You can change it any time. Votes on the Discord post count too.</p>
+        <div id="vote-root"><p class="muted">Loading...</p></div></div>`;
+    const box = $('#vote-root');
+    const draw = async () => {
+      let list, mine;
+      try { list = await api.pollResults(); mine = await api.myVote(); }
+      catch (e) { box.innerHTML = '<p class="muted">Voting opens soon.</p>'; return; }
+      box.innerHTML = (list.length ? ideaRows(list, mine, true) : '<p class="muted">No ideas to vote on right now.</p>')
+        + (S.me ? '' : '<p><a class="btn" href="#/login">Log in to vote</a></p>')
+        + (S.me?.role === 'owner' ? '<form class="vote-add"><input name="title" maxlength="100" minlength="3" required placeholder="Add an idea (8 at most show in Discord)" aria-label="New idea"><button class="btn sm" type="submit">Add idea</button></form>' : '');
+    };
+    box.addEventListener('click', async (e) => {
+      const v = e.target.closest('[data-vote]'), c = e.target.closest('[data-close]');
+      if (!v && !c) return;
+      if (!S.me) return go('#/login');
+      try { if (v) await api.castVote(Number(v.dataset.vote)); else await api.closeIdea(Number(c.dataset.close)); await draw(); }
+      catch (err) { toast('Could not save that. Try again.', 'error'); }
+    });
+    box.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await api.addIdea(new FormData(e.target).get('title').trim()); await draw(); }
+      catch (err) { toast('Could not add that idea.', 'error'); }
+    });
+    await draw();
+  };
+
+  let itemData = null;
+  views.items = async () => {
+    setTitle('Item lookup');
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Item lookup</div>
+      <div class="panel pad item-page"><h1>Item lookup</h1>
+        <p class="muted">Type an item to see what drops it, which shop sells it and what it is worth.</p>
+        <input class="item-search" type="search" placeholder="Item name, e.g. dragon hatchet" aria-label="Item name" autocomplete="off">
+        <div id="item-root"><p class="muted">Loading...</p></div></div>`;
+    const box = $('#item-root'), input = $('.item-search');
+    try { itemData ||= await (await fetch('data/items.json', { cache: 'no-cache' })).json(); }
+    catch (e) { box.innerHTML = '<p class="muted">The item list is not ready yet. Try again later.</p>'; return; }
+    const names = Object.keys(itemData);
+    const KINDS = ['Dropped by', 'Sold at', 'From boxes and chests'];
+    const show = (name) => {
+      const it = itemData[name];
+      box.innerHTML = `<button type="button" class="btn sm ghost" data-back>‹ Back</button><h2>${esc(name)}</h2><p>Worth about <b>${it.v.toLocaleString('en-US')} coins</b></p>`
+        + KINDS.map((title, k) => {
+          const rows = it.s.filter((s) => s[0] === k);
+          return rows.length ? `<h3>${title}</h3><ul class="item-sources">${rows.map((s) => `<li><b>${esc(s[1])}</b><span class="muted">${esc(s[2])}</span></li>`).join('')}</ul>` : '';
+        }).join('');
+    };
+    const search = () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { box.innerHTML = `<p class="muted">${names.length.toLocaleString('en-US')} items listed. Type at least two letters.</p>`; return; }
+      const found = names.filter((n) => n.toLowerCase().includes(q))
+        .sort((a, b) => b.toLowerCase().startsWith(q) - a.toLowerCase().startsWith(q) || a.length - b.length).slice(0, 40);
+      if (found.length === 1) return show(found[0]);
+      box.innerHTML = found.length ? found.map((n) => `<button type="button" class="item-hit" data-item="${esc(n)}">${esc(n)}</button>`).join('')
+        : '<p class="muted">Nothing by that name drops or is sold right now.</p>';
+    };
+    input.addEventListener('input', search);
+    box.addEventListener('click', (e) => {
+      const hit = e.target.closest('[data-item]');
+      if (hit) show(hit.dataset.item); else if (e.target.closest('[data-back]')) search();
+    });
+    search();
+    input.focus();
+  };
+
   const routes = [
+    [/^\/roadmap$/, views.roadmap],
+    [/^\/vote$/, views.vote],
+    [/^\/items$/, views.items],
     [/^\/?$/, views.home],
     [/^\/play$/, views.play],
     [/^\/forums$/, views.forums],

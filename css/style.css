@@ -582,3 +582,18 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .ftests .ft-dot.on { background: #3ccf6e; }
 .ftests .ft-reward { margin-bottom: 14px; }
 .ftests .ft-reward-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.road-pic { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.vote-row { margin: 14px 0; }
+.vote-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.vote-top b { flex: 1; }
+.vote-bar { display: block; height: 8px; background: var(--panel-2); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.vote-bar i { display: block; height: 100%; background: var(--red); }
+.vote-add, .item-search { margin-top: 14px; }
+.vote-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.vote-add input { flex: 1; min-width: 220px; }
+.item-search { width: 100%; }
+.item-hit { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 9px 12px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.item-hit:hover { border-color: var(--gold); }
+.item-sources { list-style: none; padding: 0; }
+.item-sources li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.ftests .ft-board { margin-bottom: 14px; }

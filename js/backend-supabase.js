@@ -146,6 +146,25 @@ window.makeSupabaseBackend = (cfg) => {
       const { data } = await sb.from('server_status').select('*').eq('id', 1).maybeSingle();
       return data;
     },
+    // Vote page (supabase/poll.sql)
+    async pollResults() {
+      return ok(await sb.rpc('poll_results'));
+    },
+    async myVote() {
+      if (!me) return null;
+      const { data } = await sb.from('poll_votes').select('option_id').eq('profile_id', uid()).maybeSingle();
+      return data?.option_id ?? null;
+    },
+    async castVote(option) {
+      return ok(await sb.from('poll_votes').upsert({ profile_id: uid(), option_id: option }));
+    },
+    async addIdea(title) {
+      return ok(await sb.from('poll_options').insert({ title }));
+    },
+    async closeIdea(id) {
+      return ok(await sb.from('poll_options').update({ open: false }).eq('id', id));
+    },
+
     // High Scores (supabase/highscores.sql): every ranked account; the game server refreshes it every minute.
     async highscores() {
       return ok(await sb.from('highscores').select('game_username,display_name,mode_key,mode_name,mode_order,total_level,total_xp,levels,xp,updated_at').range(0, 9999));

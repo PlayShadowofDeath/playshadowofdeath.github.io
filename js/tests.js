@@ -211,8 +211,12 @@ window.makeTestViews = (ctx) => {
       });
       if (!people.length) return '<p class="muted">No beta testers yet.</p>';
       const one = people.find((p) => p.id === who);
-      if (!one) return people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
-      return `<button type="button" class="btn small" data-who="">‹ All testers</button>
+      const board = testers.map((p) => {
+        const mine = events.filter((x) => x.profile_id === p.profile_id && x.test_id !== 'reward-account' && ['ok', 'part', 'bad'].includes(x.mark) && x.who !== 'Claude');
+        return { name: p.username, done: new Set(mine.map((x) => x.test_id)).size, bugs: new Set(mine.filter((x) => x.mark !== 'ok').map((x) => x.test_id)).size };
+      }).sort((a, b) => b.done - a.done);
+      if (!one) return `<div class="panel pad ft-board"><b>Tester leaderboard</b><ol>${board.map((b) => `<li><b>${esc(b.name)}</b> <span class="muted">${b.done} steps finished · ${b.bugs} problems found</span></li>`).join('')}</ol></div>` + people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
+      return `<button type="button" class="btn sm" data-who="">‹ All testers</button>
         <h2>${one.head} <small class="muted">${one.sum}</small></h2>${one.bar}
         <p class="muted">Reward account: <b>${one.account ? esc(one.account) : 'not picked yet'}</b></p>
         ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
@@ -370,7 +374,7 @@ window.makeTestViews = (ctx) => {
         <header class="g-hero"><h1>My Tests</h1>
           <p>Thanks for helping test. These are the things the owner gave you. In game it is the same list: <b>Menu Hub &gt; Beta Panel &gt; My Tests</b> (with a Give kit button). Your character: <b>${esc(self.game_username)}</b>.</p></header>
         <div class="panel pad ft-reward"><b>Your reward</b><p>You earn <b>1 Elite mystery box for every 5 steps</b> you finish. Which character should get them? It has to be your real one, not the test one.</p>
-          <form class="ft-reward-form"><input name="name" maxlength="12" placeholder="Your real character name" aria-label="Your real character name" required><button class="btn small" type="submit">Save</button></form>
+          <form class="ft-reward-form"><input name="name" maxlength="12" placeholder="Your real character name" aria-label="Your real character name" required><button class="btn sm" type="submit">Save</button></form>
           <p class="muted ft-reward-now"></p></div>
         <div id="ft-root"></div></div>`;
     const root = $('#ft-root');

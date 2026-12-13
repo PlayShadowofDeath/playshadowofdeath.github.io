@@ -8,6 +8,20 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Item lookup, roadmap and voting</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="web-lookup">
+    <h3><span class="icon">&#128506;</span>New on the website</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <a href="#/items">Item lookup</a>: search an item to see what drops it, which shop sells it and what it is worth.</li>
+      <li><span class="tag new">NEW</span> <a href="#/roadmap">Roadmap</a>: everything added week by week.</li>
+      <li><span class="tag new">NEW</span> <a href="#/vote">Vote</a> on what gets built next, on the website or in Discord.</li>
+      <li><span class="tag new">NEW</span> A weekly top players post in Discord.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Farming timers</h2>
   <div class="date">December 13, 2026</div>
   <section id="farm-timers">
