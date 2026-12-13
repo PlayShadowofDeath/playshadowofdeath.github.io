@@ -17,6 +17,8 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> <a href="#/roadmap">Roadmap</a>: everything added week by week.</li>
       <li><span class="tag new">NEW</span> <a href="#/vote">Vote</a> on what gets built next, on the website or in Discord.</li>
       <li><span class="tag new">NEW</span> A weekly top players post in Discord.</li>
+      <li><span class="tag new">NEW</span> A <a href="#/halloffame">Hall of Fame</a> with each month’s top players and drops.</li>
+      <li><span class="tag new">NEW</span> See how many are in game from the top of any page.</li>
     </ul>
   </section>
 </div>

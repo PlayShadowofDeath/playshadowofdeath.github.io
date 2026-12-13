@@ -146,6 +146,9 @@ window.makeSupabaseBackend = (cfg) => {
       const { data } = await sb.from('server_status').select('*').eq('id', 1).maybeSingle();
       return data;
     },
+    async hallOfFame() {
+      return ok(await sb.from('hall_of_fame').select('*').order('month', { ascending: false }).limit(24));
+    },
     // Vote page (supabase/poll.sql)
     async pollResults() {
       return ok(await sb.rpc('poll_results'));

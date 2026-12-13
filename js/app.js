@@ -104,12 +104,17 @@
     view.classList.toggle('account-view', /^\/(register|forgot|finish)$/.test(path));
     view.classList.toggle('donation-view', /^\/donate(?:\/|$)/.test(path));
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
-      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/items', 'Items', /^\/items/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/], ['#/donate', 'Donate', /^\/donate/],
+      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/items', 'Items', /^\/items/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
     if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
     else if (S.beta) nav.push(['#/beta', 'My Tests', /^\/beta/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
       + `<a href="#/play" class="play${path === '/play' ? ' on' : ''}">Play now</a>`;
+    const userbox = document.getElementById('userbox');
+    setTimeout(() => {
+      if (!document.getElementById('top-status')) userbox.insertAdjacentHTML('afterbegin', '<span id="top-status" class="top-status" hidden></span>');
+      showTopStatus();
+    }, 0);
     const box = document.getElementById('userbox');
     if (!S.me) {
       previousUnread = 0;
@@ -1499,7 +1504,43 @@
     input.focus();
   };
 
+  views.halloffame = async () => {
+    setTitle('Hall of Fame');
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Hall of Fame</div>
+      <div class="panel pad hall-page"><h1>Hall of Fame</h1><p class="muted">The most XP gained and the big drops, month by month.</p>
+        <div id="hall-root"><p class="muted">Loading...</p></div></div>`;
+    let months = [];
+    try { months = await api.hallOfFame(); } catch (e) { /* the table is not set up yet */ }
+    const box = $('#hall-root');
+    if (!box) return;
+    const name = (m) => new Date(m + '-15').toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    box.innerHTML = months.length ? months.map((m, i) => `<section class="hall-month"><h2>${name(m.month)}${i ? '' : ' <small class="muted">so far</small>'}</h2>
+      <h3>Most XP gained</h3>${m.top.length ? `<ol class="hall-top">${m.top.map((t) => `<li><b>${esc(t.name)}</b><span class="muted">${Number(t.xp).toLocaleString('en-US')} XP</span></li>`).join('')}</ol>` : '<p class="muted">Nobody yet. Go train!</p>'}
+      <h3>Drops <small class="muted">${m.drop_count} this month</small></h3>${m.drops.length ? `<ul class="hall-drops">${m.drops.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : '<p class="muted">No big drops yet.</p>'}</section>`).join('')
+      : '<p class="muted">The first month is being counted. Check back soon.</p>';
+  };
+
+  // the small "game is up" badge in the top bar, asked for at most once a minute
+  let topStatus = null, topStatusAt = 0;
+  async function showTopStatus() {
+    const paint = () => {
+      const el = document.getElementById('top-status');
+      if (!el || !topStatus) return;
+      const up = serverUp(topStatus);
+      el.hidden = false;
+      el.className = 'top-status' + (up ? '' : ' down');
+      el.innerHTML = `<i class="dot ${up ? 'on' : ''}"></i>${up ? `${topStatus.players} in game` : 'Server offline'}`;
+    };
+    paint();
+    if (Date.now() - topStatusAt < 60000) return;
+    topStatusAt = Date.now();
+    topStatus = await api.serverStatus().catch(() => null);
+    paint();
+  }
+  setInterval(showTopStatus, 60000);
+
   const routes = [
+    [/^\/halloffame$/, views.halloffame],
     [/^\/roadmap$/, views.roadmap],
     [/^\/vote$/, views.vote],
     [/^\/items$/, views.items],

@@ -597,3 +597,8 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .item-sources { list-style: none; padding: 0; }
 .item-sources li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 7px 0; border-bottom: 1px solid var(--border); }
 .ftests .ft-board { margin-bottom: 14px; }
+.top-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.top-status[hidden] { display: none; }
+.hall-month { margin-top: 26px; }
+.hall-top li, .hall-drops li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.hall-top li span { float: right; }

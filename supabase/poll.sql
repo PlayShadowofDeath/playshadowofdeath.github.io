@@ -1,5 +1,5 @@
 -- =====================================================================
---  Vote page (#/vote) and the weekly vote in Discord.
+--  Vote page (#/vote), the weekly vote in Discord, and the Hall of Fame page (#/halloffame).
 --  Run this ONCE in Supabase: SQL Editor > New query > paste > Run.
 --
 --  Everyone can see the ideas and the totals. Only the owner adds or closes
@@ -49,3 +49,16 @@ insert into public.poll_options (title)
 select t from (values ('A playable pool table'), ('An Adventurers'' Guild with its own dungeon'),
   ('Portable forge and range'), ('A character screen when you sign up')) as s(t)
 where not exists (select 1 from public.poll_options);
+
+-- Hall of Fame: one row per month, filled by the game server. Everyone can read it.
+create table if not exists public.hall_of_fame (
+  month      text primary key,                  -- like 2026-12
+  top        jsonb not null default '[]'::jsonb, -- [{name, xp}]
+  drops      jsonb not null default '[]'::jsonb, -- newest first
+  drop_count int not null default 0
+);
+alter table public.hall_of_fame enable row level security;
+revoke all on public.hall_of_fame from anon, authenticated;
+grant select on public.hall_of_fame to anon, authenticated;
+drop policy if exists "anyone reads hall of fame" on public.hall_of_fame;
+create policy "anyone reads hall of fame" on public.hall_of_fame for select using (true);
