@@ -1,5 +1,6 @@
 -- =====================================================================
---  Vote page (#/vote), the weekly vote in Discord, and the Hall of Fame page (#/halloffame).
+--  Vote page (#/vote), the weekly vote in Discord, the Hall of Fame page (#/halloffame) and
+--  Spotify music on profiles.
 --  Run this ONCE in Supabase: SQL Editor > New query > paste > Run.
 --
 --  Everyone can see the ideas and the totals. Only the owner adds or closes
@@ -62,3 +63,15 @@ revoke all on public.hall_of_fame from anon, authenticated;
 grant select on public.hall_of_fame to anon, authenticated;
 drop policy if exists "anyone reads hall of fame" on public.hall_of_fame;
 create policy "anyone reads hall of fame" on public.hall_of_fame for select using (true);
+
+-- Spotify on profiles: up to 20 playlists, albums and songs, [{id, title, img}]. Only Spotify ids are accepted.
+create or replace function public.music_ok(list jsonb) returns boolean language sql immutable as $$
+  select jsonb_typeof(list) = 'array' and jsonb_array_length(list) <= 20 and not exists (
+    select 1 from jsonb_array_elements(list) x
+    where coalesce(x->>'id', '') !~ '^(playlist|album|track)/[A-Za-z0-9]{22}$'
+       or length(coalesce(x->>'title', '')) > 120
+       or coalesce(x->>'img', '') !~ '^(|https://[a-z0-9.-]+\.(scdn\.co|spotifycdn\.com)/[A-Za-z0-9/_.-]+)$');
+$$;
+alter table public.profiles add column if not exists music jsonb not null default '[]'::jsonb;
+alter table public.profiles drop constraint if exists profiles_music_ok;
+alter table public.profiles add constraint profiles_music_ok check (public.music_ok(music));

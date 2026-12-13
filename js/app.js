@@ -552,11 +552,13 @@
           <div id="feed"></div>
         </div>
         <aside class="side-col">
+          <div id="music-box"></div>
           <div class="panel realm-panel"><div class="panel-head"><h2>Recent threads</h2></div>
             ${threads.map((t) => `<div class="mini-post"><div><a href="#/thread/${t.id}">${esc(t.title)}</a><div class="meta">${esc(t.category?.name || '')} · ${ago(t.created_at)}</div></div></div>`).join('') || '<p class="pad muted">No threads yet.</p>'}
           </div>
         </aside>
       </div>`;
+    window.Music.show($('#music-box'), api, p.id);
     $('#wall-sign-in')?.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
@@ -919,6 +921,7 @@
               <label>Game code<input id="link-code" maxlength="6" required autocomplete="off" style="text-transform:uppercase"></label>
               <button class="btn">Link game account</button>`}
           </form>
+          <div class="panel pad form" id="music-edit"></div>
           <form class="panel pad form" id="email-f">
             <h2>Email</h2><p class="meta">Current: ${esc(m.email || '')}</p>
             <label>New email<input id="email" type="email" required></label><button class="btn ghost">Change email</button>
@@ -933,6 +936,7 @@
             <button class="btn danger" id="reset">Reset demo</button></div>` : ''}
         </div>
       </div>`;
+    window.Music.edit($('#music-edit'), api, m.id);
     let color = m.avatar_color;
     let photo = validAvatarPhoto(m.avatar_photo) ? m.avatar_photo : null;
     let photoRequest = 0, photoPending = false;

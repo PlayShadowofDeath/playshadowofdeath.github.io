@@ -146,6 +146,13 @@ window.makeSupabaseBackend = (cfg) => {
       const { data } = await sb.from('server_status').select('*').eq('id', 1).maybeSingle();
       return data;
     },
+    // Spotify on profiles (supabase/poll.sql adds profiles.music); asked for on its own so profiles load without it
+    async music(id) {
+      return ok(await sb.from('profiles').select('music').eq('id', id).single()).music || [];
+    },
+    async saveMusic(list) {
+      return ok(await sb.from('profiles').update({ music: list }).eq('id', uid()));
+    },
     async hallOfFame() {
       return ok(await sb.from('hall_of_fame').select('*').order('month', { ascending: false }).limit(24));
     },
