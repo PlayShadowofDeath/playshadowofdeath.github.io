@@ -76,6 +76,9 @@ window.makeTestViews = (ctx) => {
 
     const draw = () => {
       sections = merge(data.sections, custom);
+      // headings with nothing a tester can be given go to the bottom (the sort keeps the rest in list order)
+      const last = (s) => (s.tests.every((t) => ownerOnly(s, t)) ? 1 : 0);
+      sections.sort((a, b) => last(a) - last(b));
       state = newest(events);
       root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
           <button class="btn small" data-act="refresh" type="button">Refresh</button><button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear my marks</button></div>
