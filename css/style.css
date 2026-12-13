@@ -526,3 +526,26 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 /* Discord badge left of Log in (2026-12-12) */
 .discord-badge { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 560px) { .discord-badge span { display: none; } }
+
+/* Feature Tests: drop-down sections, testers, Broken tab (Beta Tester Plan.md) */
+.ftests details.ft-sec { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+.ftests details.ft-sec.all-done { border-color: #3f8a56; }
+.ftests details.ft-sec > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; list-style: none; }
+.ftests details.ft-sec > summary::-webkit-details-marker { display: none; }
+.ftests details.ft-sec > summary::before { content: "\25B8"; color: var(--gold); }
+.ftests details.ft-sec[open] > summary::before { content: "\25BE"; }
+.ftests details.ft-sec > summary h2 { margin: 0; }
+.ftests details.ft-sec > summary p { flex-basis: 100%; margin: 0; }
+.ftests .ft-num { margin-left: auto; font-size: 13px; color: var(--muted); } .ftests .ft-num .red { color: #e0565f; }
+.ftests .ft-tabs { display: flex; gap: 8px; margin: 12px 0; }
+.ftests .ft-tabs button, .ftests .ft-retest, .ftests .ft-del { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 6px; font: 600 13px Inter, sans-serif; padding: 6px 12px; cursor: pointer; }
+.ftests .ft-tabs button.on { border-color: var(--gold); color: var(--gold); }
+.ftests .ft-beta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.ftests .ft-add { flex-basis: 100%; } .ftests .ft-add form { display: grid; gap: 6px; margin-top: 8px; }
+.ftests .ft-add input, .ftests .ft-add textarea, .ftests .ft-beta select { background: #0e0e11; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: 14.5px/1.4 Inter, sans-serif; }
+.ftests .ft-who { grid-column: 1 / -1; display: grid; gap: 4px; } .ftests .ft-who:empty { display: none; }
+.ftests .ft-ev { font-size: 14px; border-left: 3px solid var(--border); padding: 2px 0 2px 8px; }
+.ftests .ft-ev.ok { border-color: #5fbf7a; } .ftests .ft-ev.bad { border-color: #e0565f; } .ftests .ft-ev.part, .ftests .ft-ev.fixed { border-color: var(--gold); }
+.ftests .ft-note { color: var(--muted); } .ftests .ft-ev .ft-retest { margin-left: 8px; padding: 2px 10px; }
+.ftests .ft-assign { font-size: 13px; color: var(--gold); cursor: pointer; }
+.ftests input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; padding: 0; vertical-align: middle; accent-color: var(--gold); }

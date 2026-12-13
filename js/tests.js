@@ -1,0 +1,333 @@
+// Feature Tests (#/tests, owner) and My Tests (#/beta, beta testers). Beta Tester Plan.md.
+// The owner's own marks stay in owner_docs 'feature-test-marks' (read by read-test-marks.sh). Tester marks are rows in
+// beta_events (supabase/beta-testers.sql): never changed, the newest row per test + tester is its state.
+window.makeTestViews = (ctx) => {
+  const { api, S, view, needLogin, notFound, setTitle } = ctx;
+  const { esc, toast, errText } = window.U;
+  const $ = (sel, root = view) => root.querySelector(sel);
+  const $$ = (sel, root = view) => [...root.querySelectorAll(sel)];
+  const MARKS = { ok: '&#10003; Works', part: '~ Partly', bad: '&#10007; Broken' };
+  const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const when = (t) => { try { return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
+  const newest = (events) => { // test id -> tester id ('' = owner) -> newest event
+    const m = {};
+    [...events].sort((a, b) => a.id - b.id).forEach((e) => { (m[e.test_id] = m[e.test_id] || {})[e.profile_id || ''] = e; });
+    return m;
+  };
+  const sectionKey = (title) => title.toLowerCase().trim();
+  // the checklist sections plus the owner's own typed tests (merged into a section with the same name)
+  const merge = (sections, custom) => {
+    const out = sections.map((s) => ({ ...s, tests: [...s.tests] }));
+    custom.forEach((c) => {
+      let s = out.find((x) => sectionKey(x.title) === sectionKey(c.section));
+      if (!s) out.push(s = { id: 'my-' + sectionKey(c.section), title: c.section, tag: 'Added by the owner', intro: '', tests: [] });
+      s.tests.push({ id: c.id, do: esc(c.do), should: esc(c.should || ''), custom: true });
+    });
+    return out;
+  };
+  const testRow = (t, extra) => `<li class="ft-test" data-id="${esc(t.id)}"><div class="ft-do">${t.do}</div>
+      <div class="ft-marks">${Object.entries(MARKS).map(([k, l]) => `<button type="button" class="ft-mark ${k}">${l}</button>`).join('')}</div>
+      <div class="ft-should">${t.should}</div>
+      <div class="ft-extra"><textarea placeholder="What happened? What did you see or press?" aria-label="What happened" maxlength="1000"></textarea>
+      <select aria-label="Priority"><option value="">Priority...</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+      <div class="ft-who"></div>${extra || ''}</li>`;
+  const ownerOnly = (s, t) => !!(s.ownerOnly || t?.ownerOnly);
+  const sectionHtml = (s, open, tick) => `<details class="ft-sec" data-sec="${esc(s.id)}"${open ? ' open' : ''}>
+      <summary>${tick && !s.ownerOnly ? `<input type="checkbox" class="ft-assign-sec" aria-label="Assign all of ${esc(s.title)}">` : ''}
+        <h2>${esc(s.title)} <small>${esc(s.tag || '')}</small></h2><span class="ft-num"></span>
+        <p class="muted">${esc(s.intro || '')}</p></summary>
+      <ol class="ft-tests">${s.tests.map((t) => testRow(t, tick ? `${ownerOnly(s, t) ? '<span class="muted">Owner only: can\'t be given to a tester.</span>' : '<label class="ft-assign"><input type="checkbox" class="ft-assign-one"> Assigned</label>'}
+        ${t.custom ? '<button type="button" class="ft-del">Delete this test</button>' : ''}` : '')).join('')}</ol></details>`;
+
+  // ---------------- owner ----------------
+  async function tests() {
+    setTitle('Feature Tests');
+    if (!S.me) return needLogin();
+    if (S.me.role !== 'owner') return notFound();
+    let def = null, saved = null;
+    try { def = await api.ownerDoc('feature-tests'); saved = await api.ownerDoc('feature-test-marks'); }
+    catch (e) { console.warn('feature tests:', e); }
+    view.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a> › Feature tests</div>
+      <div class="guide ftests">
+        <header class="g-hero"><h1>Feature Tests</h1>
+          <p>Private: only the owner account can see this page. Click a heading to open it. Your marks save by themselves, and Claude can read them when you ask.</p></header>
+        <div id="ft-root"></div></div>`;
+    const root = $('#ft-root');
+    if (!def) { root.innerHTML = '<div class="panel pad center muted">No checklist on the server yet. Run <code>push-test-checklist.sh</code> on your PC.</div>'; return; }
+    let data; try { data = JSON.parse(def.html); } catch (e) { root.innerHTML = '<div class="panel pad center muted">The checklist could not be read.</div>'; return; }
+
+    // beta tables may not exist yet: the checklist still works without them
+    let beta = null, testers = [], assigned = [], events = [], custom = [];
+    const loadBeta = async () => {
+      try {
+        [testers, assigned, events, custom] = await Promise.all([api.betaTesters(), api.betaAssignments(), api.betaEvents(), api.betaCustomTests()]);
+        beta = true;
+      } catch (e) { console.warn('beta testers:', e); beta = false; }
+    };
+    await loadBeta();
+
+    const KEY = 'sod-feature-tests-marks';
+    let st = { marks: {}, notes: {}, prio: {} };
+    try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
+    let tab = 'all', picked = '';
+    const openSecs = new Set();
+    let sections = [], state = {}, timer = null;
+
+    const draw = () => {
+      sections = merge(data.sections, custom);
+      state = newest(events);
+      root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
+          <button class="btn small" data-act="refresh" type="button">Refresh</button><button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear my marks</button></div>
+        <div class="ft-tabs"><button type="button" data-tab="all">All tests</button><button type="button" data-tab="broken">Broken</button></div>
+        ${beta ? `<div class="panel pad ft-beta">
+            <label>Give tests to <select class="ft-tester"><option value="">Nobody (just my own list)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
+            <span class="muted">${testers.length ? (picked ? 'Tick a heading for the whole section, or open it and tick single steps.' : '') : 'No beta testers yet: open a player\'s profile and tick Beta Tester.'}</span>
+            <details class="ft-add"><summary>Add my own test</summary>
+              <form><input name="section" placeholder="Heading (for example Herblore)" maxlength="100" required list="ft-headings"><datalist id="ft-headings">${sections.map((s) => `<option value="${esc(s.title)}">`).join('')}</datalist>
+                <textarea name="do" placeholder="What to do" maxlength="600" required></textarea>
+                <textarea name="should" placeholder="What should happen" maxlength="600"></textarea>
+                <input name="kit" placeholder="Items the kit gives, for example: herblore level 99, vial of water x10, clean guam x10" maxlength="400">
+                <button class="btn small" type="submit">Add test</button></form></details>
+          </div>` : '<div class="panel pad muted ft-beta">Beta testers are not switched on yet: run <code>supabase/beta-testers.sql</code> in Supabase (once).</div>'}
+        <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), !!picked)).join('')}</div>`;
+      refresh();
+    };
+
+    const testerEvents = (id) => Object.entries(state[id] || {}).filter(([who, e]) => who && e.mark !== 'clear').map(([, e]) => e);
+    const done = (id) => st.marks[id] === 'ok' || testerEvents(id).some((e) => e.mark === 'ok');
+    const isBroken = (id) => st.marks[id] === 'bad' || st.marks[id] === 'part' || testerEvents(id).some((e) => e.mark === 'bad' || e.mark === 'part' || e.mark === 'fixed');
+    const nameOf = (e) => e.who || testers.find((t) => t.profile_id === e.profile_id)?.username || 'tester';
+    const lastNote = (id, pid) => [...events].filter((e) => e.test_id === id && e.profile_id === pid && e.note).sort((a, b) => b.id - a.id)[0]?.note || '';
+    const whoHtml = (id) => {
+      const lines = testerEvents(id).map((e) => {
+        const note = e.note || (e.mark === 'fixed' || e.mark === 'retest' ? lastNote(id, e.profile_id) : '');
+        const what = e.mark === 'ok' ? `Completed by <b>${esc(nameOf(e))}</b>`
+          : e.mark === 'bad' ? `<b>Broken</b>, says ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || e.who)}`
+          : e.mark === 'part' ? `<b>Partly</b>, says ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || e.who)}`
+          : e.mark === 'fixed' ? '<b>Fixed, ready to retest</b>' : `Sent back to ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || 'tester')}`;
+        const can = e.mark !== 'retest';
+        return `<div class="ft-ev ${e.mark}">${what} · ${when(e.created_at)}${e.prio ? ` · ${esc(e.prio)}` : ''}${note ? ` <span class="ft-note">“${esc(note)}”</span>` : ''}
+          ${can ? `<button type="button" class="ft-retest" data-p="${esc(e.profile_id)}">${e.mark === 'ok' ? 'Reopen' : 'Retest'}</button>` : ''}</div>`;
+      });
+      const mine = state[id]?.['']; // Claude fixed something the owner marked
+      if (mine?.mark === 'fixed' && (st.marks[id] === 'bad' || st.marks[id] === 'part'))
+        lines.push('<div class="ft-ev fixed"><b>Fixed, ready to retest</b> <button type="button" class="ft-retest" data-p="">Retest</button></div>');
+      return lines.join('');
+    };
+
+    const refresh = () => {
+      let ok = 0, part = 0, bad = 0, total = 0, broken = 0;
+      const mine = new Set(assigned.filter((a) => a.profile_id === picked).map((a) => a.test_id));
+      sections.forEach((s) => {
+        const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
+        let n = 0, b = 0, a = 0;
+        s.tests.forEach((t) => {
+          total++;
+          const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), m = st.marks[t.id];
+          li.dataset.state = m || '';
+          if (m === 'ok') ok++; else if (m === 'part') part++; else if (m === 'bad') bad++;
+          const ta = $('textarea', li), sel = $('select', li);
+          if (document.activeElement !== ta) ta.value = st.notes[t.id] || '';
+          sel.value = st.prio[t.id] || '';
+          $('.ft-who', li).innerHTML = whoHtml(t.id);
+          if (done(t.id)) n++;
+          if (isBroken(t.id)) { b++; broken++; }
+          li.hidden = tab === 'broken' && !isBroken(t.id);
+          const box = $('.ft-assign-one', li);
+          if (box) { box.checked = mine.has(t.id); if (box.checked) a++; }
+        });
+        sec.hidden = tab === 'broken' && !b;
+        if (tab === 'broken' && b) sec.open = true;
+        $('.ft-num', sec).innerHTML = `${n} of ${s.tests.length} done${b ? ` · <b class="red">${b} broken</b>` : ''}${a ? ` · ${a} assigned` : ''}`;
+        sec.classList.toggle('all-done', n === s.tests.length);
+        const box = $('.ft-assign-sec', sec);
+        if (box) { const can = s.tests.filter((t) => !ownerOnly(s, t)).length; box.checked = a > 0 && a === can; box.indeterminate = a > 0 && a < can; }
+      });
+      $('.ft-counts', root).innerHTML = `<b>${ok}</b> work · <b>${part}</b> partly · <b>${bad}</b> broken · <b>${total - ok - part - bad}</b> left (mine)`;
+      $('.ft-bar .g', root).style.width = (ok / total * 100) + '%';
+      $('.ft-bar .r', root).style.width = ((part + bad) / total * 100) + '%';
+      $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); if (bt.dataset.tab === 'broken') bt.textContent = `Broken (${broken})`; });
+    };
+
+    const status = (text) => { const el = $('.ft-status', root); if (el) el.textContent = text; };
+    const persist = () => {
+      const text = JSON.stringify(st);
+      try { localStorage.setItem(KEY, text); } catch (e) { /* private window */ }
+      clearTimeout(timer);
+      status('Saving...');
+      timer = setTimeout(async () => {
+        try { await api.saveOwnerDoc('feature-test-marks', text); status('Saved to the server'); }
+        catch (e) { status('Saved in this browser only (run owner-testrun.sql in Supabase to save to the server)'); }
+      }, 700);
+    };
+    const run = async (fn) => { // a beta change: do it, reload, redraw
+      try { await fn(); await loadBeta(); draw(); }
+      catch (e) { toast(errText(e), 'error'); }
+    };
+
+    root.addEventListener('click', async (e) => {
+      const sum = e.target.closest('summary');
+      if (e.target.classList.contains('ft-assign-sec')) return; // ticking the box must not open the section
+      if (sum?.parentElement.classList.contains('ft-sec')) {
+        const sec = sum.parentElement;
+        setTimeout(() => { if (sec.open) openSecs.add(sec.dataset.sec); else openSecs.delete(sec.dataset.sec); }, 0);
+        return;
+      }
+      const mk = e.target.closest('.ft-mark');
+      if (mk) {
+        const id = mk.closest('.ft-test').dataset.id, want = ['ok', 'part', 'bad'].find((k) => mk.classList.contains(k));
+        if (st.marks[id] === want) delete st.marks[id]; else st.marks[id] = want;
+        persist(); refresh(); return;
+      }
+      const back = e.target.closest('.ft-retest');
+      if (back) {
+        const id = back.closest('.ft-test').dataset.id, p = back.dataset.p || null;
+        if (!p) { delete st.marks[id]; persist(); }
+        return run(() => api.betaAddEvent({ test_id: id, profile_id: p, mark: 'retest' }));
+      }
+      const del = e.target.closest('.ft-del');
+      if (del) {
+        if (confirm('Delete this test?')) return run(() => api.betaDeleteCustomTest(del.closest('.ft-test').dataset.id));
+        return;
+      }
+      const t = e.target.closest('[data-tab]');
+      if (t) { tab = t.dataset.tab; draw(); return; }
+      const act = e.target.closest('[data-act]')?.dataset.act;
+      if (act === 'refresh') return run(async () => {});
+      if (act === 'clear') {
+        if (!confirm('Clear every mark and note of YOUR OWN? Tester marks stay.')) return;
+        st = { marks: {}, notes: {}, prio: {} }; persist(); refresh();
+      } else if (act === 'copy') {
+        const lines = ['FEATURE TESTS REPORT'];
+        sections.forEach((s) => s.tests.forEach((t) => {
+          const m = st.marks[t.id];
+          if (m === 'bad' || m === 'part') lines.push('', `[${m === 'bad' ? 'BROKEN' : 'PARTLY'}] ${s.title}: ${strip(t.do)}`, `  Should: ${strip(t.should)}`,
+            `  What happened: ${(st.notes[t.id] || '(no note)').trim()}`, `  Priority: ${st.prio[t.id] || 'not set'}`);
+          testerEvents(t.id).filter((x) => x.mark === 'bad' || x.mark === 'part').forEach((x) => lines.push('',
+            `[${x.mark === 'bad' ? 'BROKEN' : 'PARTLY'}] ${s.title}: ${strip(t.do)}`, `  Should: ${strip(t.should)}`,
+            `  ${nameOf(x)}: ${x.note || '(no note)'}`, `  Priority: ${x.prio || 'not set'}`));
+        }));
+        if (lines.length === 1) lines.push('', 'Nothing marked Partly or Broken.');
+        try { await navigator.clipboard.writeText(lines.join('\n')); toast('Report copied'); } catch (err) { prompt('Copy this report:', lines.join('\n')); }
+      }
+    });
+    root.addEventListener('change', (e) => {
+      if (e.target.classList.contains('ft-tester')) { picked = e.target.value; draw(); return; }
+      const sec = e.target.closest('.ft-sec');
+      if (e.target.classList.contains('ft-assign-sec')) {
+        const s = sections.find((x) => x.id === sec.dataset.sec), ids = s.tests.filter((t) => !ownerOnly(s, t)).map((t) => t.id);
+        return run(() => api.betaAssign(picked, ids, e.target.checked));
+      }
+      if (e.target.classList.contains('ft-assign-one'))
+        return run(() => api.betaAssign(picked, [e.target.closest('.ft-test').dataset.id], e.target.checked));
+    });
+    root.addEventListener('input', (e) => {
+      const li = e.target.closest('.ft-test'); if (!li) return;
+      if (e.target.tagName === 'TEXTAREA') st.notes[li.dataset.id] = e.target.value;
+      else if (e.target.tagName === 'SELECT') st.prio[li.dataset.id] = e.target.value;
+      else return;
+      persist();
+    });
+    root.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      run(() => api.betaAddCustomTest({ id: 'my-' + Date.now().toString(36), section: f.get('section').trim(), do_text: f.get('do').trim(),
+        should_text: f.get('should').trim(), kit: f.get('kit').trim() }));
+    });
+    draw();
+    status(saved ? 'Loaded from the server' : '');
+  }
+
+  // ---------------- beta tester ----------------
+  async function beta() {
+    setTitle('My Tests');
+    if (!S.me) return needLogin();
+    let self = null;
+    try { self = await api.betaSelf(); } catch (e) { console.warn('beta:', e); }
+    if (!self) return notFound();
+    view.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a> › My tests</div>
+      <div class="guide ftests">
+        <header class="g-hero"><h1>My Tests</h1>
+          <p>Thanks for helping test. These are the things the owner gave you. In game it is the same list: <b>Menu Hub &gt; Beta Panel &gt; My Tests</b> (with a Give kit button). Your character: <b>${esc(self.game_username)}</b>.</p></header>
+        <div id="ft-root"></div></div>`;
+    const root = $('#ft-root');
+    let sections = [], state = {}, events = [];
+    const openSecs = new Set();
+    const load = async () => {
+      const [mine, ev] = await Promise.all([api.betaMyTests(), api.betaEvents()]);
+      events = ev;
+      sections = merge(mine.sections || [], mine.custom || []);
+      state = newest(events);
+    };
+    const current = (id) => state[id]?.[self.profile_id];
+    const draw = () => {
+      if (!sections.length) { root.innerHTML = '<div class="panel pad center muted">Nothing assigned to you yet. <button class="btn small" data-act="refresh" type="button">Refresh</button></div>'; return; }
+      root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
+        <button class="btn small" data-act="refresh" type="button">Refresh</button></div>
+        <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), false)).join('')}</div>`;
+      refresh();
+    };
+    const refresh = () => {
+      let ok = 0, red = 0, total = 0;
+      sections.forEach((s) => {
+        const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
+        let n = 0;
+        s.tests.forEach((t) => {
+          total++;
+          const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), e = current(t.id);
+          const m = e && ['ok', 'part', 'bad'].includes(e.mark) ? e.mark : '';
+          li.dataset.state = m;
+          if (m === 'ok') { ok++; n++; } else if (m) red++;
+          const ta = $('textarea', li);
+          if (document.activeElement !== ta) ta.value = m ? e.note || '' : '';
+          $('select', li).value = m ? e.prio || '' : '';
+          const last = [...events].filter((x) => x.test_id === t.id && x.note).sort((a, b) => b.id - a.id)[0]?.note;
+          $('.ft-who', li).innerHTML = e?.mark === 'retest' ? `<div class="ft-ev fixed"><b>Please test this again.</b>${last ? ` Last note: “${esc(last)}”` : ''}</div>`
+            : e?.mark === 'fixed' ? '<div class="ft-ev fixed"><b>Fixed.</b> Waiting for the owner to send it back.</div>' : '';
+        });
+        $('.ft-num', sec).textContent = `${n} of ${s.tests.length} done`;
+        sec.classList.toggle('all-done', n === s.tests.length);
+      });
+      $('.ft-counts', root).innerHTML = `<b>${ok}</b> work · <b>${red}</b> partly or broken · <b>${total - ok - red}</b> left`;
+      $('.ft-bar .g', root).style.width = (ok / total * 100) + '%';
+      $('.ft-bar .r', root).style.width = (red / total * 100) + '%';
+    };
+    const status = (text) => { const el = $('.ft-status', root); if (el) el.textContent = text; };
+    const send = async (li, mark) => {
+      const id = li.dataset.id, sec = li.closest('.ft-sec').dataset.sec;
+      const t = sections.find((s) => s.id === sec);
+      const row = { test_id: id, profile_id: self.profile_id, mark, note: $('textarea', li).value.trim().slice(0, 1000), prio: $('select', li).value,
+        section: t.title.slice(0, 100), label: strip($('.ft-do', li).innerHTML).slice(0, 300) };
+      if (mark === 'clear') { row.note = ''; row.prio = ''; }
+      status('Saving...');
+      try { await api.betaAddEvent(row); events = await api.betaEvents(); state = newest(events); refresh(); status('Saved'); }
+      catch (e) { toast(errText(e), 'error'); status('Not saved'); }
+    };
+    root.addEventListener('click', async (e) => {
+      const sum = e.target.closest('summary');
+      if (sum) {
+        const sec = sum.parentElement;
+        setTimeout(() => { if (sec.open) openSecs.add(sec.dataset.sec); else openSecs.delete(sec.dataset.sec); }, 0);
+        return;
+      }
+      const mk = e.target.closest('.ft-mark');
+      if (mk) {
+        const li = mk.closest('.ft-test'), want = ['ok', 'part', 'bad'].find((k) => mk.classList.contains(k));
+        return send(li, current(li.dataset.id)?.mark === want ? 'clear' : want);
+      }
+      if (e.target.closest('[data-act="refresh"]')) { try { await load(); draw(); } catch (err) { toast(errText(err), 'error'); } }
+    });
+    // a note or priority is saved when the box is left, with the mark already on the step
+    root.addEventListener('change', (e) => {
+      const li = e.target.closest('.ft-test'); if (!li) return;
+      const m = current(li.dataset.id)?.mark;
+      if (m === 'part' || m === 'bad') send(li, m);
+    });
+    try { await load(); draw(); }
+    catch (e) { console.warn('beta:', e); root.innerHTML = '<div class="panel pad center muted">Your tests could not be loaded. Try again in a minute.</div>'; }
+  }
+
+  return { tests, beta };
+};

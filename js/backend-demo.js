@@ -11,6 +11,9 @@ window.makeDemoBackend = () => {
   const seen = {};          // uid -> last heartbeat time (other tabs)
   const delay = (ms = 60) => new Promise((r) => setTimeout(r, ms));
   const now = () => new Date().toISOString();
+  const beta = () => JSON.parse(localStorage.getItem('sod_demo_beta') || '{"testers":[],"assigned":[],"events":[],"custom":[]}');
+  const betaSave = (b) => localStorage.setItem('sod_demo_beta', JSON.stringify(b));
+  const demoSections = [{ id: 'demo', title: 'Demo section', tag: 'Demo', intro: 'Demo steps.', tests: [{ id: 'demo-1', do: 'Click <b>Works</b>.', should: 'It turns green.' }, { id: 'demo-2', do: 'Click <b>Broken</b>.', should: 'A note box opens.' }] }];
   const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 
   function seed() {
@@ -285,11 +288,35 @@ window.makeDemoBackend = () => {
           total_level: levels.reduce((a, b) => a + b, 0), total_xp: xp.reduce((a, b) => a + b, 0), levels, xp, updated_at: now() };
       });
     },
+    // Beta testers, demo version (this browser only).
+    async betaSelf() { return me ? beta().testers.find((t) => t.profile_id === me.id) || null : null; },
+    async betaTesters() { return beta().testers; },
+    async betaTesterOf(id) { return beta().testers.find((t) => t.profile_id === id) || null; },
+    async betaSetTester(id, game) {
+      const b = beta(); b.testers = b.testers.filter((t) => t.profile_id !== id);
+      if (game) b.testers.push({ profile_id: id, game_username: game, username: db().users.find((u) => u.id === id).username });
+      betaSave(b);
+    },
+    async betaAssignments() { return beta().assigned; },
+    async betaAssign(id, ids, on) {
+      const b = beta(); b.assigned = b.assigned.filter((a) => a.profile_id !== id || !ids.includes(a.test_id));
+      if (on) ids.forEach((t) => b.assigned.push({ profile_id: id, test_id: t }));
+      betaSave(b);
+    },
+    async betaEvents() { const b = beta(); return me?.role === 'owner' ? b.events : b.events.filter((e) => e.profile_id === me?.id); },
+    async betaAddEvent(row) { const b = beta(); b.events.push({ note: '', prio: '', ...row, id: b.events.length + 1, who: me.username, created_at: now() }); betaSave(b); },
+    async betaCustomTests() { return beta().custom; },
+    async betaAddCustomTest(r) { const b = beta(); b.custom.push({ id: r.id, section: r.section, do: r.do_text, should: r.should_text, kit: r.kit }); betaSave(b); },
+    async betaDeleteCustomTest(id) { const b = beta(); b.custom = b.custom.filter((c) => c.id !== id); betaSave(b); },
+    async betaMyTests() {
+      const b = beta(), mine = new Set(b.assigned.filter((a) => a.profile_id === me?.id).map((a) => a.test_id));
+      return { sections: demoSections.map((s) => ({ ...s, tests: s.tests.filter((t) => mine.has(t.id)) })).filter((s) => s.tests.length), custom: b.custom.filter((c) => mine.has(c.id)) };
+    },
     async serverStatus() { return { online: true, players: 3, uptime_min: 754, updated_at: now() }; },
     // Demo mode has no owner patch notes: they only live in the real database.
     async saveOwnerDoc(key, html) { localStorage.setItem('demo-owner-doc-' + key, html); },
     async ownerDoc(key) {
-      if (me?.role === 'owner' && key === 'feature-tests') return { html: JSON.stringify({ sections: [{ id: 'demo', title: 'Demo section', tag: 'Demo', intro: 'Demo steps.', tests: [{ id: 'demo-1', do: 'Click <b>Works</b>.', should: 'It turns green.' }, { id: 'demo-2', do: 'Click <b>Broken</b>.', should: 'A note box opens.' }] }] }), updated_at: now() };
+      if (me?.role === 'owner' && key === 'feature-tests') return { html: JSON.stringify({ sections: demoSections }), updated_at: now() };
       if (me?.role === 'owner' && key === 'feature-test-marks') { const v = localStorage.getItem('demo-owner-doc-' + key); return v ? { html: v, updated_at: now() } : null; }
       if (me?.role !== 'owner' || key !== 'patch-notes') return null;
       return {

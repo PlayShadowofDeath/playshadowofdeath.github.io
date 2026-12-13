@@ -159,6 +159,36 @@ window.makeSupabaseBackend = (cfg) => {
       return ok(await sb.from('owner_docs').upsert({ key, html, updated_at: new Date().toISOString() }));
     },
 
+    // Beta testers (supabase/beta-testers.sql): the database decides who sees what.
+    async betaSelf() {
+      if (!me) return null;
+      const { data } = await sb.from('beta_testers').select('profile_id,game_username').eq('profile_id', uid()).maybeSingle();
+      return data;
+    },
+    async betaTesters() {
+      const rows = ok(await sb.from('beta_testers').select('profile_id,game_username,profile:profiles!profile_id(username)').order('added_at'));
+      return rows.map((r) => ({ profile_id: r.profile_id, game_username: r.game_username, username: r.profile?.username || r.game_username }));
+    },
+    async betaTesterOf(profileId) { return ok(await sb.from('beta_testers').select('game_username').eq('profile_id', profileId).maybeSingle()); },
+    async betaSetTester(profileId, gameUsername) {
+      if (!gameUsername) ok(await sb.from('beta_testers').delete().eq('profile_id', profileId));
+      else ok(await sb.from('beta_testers').upsert({ profile_id: profileId, game_username: gameUsername }, { onConflict: 'profile_id' }));
+    },
+    async betaAssignments() { return ok(await sb.from('beta_assignments').select('profile_id,test_id').range(0, 9999)); },
+    async betaAssign(profileId, testIds, on) {
+      if (on) ok(await sb.from('beta_assignments').upsert(testIds.map((t) => ({ profile_id: profileId, test_id: t })), { onConflict: 'profile_id,test_id', ignoreDuplicates: true }));
+      else ok(await sb.from('beta_assignments').delete().eq('profile_id', profileId).in('test_id', testIds));
+    },
+    async betaEvents() { return ok(await sb.from('beta_events').select('*').order('id', { ascending: false }).limit(5000)); },
+    async betaAddEvent(row) { ok(await sb.from('beta_events').insert(row)); },
+    async betaCustomTests() {
+      const rows = ok(await sb.from('beta_tests').select('*').order('created_at'));
+      return rows.map((r) => ({ id: r.id, section: r.section, do: r.do_text, should: r.should_text, kit: r.kit }));
+    },
+    async betaAddCustomTest(row) { ok(await sb.from('beta_tests').insert(row)); },
+    async betaDeleteCustomTest(id) { ok(await sb.from('beta_tests').delete().eq('id', id)); },
+    async betaMyTests() { return ok(await sb.rpc('beta_my_tests')); },
+
     async touch() { if (me) await sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', uid()); },
 
     // ---------- forums ----------
