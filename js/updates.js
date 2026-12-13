@@ -15,6 +15,7 @@ window.UPDATES_HTML = `
     <ul>
       <li><span class="tag new">NEW</span> <b>Achievements</b> in the Menu Hub (My Account): progress bars and coin rewards for levels, bosses, Slayer, raids and more.</li>
       <li><span class="tag new">NEW</span> Type <b>/price</b> in Discord to see what an item is worth and where to get it.</li>
+      <li><span class="tag new">NEW</span> The Blood skin has a new 3D frame: raised tiles, tabs and buttons.</li>
     </ul>
   </section>
 </div>
