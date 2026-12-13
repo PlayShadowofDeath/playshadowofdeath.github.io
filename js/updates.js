@@ -8,6 +8,20 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Farming timers</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="farm-timers">
+    <h3><span class="icon">&#127793;</span>See how long your crops have left</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> Rest the mouse on any farming patch to see the <b>time left</b>, or that it is Ready, Diseased or Dead. Herbs, allotments, flowers, hops, bushes, cactus, mushrooms, trees and fruit trees.</li>
+      <li>Crops only grow while you are logged in, so the timer waits for you.</li>
+      <li><span class="tag fixed">FIXED</span> Long messages in the Inbox and other Menu Hub lists are no longer cut off.</li>
+      <li><span class="tag fixed">FIXED</span> Dismissing a familiar now removes it straight away.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Thieving stalls pay properly</h2>
   <div class="date">December 13, 2026</div>
   <section id="stall-loot">

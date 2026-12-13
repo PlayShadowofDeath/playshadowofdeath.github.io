@@ -25,7 +25,7 @@ window.makeTestViews = (ctx) => {
     });
     return out;
   };
-  const testRow = (t, extra) => `<li class="ft-test" data-id="${esc(t.id)}"><div class="ft-do">${t.do}</div>
+  const testRow = (t, extra) => `<li class="ft-test" data-id="${esc(t.id)}"><div class="ft-do">${t.do.replace(/^<b>\d+\.<\/b>\s*/, '')}</div>
       <div class="ft-marks">${Object.entries(MARKS).map(([k, l]) => `<button type="button" class="ft-mark ${k}">${l}</button>`).join('')}</div>
       <div class="ft-should">${t.should}</div>
       <div class="ft-extra"><textarea placeholder="What happened? What did you see or press?" aria-label="What happened" maxlength="1000"></textarea>
@@ -70,7 +70,8 @@ window.makeTestViews = (ctx) => {
     const KEY = 'sod-feature-tests-marks';
     let st = { marks: {}, notes: {}, prio: {} };
     try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
-    let tab = 'all', picked = '';
+    let tab = '', picked = ''; // '' until the first draw picks Problems (if any) or To do
+    const stay = new Set(); // steps just touched stay on screen until you change tab (so a note can still be typed)
     const openSecs = new Set();
     let sections = [], state = {}, timer = null;
 
@@ -82,7 +83,8 @@ window.makeTestViews = (ctx) => {
       state = newest(events);
       root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
           <button class="btn small" data-act="refresh" type="button">Refresh</button><button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear my marks</button></div>
-        <div class="ft-tabs"><button type="button" data-tab="all">All tests</button><button type="button" data-tab="broken">Broken</button></div>
+        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button></div>
+        <p class="ft-help muted"></p>
         ${beta ? `<div class="panel pad ft-beta">
             <label>Give tests to <select class="ft-tester"><option value="">Nobody (just my own list)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
             <span class="muted">${testers.length ? (picked ? 'Tick a heading for the whole section, or open it and tick single steps.' : '') : 'No beta testers yet: open a player\'s profile and tick Beta Tester.'}</span>
@@ -93,6 +95,7 @@ window.makeTestViews = (ctx) => {
                 <input name="kit" placeholder="Items the kit gives, for example: herblore level 99, vial of water x10, clean guam x10" maxlength="400">
                 <button class="btn small" type="submit">Add test</button></form></details>
           </div>` : '<div class="panel pad muted ft-beta">Beta testers are not switched on yet: run <code>supabase/beta-testers.sql</code> in Supabase (once).</div>'}
+        <div class="ft-cards"></div>
         <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), !!picked)).join('')}</div>`;
       refresh();
     };
@@ -103,7 +106,7 @@ window.makeTestViews = (ctx) => {
     const nameOf = (e) => e.who || testers.find((t) => t.profile_id === e.profile_id)?.username || 'tester';
     const lastNote = (id, pid) => [...events].filter((e) => e.test_id === id && e.profile_id === pid && e.note).sort((a, b) => b.id - a.id)[0]?.note || '';
     const whoHtml = (id) => {
-      const lines = testerEvents(id).map((e) => {
+      const lines = testerEvents(id).filter((e) => e.mark !== 'retest' || assigned.some((x) => x.test_id === id && x.profile_id === e.profile_id)).map((e) => {
         const note = e.note || (e.mark === 'fixed' || e.mark === 'retest' ? lastNote(id, e.profile_id) : '');
         const what = e.mark === 'ok' ? `Completed by <b>${esc(nameOf(e))}</b>`
           : e.mark === 'bad' ? `<b>Broken</b>, says ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || e.who)}`
@@ -119,38 +122,90 @@ window.makeTestViews = (ctx) => {
       return lines.join('');
     };
 
+    // every step is in exactly one place: a problem, done, or still to do
+    const placeOf = (id) => (isBroken(id) ? 'problems' : done(id) ? 'done' : 'todo');
+    const holders = (id) => assigned.filter((x) => x.test_id === id).map((x) => testers.find((t) => t.profile_id === x.profile_id)?.username || 'tester').join(', ');
+    const badgeOf = (id) => {
+      const marks = testerEvents(id).map((e) => e.mark), with_ = holders(id);
+      const place = placeOf(id);
+      if (place === 'done') return ['done', 'Done'];
+      if (place === 'problems') {
+        if (marks.includes('bad') || st.marks[id] === 'bad') return ['bad', 'Broken: needs a fix'];
+        if (marks.includes('fixed') && !marks.includes('part')) return ['fixed', 'Fixed: send it back'];
+        if (state[id]?.['']?.mark === 'fixed' && !marks.includes('part')) return ['fixed', 'Fixed: retest'];
+        return ['part', 'Partly: needs a fix'];
+      }
+      if (testerEvents(id).some((e) => e.mark === 'retest' && assigned.some((x) => x.test_id === id && x.profile_id === e.profile_id))) return ['with', 'Retest waiting' + (with_ ? ': ' + with_ : '')];
+      return with_ ? ['with', 'With ' + with_] : ['none', 'Not tested'];
+    };
+    const HELP = { todo: 'Nobody has finished these yet. The label says who has each one.', problems: 'Marked Broken or Partly. Fixed ones wait here until you press Retest.',
+      done: 'Tested and working.', all: 'Every step.' };
+
+    // the Problems tab: one card per complaint, worst first, with the person's words big
+    const KINDS = { bad: 'Broken', part: 'Partly', fixed: 'Fixed: send it back' };
+    const problemCards = () => {
+      const cards = [];
+      sections.forEach((s) => s.tests.forEach((t, i) => {
+        const add = (kind, who, date, note, pid) => cards.push({ kind, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
+            <div class="ft-card-top"><span class="ft-badge ${kind}">${KINDS[kind]}</span><b>${esc(who)}</b>${date ? ` <span class="muted">${date}</span>` : ''}
+              <button type="button" class="ft-retest" data-p="${esc(pid)}">Retest</button></div>
+            <p class="ft-said">${note ? '“' + esc(note) + '”' : '<span class="muted">No note written.</span>'}</p>
+            <p class="ft-where">${esc(s.title)}, step ${i + 1}</p>
+            <p class="ft-expect"><b>Should:</b> ${t.should}</p>
+            <details><summary>Show the steps</summary><div>${t.do}</div></details></div>` });
+        testerEvents(t.id).filter((e) => e.mark === 'bad' || e.mark === 'part' || e.mark === 'fixed').forEach((e) =>
+          add(e.mark, testers.find((x) => x.profile_id === e.profile_id)?.username || nameOf(e), when(e.created_at), e.note || lastNote(t.id, e.profile_id), e.profile_id));
+        const own = st.marks[t.id];
+        if (own === 'bad' || own === 'part') add(state[t.id]?.['']?.mark === 'fixed' ? 'fixed' : own, 'You', '', st.notes[t.id] || '', '');
+      }));
+      const order = { bad: 0, part: 1, fixed: 2 };
+      return cards.sort((a, b) => order[a.kind] - order[b.kind]).map((c) => c.html).join('');
+    };
+
     const refresh = () => {
-      let ok = 0, part = 0, bad = 0, total = 0, broken = 0;
-      const mine = new Set(assigned.filter((a) => a.profile_id === picked).map((a) => a.test_id));
+      if (!tab) tab = sections.some((s) => s.tests.some((t) => isBroken(t.id))) ? 'problems' : 'todo';
+      const count = { todo: 0, problems: 0, done: 0, all: 0 };
+      const mine = new Set(assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
-        let n = 0, b = 0, a = 0;
+        const n = { todo: 0, problems: 0, done: 0 };
+        let a = 0, shown = 0;
         s.tests.forEach((t) => {
-          total++;
-          const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), m = st.marks[t.id];
+          const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), m = st.marks[t.id], place = placeOf(t.id);
+          count.all++; count[place]++; n[place]++;
           li.dataset.state = m || '';
-          if (m === 'ok') ok++; else if (m === 'part') part++; else if (m === 'bad') bad++;
           const ta = $('textarea', li), sel = $('select', li);
           if (document.activeElement !== ta) ta.value = st.notes[t.id] || '';
           sel.value = st.prio[t.id] || '';
           $('.ft-who', li).innerHTML = whoHtml(t.id);
-          if (done(t.id)) n++;
-          if (isBroken(t.id)) { b++; broken++; }
-          li.hidden = tab === 'broken' && !isBroken(t.id);
+          const [kind, text] = badgeOf(t.id);
+          let badge = $('.ft-badge', li);
+          if (!badge) { badge = document.createElement('span'); li.prepend(badge); }
+          badge.className = 'ft-badge ' + kind;
+          badge.textContent = text;
+          li.hidden = tab !== 'all' && place !== tab && !stay.has(t.id);
+          if (!li.hidden) shown++;
           const box = $('.ft-assign-one', li);
           if (box) { box.checked = mine.has(t.id); if (box.checked) a++; }
         });
-        sec.hidden = tab === 'broken' && !b;
-        if (tab === 'broken' && b) sec.open = true;
-        $('.ft-num', sec).innerHTML = `${n} of ${s.tests.length} done${b ? ` · <b class="red">${b} broken</b>` : ''}${a ? ` · ${a} assigned` : ''}`;
-        sec.classList.toggle('all-done', n === s.tests.length);
+        sec.hidden = !shown;
+        if (tab === 'problems' && shown) sec.open = true;
+        $('.ft-num', sec).innerHTML = [n.todo ? `<b class="c-todo">${n.todo} to do</b>` : '', n.problems ? `<b class="red">${n.problems} ${n.problems === 1 ? 'problem' : 'problems'}</b>` : '',
+          n.done ? `<b class="c-done">${n.done} done</b>` : '', a ? `${a} assigned` : ''].filter(Boolean).join(' · ');
+        sec.classList.toggle('all-done', n.done === s.tests.length);
         const box = $('.ft-assign-sec', sec);
         if (box) { const can = s.tests.filter((t) => !ownerOnly(s, t)).length; box.checked = a > 0 && a === can; box.indeterminate = a > 0 && a < can; }
       });
-      $('.ft-counts', root).innerHTML = `<b>${ok}</b> work · <b>${part}</b> partly · <b>${bad}</b> broken · <b>${total - ok - part - bad}</b> left (mine)`;
-      $('.ft-bar .g', root).style.width = (ok / total * 100) + '%';
-      $('.ft-bar .r', root).style.width = ((part + bad) / total * 100) + '%';
-      $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); if (bt.dataset.tab === 'broken') bt.textContent = `Broken (${broken})`; });
+      $('.ft-counts', root).innerHTML = `<b>${count.done}</b> done · <b>${count.problems}</b> problems · <b>${count.todo}</b> to do`;
+      $('.ft-bar .g', root).style.width = (count.done / count.all * 100) + '%';
+      $('.ft-bar .r', root).style.width = (count.problems / count.all * 100) + '%';
+      const NAMES = { todo: 'To do', problems: 'Problems', done: 'Done', all: 'Everything' };
+      $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); bt.textContent = `${NAMES[bt.dataset.tab]} (${count[bt.dataset.tab]})`; });
+      $('.ft-help', root).textContent = count[tab] ? HELP[tab] : 'Nothing here.';
+      const cards = $('.ft-cards', root);
+      cards.hidden = tab !== 'problems';
+      $('.ft-list', root).hidden = tab === 'problems';
+      cards.innerHTML = tab === 'problems' ? problemCards() : '';
     };
 
     const status = (text) => { const el = $('.ft-status', root); if (el) el.textContent = text; };
@@ -181,11 +236,12 @@ window.makeTestViews = (ctx) => {
       if (mk) {
         const id = mk.closest('.ft-test').dataset.id, want = ['ok', 'part', 'bad'].find((k) => mk.classList.contains(k));
         if (st.marks[id] === want) delete st.marks[id]; else st.marks[id] = want;
+        stay.add(id);
         persist(); refresh(); return;
       }
       const back = e.target.closest('.ft-retest');
       if (back) {
-        const id = back.closest('.ft-test').dataset.id, p = back.dataset.p || null;
+        const id = back.closest('[data-id]').dataset.id, p = back.dataset.p || null;
         if (!p) { delete st.marks[id]; persist(); }
         return run(() => api.betaAddEvent({ test_id: id, profile_id: p, mark: 'retest' }));
       }
@@ -195,7 +251,7 @@ window.makeTestViews = (ctx) => {
         return;
       }
       const t = e.target.closest('[data-tab]');
-      if (t) { tab = t.dataset.tab; draw(); return; }
+      if (t) { tab = t.dataset.tab; stay.clear(); draw(); return; }
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'refresh') return run(async () => {});
       if (act === 'clear') {
@@ -256,8 +312,8 @@ window.makeTestViews = (ctx) => {
           <p>Thanks for helping test. These are the things the owner gave you. In game it is the same list: <b>Menu Hub &gt; Beta Panel &gt; My Tests</b> (with a Give kit button). Your character: <b>${esc(self.game_username)}</b>.</p></header>
         <div id="ft-root"></div></div>`;
     const root = $('#ft-root');
-    let sections = [], state = {}, events = [];
-    const openSecs = new Set();
+    let sections = [], state = {}, events = [], tab = 'todo';
+    const openSecs = new Set(), stay = new Set();
     const load = async () => {
       const [mine, ev] = await Promise.all([api.betaMyTests(), api.betaEvents()]);
       events = ev;
@@ -269,20 +325,27 @@ window.makeTestViews = (ctx) => {
       if (!sections.length) { root.innerHTML = '<div class="panel pad center muted">Nothing assigned to you yet. <button class="btn small" data-act="refresh" type="button">Refresh</button></div>'; return; }
       root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
         <button class="btn small" data-act="refresh" type="button">Refresh</button></div>
+        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="done">Answered</button></div>
+        <p class="ft-help muted"></p>
         <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), false)).join('')}</div>`;
       refresh();
     };
     const refresh = () => {
       let ok = 0, red = 0, total = 0;
+      const count = { todo: 0, done: 0 };
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
-        let n = 0;
+        let n = 0, shown = 0;
         s.tests.forEach((t) => {
           total++;
           const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), e = current(t.id);
           const m = e && ['ok', 'part', 'bad'].includes(e.mark) ? e.mark : '';
           li.dataset.state = m;
           if (m === 'ok') { ok++; n++; } else if (m) red++;
+          const place = !e || e.mark === 'retest' || e.mark === 'clear' ? 'todo' : 'done';
+          count[place]++;
+          li.hidden = place !== tab && !stay.has(t.id);
+          if (!li.hidden) shown++;
           const ta = $('textarea', li);
           if (document.activeElement !== ta) ta.value = m ? e.note || '' : '';
           $('select', li).value = m ? e.prio || '' : '';
@@ -290,12 +353,15 @@ window.makeTestViews = (ctx) => {
           $('.ft-who', li).innerHTML = e?.mark === 'retest' ? `<div class="ft-ev fixed"><b>Please test this again.</b>${last ? ` Last note: “${esc(last)}”` : ''}</div>`
             : e?.mark === 'fixed' ? '<div class="ft-ev fixed"><b>Fixed.</b> Waiting for the owner to send it back.</div>' : '';
         });
-        $('.ft-num', sec).textContent = `${n} of ${s.tests.length} done`;
+        sec.hidden = !shown;
+        $('.ft-num', sec).textContent = `${n} of ${s.tests.length} working`;
         sec.classList.toggle('all-done', n === s.tests.length);
       });
       $('.ft-counts', root).innerHTML = `<b>${ok}</b> work · <b>${red}</b> partly or broken · <b>${total - ok - red}</b> left`;
       $('.ft-bar .g', root).style.width = (ok / total * 100) + '%';
       $('.ft-bar .r', root).style.width = (red / total * 100) + '%';
+      $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); bt.textContent = bt.dataset.tab === 'todo' ? `To do (${count.todo})` : `Answered (${count.done})`; });
+      $('.ft-help', root).textContent = count[tab] ? (tab === 'todo' ? 'What is left for you.' : 'Already answered. You do not need to do these again.') : (tab === 'todo' ? 'All done. Thank you!' : 'Nothing here yet.');
     };
     const status = (text) => { const el = $('.ft-status', root); if (el) el.textContent = text; };
     const send = async (li, mark) => {
@@ -318,9 +384,12 @@ window.makeTestViews = (ctx) => {
       const mk = e.target.closest('.ft-mark');
       if (mk) {
         const li = mk.closest('.ft-test'), want = ['ok', 'part', 'bad'].find((k) => mk.classList.contains(k));
+        stay.add(li.dataset.id);
         return send(li, current(li.dataset.id)?.mark === want ? 'clear' : want);
       }
-      if (e.target.closest('[data-act="refresh"]')) { try { await load(); draw(); } catch (err) { toast(errText(err), 'error'); } }
+      const t = e.target.closest('[data-tab]');
+      if (t) { tab = t.dataset.tab; stay.clear(); refresh(); return; }
+      if (e.target.closest('[data-act="refresh"]')) { try { stay.clear(); await load(); draw(); } catch (err) { toast(errText(err), 'error'); } }
     });
     // a note or priority is saved when the box is left, with the mark already on the step
     root.addEventListener('change', (e) => {
