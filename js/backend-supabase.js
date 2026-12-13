@@ -169,6 +169,7 @@ window.makeSupabaseBackend = (cfg) => {
       const rows = ok(await sb.from('beta_testers').select('profile_id,game_username,profile:profiles!profile_id(username)').order('added_at'));
       return rows.map((r) => ({ profile_id: r.profile_id, game_username: r.game_username, username: r.profile?.username || r.game_username }));
     },
+    async betaIsTester(profileId) { return ok(await sb.rpc('beta_is_tester', { p_id: profileId })) === true; },
     async betaTesterOf(profileId) { return ok(await sb.from('beta_testers').select('game_username').eq('profile_id', profileId).maybeSingle()); },
     async betaSetTester(profileId, gameUsername) {
       if (!gameUsername) ok(await sb.from('beta_testers').delete().eq('profile_id', profileId));

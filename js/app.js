@@ -486,6 +486,7 @@
     const onlineNow = S.online.has(p.id);
     // the owner sees the Beta Tester tick (undefined = beta tables not set up yet)
     const tester = S.me?.role === 'owner' && !self ? await api.betaTesterOf(p.id).catch(() => undefined) : undefined;
+    const isTester = await api.betaIsTester(p.id).catch(() => false); // everyone sees the badge
     const g = p.game;
     const coverColor = /^#[0-9a-f]{6}$/i.test(p.avatar_color) ? p.avatar_color : '#6e2a36';
     let friendBtn = '';
@@ -504,7 +505,7 @@
           <div class="profile-identity">
             <div class="profile-name">
               <h1>${esc(p.username)}</h1>
-              ${badge(p)} ${donor(p)}${p.status === 'banned' ? ' <span class="rank banned">Banned</span>' : ''}
+              ${badge(p)} ${donor(p)}${isTester ? ' <span class="tag beta">Beta Tester</span>' : ''}${p.status === 'banned' ? ' <span class="rank banned">Banned</span>' : ''}
             </div>
             <div class="profile-meta meta">
               <span>${onlineNow ? '<span class="green">● Online now</span>' : p.last_seen ? `Last seen ${ago(p.last_seen)}` : 'Offline'}</span>

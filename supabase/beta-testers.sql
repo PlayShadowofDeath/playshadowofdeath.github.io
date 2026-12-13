@@ -123,3 +123,10 @@ begin
 end $$;
 revoke all on function public.beta_my_tests() from public, anon;
 grant execute on function public.beta_my_tests() to authenticated;
+
+-- The "Beta Tester" badge on a profile page: anyone may ask whether one profile is a tester, nothing else.
+create or replace function public.beta_is_tester(p_id uuid) returns boolean
+language sql stable security definer set search_path = public as $
+  select exists (select 1 from beta_testers where profile_id = p_id);
+$;
+grant execute on function public.beta_is_tester(uuid) to anon, authenticated;

@@ -291,6 +291,7 @@ window.makeDemoBackend = () => {
     // Beta testers, demo version (this browser only).
     async betaSelf() { return me ? beta().testers.find((t) => t.profile_id === me.id) || null : null; },
     async betaTesters() { return beta().testers; },
+    async betaIsTester(id) { return beta().testers.some((t) => t.profile_id === id); },
     async betaTesterOf(id) { return beta().testers.find((t) => t.profile_id === id) || null; },
     async betaSetTester(id, game) {
       const b = beta(); b.testers = b.testers.filter((t) => t.profile_id !== id);
