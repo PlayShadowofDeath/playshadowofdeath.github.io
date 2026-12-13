@@ -153,6 +153,13 @@ window.makeSupabaseBackend = (cfg) => {
     async saveMusic(list) {
       return ok(await sb.from('profiles').update({ music: list }).eq('id', uid()));
     },
+    // a member's profile page background (supabase/poll.sql adds profiles.background)
+    async background(id) {
+      return ok(await sb.from('profiles').select('background').eq('id', id).single()).background || '';
+    },
+    async saveBackground(value, id) {
+      return ok(await sb.from('profiles').update({ background: value }).eq('id', id));
+    },
     async hallOfFame() {
       return ok(await sb.from('hall_of_fame').select('*').order('month', { ascending: false }).limit(24));
     },

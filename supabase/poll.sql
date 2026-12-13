@@ -1,6 +1,6 @@
 -- =====================================================================
 --  Vote page (#/vote), the weekly vote in Discord, the Hall of Fame page (#/halloffame) and
---  Spotify music on profiles.
+--  Spotify music and backgrounds on profiles.
 --  Run this ONCE in Supabase: SQL Editor > New query > paste > Run.
 --
 --  Everyone can see the ideas and the totals. Only the owner adds or closes
@@ -75,3 +75,10 @@ $$;
 alter table public.profiles add column if not exists music jsonb not null default '[]'::jsonb;
 alter table public.profiles drop constraint if exists profiles_music_ok;
 alter table public.profiles add constraint profiles_music_ok check (public.music_ok(music));
+
+-- A member's own profile page background: '' , one of the site's pictures, or a small uploaded JPEG.
+alter table public.profiles add column if not exists background text not null default '';
+alter table public.profiles drop constraint if exists profiles_background_ok;
+alter table public.profiles add constraint profiles_background_ok check (
+  background = '' or background ~ '^preset:[a-z-]{1,30}$'
+  or (length(background) <= 280000 and background ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$'));

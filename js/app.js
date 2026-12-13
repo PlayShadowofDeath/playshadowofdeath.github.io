@@ -559,6 +559,7 @@
         </aside>
       </div>`;
     window.Music.show($('#music-box'), api, p.id);
+    window.ProfileBg.show(view, api, p.id, S.me?.role === 'owner' && !self);
     $('#wall-sign-in')?.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
@@ -922,6 +923,7 @@
               <button class="btn">Link game account</button>`}
           </form>
           <div class="panel pad form" id="music-edit"></div>
+          <div class="panel pad form" id="bg-edit"></div>
           <form class="panel pad form" id="email-f">
             <h2>Email</h2><p class="meta">Current: ${esc(m.email || '')}</p>
             <label>New email<input id="email" type="email" required></label><button class="btn ghost">Change email</button>
@@ -937,6 +939,7 @@
         </div>
       </div>`;
     window.Music.edit($('#music-edit'), api, m.id);
+    window.ProfileBg.edit($('#bg-edit'), api, m.id);
     let color = m.avatar_color;
     let photo = validAvatarPhoto(m.avatar_photo) ? m.avatar_photo : null;
     let photoRequest = 0, photoPending = false;

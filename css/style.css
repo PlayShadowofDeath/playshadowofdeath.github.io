@@ -612,3 +612,11 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .mu-item small { display: block; }
 .mu-add { display: flex; gap: 8px; flex-wrap: wrap; }
 .mu-add input { flex: 1; min-width: 200px; }
+.profile-bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center; pointer-events: none; }
+.profile-bg-remove { margin-bottom: 14px; }
+.bg-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bg-picks button { height: 64px; border: 2px solid var(--border); border-radius: 8px; background-size: cover; background-position: center; cursor: pointer; display: flex; align-items: flex-end; padding: 0; overflow: hidden; }
+.bg-picks button span { width: 100%; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; padding: 2px; }
+.bg-picks button.on { border-color: var(--gold); }
+.bg-preview { height: 130px; border-radius: 8px; border: 1px solid var(--border); background-size: cover; background-position: center; }
+.bg-preview[hidden] { display: none; }
