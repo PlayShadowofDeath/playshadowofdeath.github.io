@@ -83,7 +83,7 @@ window.makeTestViews = (ctx) => {
       state = newest(events);
       root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
           <button class="btn small" data-act="refresh" type="button">Refresh</button><button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear my marks</button></div>
-        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button></div>
+        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button><button type="button" data-tab="assigned">Assigned</button></div>
         <p class="ft-help muted"></p>
         ${beta ? `<div class="panel pad ft-beta">
             <label>Give tests to <select class="ft-tester"><option value="">Nobody (just my own list)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
@@ -139,7 +139,7 @@ window.makeTestViews = (ctx) => {
       return with_ ? ['with', 'With ' + with_] : ['none', 'Not tested'];
     };
     const HELP = { todo: 'Nobody has finished these yet. The label says who has each one.', problems: 'Marked Broken or Partly. Fixed ones wait here until you press Retest.',
-      done: 'Tested and working.', all: 'Every step.' };
+      done: 'Tested and working.', all: 'Every step.', assigned: 'Who has what. Only the steps each tester has been given.' };
 
     // the Problems tab: one card per complaint, worst first, with the person's words big
     const KINDS = { bad: 'Broken', part: 'Partly', fixed: 'Fixed: send it back' };
@@ -162,9 +162,31 @@ window.makeTestViews = (ctx) => {
       return cards.sort((a, b) => order[a.kind] - order[b.kind]).map((c) => c.html).join('');
     };
 
+    // the Assigned tab: each tester with only the steps they were given, unanswered ones first
+    const assignedHtml = () => {
+      const steps = [];
+      sections.forEach((s) => s.tests.forEach((t, i) => steps.push({ s, t, i })));
+      return testers.map((p) => {
+        const got = new Set(assigned.filter((x) => x.profile_id === p.profile_id).map((x) => x.test_id));
+        const rows = steps.filter((x) => got.has(x.t.id)).map(({ s, t, i }) => {
+          const e = state[t.id]?.[p.profile_id], m = e?.mark;
+          const [kind, text, order] = !m || m === 'clear' ? ['none', 'Not done yet', 1] : m === 'retest' ? ['with', 'Retest waiting', 0]
+            : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
+          const note = m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
+          return { order, left: order < 2, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
+              <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b></div>
+              ${note ? `<p class="ft-said">“${esc(note)}”</p>` : ''}
+              <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
+        }).sort((a, b) => a.order - b.order);
+        const left = rows.filter((r) => r.left).length;
+        return `<h2>${esc(p.username)} (${esc(p.game_username)}) <small class="muted">${rows.length} assigned · ${left} still to do</small></h2>
+          ${rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
+      }).join('') || '<p class="muted">No beta testers yet.</p>';
+    };
+
     const refresh = () => {
       if (!tab) tab = sections.some((s) => s.tests.some((t) => isBroken(t.id))) ? 'problems' : 'todo';
-      const count = { todo: 0, problems: 0, done: 0, all: 0 };
+      const count = { todo: 0, problems: 0, done: 0, all: 0, assigned: assigned.length };
       const mine = new Set(assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
@@ -199,13 +221,14 @@ window.makeTestViews = (ctx) => {
       $('.ft-counts', root).innerHTML = `<b>${count.done}</b> done · <b>${count.problems}</b> problems · <b>${count.todo}</b> to do`;
       $('.ft-bar .g', root).style.width = (count.done / count.all * 100) + '%';
       $('.ft-bar .r', root).style.width = (count.problems / count.all * 100) + '%';
-      const NAMES = { todo: 'To do', problems: 'Problems', done: 'Done', all: 'Everything' };
+      const NAMES = { todo: 'To do', problems: 'Problems', done: 'Done', all: 'Everything', assigned: 'Assigned' };
       $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); bt.textContent = `${NAMES[bt.dataset.tab]} (${count[bt.dataset.tab]})`; });
-      $('.ft-help', root).textContent = count[tab] ? HELP[tab] : 'Nothing here.';
+      $('.ft-help', root).textContent = count[tab] || tab === 'assigned' ? HELP[tab] : 'Nothing here.';
       const cards = $('.ft-cards', root);
-      cards.hidden = tab !== 'problems';
-      $('.ft-list', root).hidden = tab === 'problems';
-      cards.innerHTML = tab === 'problems' ? problemCards() : '';
+      const asCards = tab === 'problems' || tab === 'assigned';
+      cards.hidden = !asCards;
+      $('.ft-list', root).hidden = asCards;
+      cards.innerHTML = tab === 'problems' ? problemCards() : tab === 'assigned' ? assignedHtml() : '';
     };
 
     const status = (text) => { const el = $('.ft-status', root); if (el) el.textContent = text; };
