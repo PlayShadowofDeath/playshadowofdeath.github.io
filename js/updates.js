@@ -15,6 +15,7 @@ window.UPDATES_HTML = `
     <ul>
       <li><span class="tag new">NEW</span> When a boss event starts, a pop-up asks if you want to teleport there (or type <b>::bossevent</b>).</li>
       <li><span class="tag new">NEW</span> Beat every wave to win prizes. The lights go out between waves. You keep your items if you die.</li>
+      <li><span class="tag new">NEW</span> Each event has its own name, and chat counts down to the start.</li>
     </ul>
   </section>
 </div>
