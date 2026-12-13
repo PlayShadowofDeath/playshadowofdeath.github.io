@@ -1477,7 +1477,7 @@
       const it = itemData[name];
       box.innerHTML = `<button type="button" class="btn sm ghost" data-back>‹ Back</button><h2>${esc(name)}</h2><p>Worth about <b>${it.v.toLocaleString('en-US')} coins</b></p>`
         + KINDS.map((title, k) => {
-          const rows = it.s.filter((s) => s[0] === k);
+          const rows = it.s.filter((s) => s[0] === k && !/\btest\b/i.test(s[1])); // the owner's test boxes
           return rows.length ? `<h3>${title}</h3><ul class="item-sources">${rows.map((s) => `<li><b>${esc(s[1])}</b><span class="muted">${esc(s[2])}</span></li>`).join('')}</ul>` : '';
         }).join('');
     };
