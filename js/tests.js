@@ -14,6 +14,9 @@ window.makeTestViews = (ctx) => {
     [...events].sort((a, b) => a.id - b.id).forEach((e) => { (m[e.test_id] = m[e.test_id] || {})[e.profile_id || ''] = e; });
     return m;
   };
+  // a note and, under it, the details the game added by itself
+  const said = (note) => { const [main, auto] = String(note).split(/\s*\[Auto\]\s*/); return `“${esc(main)}”${auto ? ` <small class="muted ft-auto">${esc(auto)}</small>` : ''}`; };
+  const confused = (e) => String(e.note || '').startsWith('Confusing step');
   const sectionKey = (title) => title.toLowerCase().trim();
   // the checklist sections plus the owner's own typed tests (merged into a section with the same name)
   const merge = (sections, custom) => {
@@ -114,7 +117,7 @@ window.makeTestViews = (ctx) => {
           : e.mark === 'part' ? `<b>Partly</b>, says ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || e.who)}`
           : e.mark === 'fixed' ? '<b>Fixed, ready to retest</b>' : `Sent back to ${esc(testers.find((t) => t.profile_id === e.profile_id)?.username || 'tester')}`;
         const can = e.mark !== 'retest';
-        return `<div class="ft-ev ${e.mark}">${what} · ${when(e.created_at)}${e.prio ? ` · ${esc(e.prio)}` : ''}${note ? ` <span class="ft-note">“${esc(note)}”</span>` : ''}
+        return `<div class="ft-ev ${e.mark}">${what} · ${when(e.created_at)}${e.prio ? ` · ${esc(e.prio)}` : ''}${note ? ` <span class="ft-note">${said(note)}</span>` : ''}
           ${can ? `<button type="button" class="ft-retest" data-p="${esc(e.profile_id)}">${e.mark === 'ok' ? 'Reopen' : 'Retest'}</button>` : ''}</div>`;
       });
       const mine = state[id]?.['']; // Claude fixed something the owner marked
@@ -134,7 +137,7 @@ window.makeTestViews = (ctx) => {
         if (marks.includes('bad') || st.marks[id] === 'bad') return ['bad', 'Broken: needs a fix'];
         if (marks.includes('fixed') && !marks.includes('part')) return ['fixed', 'Fixed: send it back'];
         if (state[id]?.['']?.mark === 'fixed' && !marks.includes('part')) return ['fixed', 'Fixed: retest'];
-        return ['part', 'Partly: needs a fix'];
+        return ['part', testerEvents(id).some(confused) ? 'Confusing: reword it' : 'Partly: needs a fix'];
       }
       if (testerEvents(id).some((e) => e.mark === 'retest' && assigned.some((x) => x.test_id === id && x.profile_id === e.profile_id))) return ['with', 'Retest waiting' + (with_ ? ': ' + with_ : '')];
       return with_ ? ['with', 'With ' + with_] : ['none', 'Not tested'];
@@ -148,9 +151,9 @@ window.makeTestViews = (ctx) => {
       const cards = [];
       sections.forEach((s) => s.tests.forEach((t, i) => {
         const add = (kind, who, date, note, pid) => cards.push({ kind, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
-            <div class="ft-card-top"><span class="ft-badge ${kind}">${KINDS[kind]}</span><b>${esc(who)}</b>${date ? ` <span class="muted">${date}</span>` : ''}
+            <div class="ft-card-top"><span class="ft-badge ${kind}">${kind === 'part' && String(note).startsWith('Confusing step') ? 'Confusing: reword it' : KINDS[kind]}</span><b>${esc(who)}</b>${date ? ` <span class="muted">${date}</span>` : ''}
               <button type="button" class="ft-retest" data-p="${esc(pid)}">Retest</button></div>
-            <p class="ft-said">${note ? '“' + esc(note) + '”' : '<span class="muted">No note written.</span>'}</p>
+            <p class="ft-said">${note ? said(note) : '<span class="muted">No note written.</span>'}</p>
             <p class="ft-where">${esc(s.title)}, step ${i + 1}</p>
             <p class="ft-expect"><b>Should:</b> ${t.should}</p>
             <details><summary>Show the steps</summary><div>${t.do}</div></details></div>` });
@@ -172,22 +175,25 @@ window.makeTestViews = (ctx) => {
         const rows = steps.filter((x) => got.has(x.t.id)).map(({ s, t, i }) => {
           const e = state[t.id]?.[p.profile_id], m = e?.mark;
           const [kind, text, order] = !m || m === 'clear' ? ['none', 'Not done yet', 1] : m === 'retest' ? ['with', 'Retest waiting', 0]
-            : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
+            : m === 'part' && confused(e) ? ['part', 'Confusing', 2] : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
           const note = m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
-          return { order, left: order < 2, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
+          return { order, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
               <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b></div>
-              ${note ? `<p class="ft-said">“${esc(note)}”</p>` : ''}
+              ${note ? `<p class="ft-said">${said(note)}</p>` : ''}
               <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
         }).sort((a, b) => a.order - b.order);
         const left = rows.filter((r) => r.left).length;
         const head = `<b>${esc(p.username)}</b> <span class="muted">(${esc(p.game_username)})</span>`;
-        return { id: p.profile_id, head, rows, sum: `${rows.length} assigned · ${left} still to do` };
+        const works = rows.filter((r) => r.works).length, bad = rows.filter((r) => r.bad).length, n = rows.length || 1;
+        const last = events.filter((x) => x.profile_id === p.profile_id && ['ok', 'part', 'bad'].includes(x.mark)).sort((a, b) => b.id - a.id)[0];
+        const bar = `<span class="ft-bar ft-person-bar"><i class="g" style="width:${works / n * 100}%"></i><i class="r" style="width:${bad / n * 100}%"></i></span>`;
+        return { id: p.profile_id, head, rows, bar, sum: `${works} work · ${bad} problems · ${left} to do · ${last ? 'last tested ' + when(last.created_at) : 'not tested yet'}` };
       });
       if (!people.length) return '<p class="muted">No beta testers yet.</p>';
       const one = people.find((p) => p.id === who);
-      if (!one) return people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span></button>`).join('');
+      if (!one) return people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
       return `<button type="button" class="btn small" data-who="">‹ All testers</button>
-        <h2>${one.head} <small class="muted">${one.sum}</small></h2>
+        <h2>${one.head} <small class="muted">${one.sum}</small></h2>${one.bar}
         ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
     };
 

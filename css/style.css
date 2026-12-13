@@ -573,3 +573,6 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .ftests .ft-ev .ft-note { display: block; margin-top: 3px; font-size: 16.5px; color: var(--text); }
 .ft-person { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; width: 100%; margin: 0 0 8px; padding: 14px 16px; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid rgba(160,160,160,.35); border-radius: 8px; cursor: pointer; }
 .ft-person:hover { border-color: currentColor; }
+.ftests .ft-person-bar { flex-basis: 100%; }
+.ftests h2 + .ft-person-bar { display: flex; margin: 0 0 12px; }
+.ft-auto { display: block; font-size: 12px; font-style: normal; margin-top: 4px; }
