@@ -8,6 +8,19 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Thieving stalls pay properly</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="stall-loot">
+    <h3><span class="icon">&#128176;</span>Steal it, then sell it to the Fence</h3>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> The home thieving stalls now give <b>stolen goods</b>, one every steal. They don&#39;t stack.</li>
+      <li><span class="tag new">NEW</span> The <b>Fence</b> stands beside the stalls and buys them: silk 5K, cake 12K, silverware 22K, talisman 32K, gem 44K, scimitar 60K. The higher the stall, the more it pays.</li>
+      <li><span class="tag new">NEW</span> Only the stalls give them and only the Fence buys them.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Drop parties</h2>
   <div class="date">December 12, 2026</div>
   <section id="drop-party">
