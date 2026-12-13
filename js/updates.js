@@ -8,6 +8,18 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Achievements and Discord price check</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="milestones">
+    <h3><span class="icon">&#127942;</span>New goals to chase</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Achievements</b> in the Menu Hub (My Account): progress bars and coin rewards for levels, bosses, Slayer, raids and more.</li>
+      <li><span class="tag new">NEW</span> Type <b>/price</b> in Discord to see what an item is worth and where to get it.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Item lookup, roadmap and voting</h2>
   <div class="date">December 13, 2026</div>
   <section id="web-lookup">
