@@ -608,7 +608,7 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .mu-row { cursor: pointer; }
 .mu-row:hover, .mu-row.on { border-color: var(--gold); }
 .mu-row img, .mu-item img, .mu-nocover { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none; display: grid; place-items: center; }
-.mu-row span, .mu-item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-row span:not(.mu-nocover), .mu-item > span:not(.mu-nocover) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mu-item small { display: block; }
 .mu-add { display: flex; gap: 8px; flex-wrap: wrap; }
 .mu-add input { flex: 1; min-width: 200px; }
