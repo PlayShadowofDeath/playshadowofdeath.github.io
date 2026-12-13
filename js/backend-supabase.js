@@ -160,6 +160,16 @@ window.makeSupabaseBackend = (cfg) => {
     async saveBackground(value, id) {
       return ok(await sb.from('profiles').update({ background: value }).eq('id', id));
     },
+    // Events calendar (supabase/poll.sql): upcoming events, plus ones that started in the last two hours
+    async events() {
+      return ok(await sb.from('site_events').select('*').gte('starts_at', new Date(Date.now() - 2 * 3600000).toISOString()).order('starts_at').limit(30));
+    },
+    async addEvent(row) {
+      return ok(await sb.from('site_events').insert(row));
+    },
+    async removeEvent(id) {
+      return ok(await sb.from('site_events').delete().eq('id', id));
+    },
     async hallOfFame() {
       return ok(await sb.from('hall_of_fame').select('*').order('month', { ascending: false }).limit(24));
     },

@@ -620,3 +620,15 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .bg-picks button.on { border-color: var(--gold); }
 .bg-preview { height: 130px; border-radius: 8px; border: 1px solid var(--border); background-size: cover; background-position: center; }
 .bg-preview[hidden] { display: none; }
+.nav-more { position: relative; }
+.nav-more summary { list-style: none; cursor: pointer; padding: 8px 12px; font-weight: 600; color: var(--text); white-space: nowrap; border-radius: 6px; }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary.on, .nav-more[open] summary { color: var(--gold-hi); }
+.topbar .nav-more .menu-list { z-index: 60; }
+.topbar #nav .nav-more .menu-list a { text-align: left; }
+.event-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.event-count { min-width: 130px; font-weight: 700; color: var(--gold-hi); }
+.event-body { flex: 1; min-width: 200px; }
+.event-body span { display: block; font-size: 13px; }
+.event-body p { margin: 6px 0 0; }
+.event-add { margin-top: 22px; }

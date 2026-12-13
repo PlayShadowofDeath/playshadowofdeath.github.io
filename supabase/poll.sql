@@ -82,3 +82,20 @@ alter table public.profiles drop constraint if exists profiles_background_ok;
 alter table public.profiles add constraint profiles_background_ok check (
   background = '' or background ~ '^preset:[a-z-]{1,30}$'
   or (length(background) <= 280000 and background ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$'));
+
+-- Events calendar (#/events and the Discord "Upcoming events" message). Only the owner adds or removes.
+create table if not exists public.site_events (
+  id         bigint generated always as identity primary key,
+  title      text not null check (length(title) between 3 and 100),
+  starts_at  timestamptz not null,
+  details    text not null default '' check (length(details) <= 300),
+  created_at timestamptz not null default now()
+);
+alter table public.site_events enable row level security;
+revoke all on public.site_events from anon, authenticated;
+grant select on public.site_events to anon, authenticated;
+grant insert, update, delete on public.site_events to authenticated;
+drop policy if exists "anyone reads events" on public.site_events;
+create policy "anyone reads events" on public.site_events for select using (true);
+drop policy if exists "owner manages events" on public.site_events;
+create policy "owner manages events" on public.site_events for all using (public.is_owner()) with check (public.is_owner());

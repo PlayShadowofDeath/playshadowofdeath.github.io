@@ -21,6 +21,8 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> Give your profile page its own background: one of our pictures or your own.</li>
       <li><span class="tag new">NEW</span> A <a href="#/halloffame">Hall of Fame</a> with each month’s top players and drops.</li>
       <li><span class="tag new">NEW</span> See how many are in game from the top of any page.</li>
+      <li><span class="tag new">NEW</span> An <a href="#/events">Events</a> calendar with countdowns, also posted in Discord.</li>
+      <li><span class="tag changed">CHANGED</span> Less used pages now sit under the <b>More</b> button.</li>
     </ul>
   </section>
 </div>

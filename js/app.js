@@ -104,11 +104,14 @@
     view.classList.toggle('account-view', /^\/(register|forgot|finish)$/.test(path));
     view.classList.toggle('donation-view', /^\/donate(?:\/|$)/.test(path));
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
-      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/items', 'Items', /^\/items/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/], ['#/donate', 'Donate', /^\/donate/],
+      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/events', 'Events', /^\/events/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
-    if (S.me?.role === 'owner') nav.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
-    else if (S.beta) nav.push(['#/beta', 'My Tests', /^\/beta/]);
+    // the rest sit under the More button so the menu stays on one line
+    const more = [['#/items', 'Item lookup', /^\/items/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/]];
+    if (S.me?.role === 'owner') more.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
+    else if (S.beta) more.push(['#/beta', 'My Tests', /^\/beta/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
+      + `<details class="nav-more"><summary class="${more.some(([, , re]) => re.test(path)) ? 'on' : ''}">More ▾</summary><div class="menu-list">${more.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')}</div></details>`
       + `<a href="#/play" class="play${path === '/play' ? ' on' : ''}">Play now</a>`;
     const userbox = document.getElementById('userbox');
     setTimeout(() => {
@@ -1546,7 +1549,49 @@
   }
   setInterval(showTopStatus, 60000);
 
+  // ---------- Events calendar ----------
+  const countdown = (iso) => {
+    const mins = Math.round((new Date(iso) - Date.now()) / 60000);
+    if (mins <= 0) return 'Happening now';
+    const d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), m = mins % 60;
+    return 'In ' + (d ? `${d} day${d > 1 ? 's' : ''} ` : '') + (h ? `${h} h ` : '') + (d ? '' : `${m} min`);
+  };
+  setInterval(() => document.querySelectorAll('[data-countdown]').forEach((el) => { el.textContent = countdown(el.dataset.countdown); }), 30000);
+
+  views.events = async () => {
+    setTitle('Events');
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Events</div>
+      <div class="panel pad events-page"><h1>Events</h1><p class="muted">Drop parties, game nights and more. Times are shown in your own time zone.</p>
+        <div id="events-root"><p class="muted">Loading...</p></div></div>`;
+    const box = $('#events-root');
+    const owner = S.me?.role === 'owner';
+    const draw = async () => {
+      let list;
+      try { list = await api.events(); } catch (e) { box.innerHTML = '<p class="muted">The calendar opens soon.</p>'; return; }
+      box.innerHTML = (list.length ? list.map((ev) => `<div class="event-row"><div class="event-count" data-countdown="${esc(ev.starts_at)}">${countdown(ev.starts_at)}</div>
+          <div class="event-body"><b>${esc(ev.title)}</b><span class="muted">${new Date(ev.starts_at).toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}</span>${ev.details ? `<p>${esc(ev.details)}</p>` : ''}</div>
+          ${owner ? `<button type="button" class="btn sm ghost" data-remove="${ev.id}">Remove</button>` : ''}</div>`).join('') : '<p class="muted">Nothing is planned right now. Check back soon.</p>')
+        + (owner ? `<form class="event-add form"><h2>Add an event</h2><label>Name<input name="title" maxlength="100" minlength="3" required placeholder="Falador drop party"></label>
+          <label>When (your time)<input name="when" type="datetime-local" required></label>
+          <label>Details (optional)<textarea name="details" maxlength="300" rows="2"></textarea></label><button class="btn">Add event</button></form>` : '');
+    };
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-remove]');
+      if (!b) return;
+      try { await api.removeEvent(Number(b.dataset.remove)); await draw(); } catch (err) { toast('Could not remove it.', 'error'); }
+    });
+    box.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target), when = new Date(f.get('when'));
+      if (!(when > Date.now())) return toast('Pick a time in the future.', 'error');
+      try { await api.addEvent({ title: f.get('title').trim(), starts_at: when.toISOString(), details: f.get('details').trim() }); await draw(); }
+      catch (err) { toast('Could not add that event.', 'error'); }
+    });
+    await draw();
+  };
+
   const routes = [
+    [/^\/events$/, views.events],
     [/^\/halloffame$/, views.halloffame],
     [/^\/roadmap$/, views.roadmap],
     [/^\/vote$/, views.vote],
