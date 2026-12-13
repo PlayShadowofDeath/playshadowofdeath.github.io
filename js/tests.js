@@ -70,6 +70,7 @@ window.makeTestViews = (ctx) => {
     const KEY = 'sod-feature-tests-marks';
     let st = { marks: {}, notes: {}, prio: {} };
     try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
+    let who = ''; // the tester opened on the Assigned tab ('' = the list of names)
     let tab = '', picked = ''; // '' until the first draw picks Problems (if any) or To do
     const stay = new Set(); // steps just touched stay on screen until you change tab (so a note can still be typed)
     const openSecs = new Set();
@@ -166,7 +167,7 @@ window.makeTestViews = (ctx) => {
     const assignedHtml = () => {
       const steps = [];
       sections.forEach((s) => s.tests.forEach((t, i) => steps.push({ s, t, i })));
-      return testers.map((p) => {
+      const people = testers.map((p) => {
         const got = new Set(assigned.filter((x) => x.profile_id === p.profile_id).map((x) => x.test_id));
         const rows = steps.filter((x) => got.has(x.t.id)).map(({ s, t, i }) => {
           const e = state[t.id]?.[p.profile_id], m = e?.mark;
@@ -179,9 +180,15 @@ window.makeTestViews = (ctx) => {
               <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
         }).sort((a, b) => a.order - b.order);
         const left = rows.filter((r) => r.left).length;
-        return `<h2>${esc(p.username)} (${esc(p.game_username)}) <small class="muted">${rows.length} assigned · ${left} still to do</small></h2>
-          ${rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
-      }).join('') || '<p class="muted">No beta testers yet.</p>';
+        const head = `<b>${esc(p.username)}</b> <span class="muted">(${esc(p.game_username)})</span>`;
+        return { id: p.profile_id, head, rows, sum: `${rows.length} assigned · ${left} still to do` };
+      });
+      if (!people.length) return '<p class="muted">No beta testers yet.</p>';
+      const one = people.find((p) => p.id === who);
+      if (!one) return people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span></button>`).join('');
+      return `<button type="button" class="btn small" data-who="">‹ All testers</button>
+        <h2>${one.head} <small class="muted">${one.sum}</small></h2>
+        ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
     };
 
     const refresh = () => {
@@ -273,8 +280,10 @@ window.makeTestViews = (ctx) => {
         if (confirm('Delete this test?')) return run(() => api.betaDeleteCustomTest(del.closest('.ft-test').dataset.id));
         return;
       }
+      const person = e.target.closest('[data-who]');
+      if (person) { who = person.dataset.who; refresh(); return; }
       const t = e.target.closest('[data-tab]');
-      if (t) { tab = t.dataset.tab; stay.clear(); draw(); return; }
+      if (t) { tab = t.dataset.tab; who = ''; stay.clear(); draw(); return; }
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'refresh') return run(async () => {});
       if (act === 'clear') {
