@@ -42,6 +42,23 @@ window.makeTestViews = (ctx) => {
       <ol class="ft-tests">${s.tests.map((t) => testRow(t, tick ? `${ownerOnly(s, t) ? '<span class="muted">Owner only: can\'t be given to a tester.</span>' : '<label class="ft-assign"><input type="checkbox" class="ft-assign-one"> Assigned</label>'}
         ${t.custom ? '<button type="button" class="ft-del">Delete this test</button>' : ''}` : '')).join('')}</ol></details>`;
 
+  // who is testing right now: the game server writes owner_docs 'beta-live' every 20 seconds
+  function watchLive(box) {
+    let timer = null;
+    const show = async () => {
+      let d = null;
+      try { d = JSON.parse((await api.ownerDoc('beta-live'))?.html || 'null'); } catch (e) { /* not written yet */ }
+      if (!d) { box.innerHTML = ''; return; }
+      const mins = (t) => Math.max(0, Math.round((Date.now() - new Date(t)) / 60000));
+      const down = Date.now() - new Date(d.at) > 3 * 60000;
+      box.innerHTML = `<div class="panel pad ft-livebox"><b>Testing right now</b>${down ? `<p class="muted">The game server is not running (last heard ${mins(d.at)} min ago).</p>`
+        : d.testers.map((t) => `<p class="ft-liveline"><span class="ft-dot${t.online ? ' on' : ''}"></span><b>${esc(t.name)}</b> ${!t.online ? '<span class="muted">offline</span>'
+          : t.section ? `${esc(t.section)}: ${esc(t.what)} <span class="muted">· ${mins(t.since)} min on this step</span>` : '<span class="muted">online, no step open</span>'}</p>`).join('')}</div>`;
+    };
+    show();
+    timer = setInterval(() => { if (box.isConnected) show(); else clearInterval(timer); }, 20000);
+  }
+
   // ---------------- owner ----------------
   async function tests() {
     setTitle('Feature Tests');
@@ -55,8 +72,10 @@ window.makeTestViews = (ctx) => {
       <div class="guide ftests">
         <header class="g-hero"><h1>Feature Tests</h1>
           <p>Private: only the owner account can see this page. Click a heading to open it. Your marks save by themselves, and Claude can read them when you ask.</p></header>
+        <div id="ft-live"></div>
         <div id="ft-root"></div></div>`;
     const root = $('#ft-root');
+    watchLive($('#ft-live'));
     if (!def) { root.innerHTML = '<div class="panel pad center muted">No checklist on the server yet. Run <code>push-test-checklist.sh</code> on your PC.</div>'; return; }
     let data; try { data = JSON.parse(def.html); } catch (e) { root.innerHTML = '<div class="panel pad center muted">The checklist could not be read.</div>'; return; }
 

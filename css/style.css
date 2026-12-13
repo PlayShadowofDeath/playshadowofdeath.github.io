@@ -576,3 +576,7 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .ftests .ft-person-bar { flex-basis: 100%; }
 .ftests h2 + .ft-person-bar { display: flex; margin: 0 0 12px; }
 .ft-auto { display: block; font-size: 12px; font-style: normal; margin-top: 4px; }
+.ftests .ft-livebox { margin-bottom: 14px; }
+.ftests .ft-liveline { margin: 8px 0 0; }
+.ftests .ft-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #6b6873; margin-right: 8px; }
+.ftests .ft-dot.on { background: #3ccf6e; }
