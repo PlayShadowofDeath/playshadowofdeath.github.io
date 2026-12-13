@@ -3,6 +3,16 @@
 (function () {
   const sections = [
     {
+      id: 'f-bossevent', title: 'Boss events',
+      lead: 'Hosted live: fight waves of monsters on a walled island for prizes.',
+      points: [
+        'When one starts, a pop-up asks if you want to teleport there.',
+        'Beat every wave to win. The lights go out between waves.',
+        'You keep your items if you die.',
+      ],
+      images: [],
+    },
+    {
       id: 'f-hub', title: 'One Menu Hub for everything',
       lead: 'Press F1 (or the round gold button) and everything is in one glowing window. No hunting through tabs.',
       points: [

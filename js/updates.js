@@ -8,6 +8,18 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Boss events</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="boss-events">
+    <h3><span class="icon">&#9760;</span>Fight in waves for prizes</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> When a boss event starts, a pop-up asks if you want to teleport there (or type <b>::bossevent</b>).</li>
+      <li><span class="tag new">NEW</span> Beat every wave to win prizes. The lights go out between waves. You keep your items if you die.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Achievements and Discord price check</h2>
   <div class="date">December 13, 2026</div>
   <section id="milestones">
