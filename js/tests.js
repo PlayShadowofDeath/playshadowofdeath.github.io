@@ -204,21 +204,23 @@ window.makeTestViews = (ctx) => {
         const left = rows.filter((r) => r.left).length;
         const head = `<b>${esc(p.username)}</b> <span class="muted">(${esc(p.game_username)})</span>`;
         const works = rows.filter((r) => r.works).length, bad = rows.filter((r) => r.bad).length, n = rows.length || 1;
-        const last = events.filter((x) => x.profile_id === p.profile_id && ['ok', 'part', 'bad'].includes(x.mark)).sort((a, b) => b.id - a.id)[0];
+        const account = events.filter((x) => x.profile_id === p.profile_id && x.test_id === 'reward-account').sort((a, b) => b.id - a.id)[0]?.note;
+        const last = events.filter((x) => x.profile_id === p.profile_id && x.test_id !== 'reward-account' && ['ok', 'part', 'bad'].includes(x.mark)).sort((a, b) => b.id - a.id)[0];
         const bar = `<span class="ft-bar ft-person-bar"><i class="g" style="width:${works / n * 100}%"></i><i class="r" style="width:${bad / n * 100}%"></i></span>`;
-        return { id: p.profile_id, head, rows, bar, sum: `${works} work · ${bad} problems · ${left} to do · ${last ? 'last tested ' + when(last.created_at) : 'not tested yet'}` };
+        return { id: p.profile_id, head, rows, bar, account, sum: `${works} work · ${bad} problems · ${left} to do · ${last ? 'last tested ' + when(last.created_at) : 'not tested yet'}` };
       });
       if (!people.length) return '<p class="muted">No beta testers yet.</p>';
       const one = people.find((p) => p.id === who);
       if (!one) return people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
       return `<button type="button" class="btn small" data-who="">‹ All testers</button>
         <h2>${one.head} <small class="muted">${one.sum}</small></h2>${one.bar}
+        <p class="muted">Reward account: <b>${one.account ? esc(one.account) : 'not picked yet'}</b></p>
         ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
     };
 
     const refresh = () => {
       if (!tab) tab = sections.some((s) => s.tests.some((t) => isBroken(t.id))) ? 'problems' : 'todo';
-      const count = { todo: 0, problems: 0, done: 0, all: 0, assigned: assigned.length };
+      const count = { todo: 0, problems: 0, done: 0, all: 0, assigned: assigned.filter((x) => x.test_id !== 'reward-account').length };
       const mine = new Set(assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
@@ -367,9 +369,25 @@ window.makeTestViews = (ctx) => {
       <div class="guide ftests">
         <header class="g-hero"><h1>My Tests</h1>
           <p>Thanks for helping test. These are the things the owner gave you. In game it is the same list: <b>Menu Hub &gt; Beta Panel &gt; My Tests</b> (with a Give kit button). Your character: <b>${esc(self.game_username)}</b>.</p></header>
+        <div class="panel pad ft-reward"><b>Your reward</b><p>You earn <b>1 Elite mystery box for every 5 steps</b> you finish. Which character should get them? It has to be your real one, not the test one.</p>
+          <form class="ft-reward-form"><input name="name" maxlength="12" placeholder="Your real character name" aria-label="Your real character name" required><button class="btn small" type="submit">Save</button></form>
+          <p class="muted ft-reward-now"></p></div>
         <div id="ft-root"></div></div>`;
     const root = $('#ft-root');
     let sections = [], state = {}, events = [], tab = 'todo';
+    const showReward = () => {
+      const now = events.filter((x) => x.profile_id === self.profile_id && x.test_id === 'reward-account').sort((a, b) => b.id - a.id)[0]?.note;
+      $('.ft-reward-now').textContent = now ? `Boxes go to: ${now}. Type the name exactly, a wrong name gets nothing.` : 'No character picked yet.';
+    };
+    $('.ft-reward-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = new FormData(e.target).get('name').trim();
+      if (!/^[A-Za-z0-9_ ]{1,12}$/.test(name)) return toast('That is not a character name.', 'error');
+      try {
+        await api.betaAddEvent({ test_id: 'reward-account', profile_id: self.profile_id, mark: 'ok', note: name, prio: '', section: '', label: 'Reward account' });
+        events = await api.betaEvents(); showReward(); e.target.reset(); toast('Saved');
+      } catch (err) { toast('Could not save yet. Try again in a few minutes.', 'error'); }
+    });
     const openSecs = new Set(), stay = new Set();
     const load = async () => {
       const [mine, ev] = await Promise.all([api.betaMyTests(), api.betaEvents()]);
@@ -454,7 +472,7 @@ window.makeTestViews = (ctx) => {
       const m = current(li.dataset.id)?.mark;
       if (m === 'part' || m === 'bad') send(li, m);
     });
-    try { await load(); draw(); }
+    try { await load(); showReward(); draw(); }
     catch (e) { console.warn('beta:', e); root.innerHTML = '<div class="panel pad center muted">Your tests could not be loaded. Try again in a minute.</div>'; }
   }
 

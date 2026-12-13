@@ -580,3 +580,5 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .ftests .ft-liveline { margin: 8px 0 0; }
 .ftests .ft-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #6b6873; margin-right: 8px; }
 .ftests .ft-dot.on { background: #3ccf6e; }
+.ftests .ft-reward { margin-bottom: 14px; }
+.ftests .ft-reward-form { display: flex; gap: 8px; flex-wrap: wrap; }
