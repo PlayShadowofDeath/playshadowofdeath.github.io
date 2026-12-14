@@ -6,6 +6,17 @@
 //  (they go in the owner-only patch notes).
 // =====================================================================
 window.UPDATES_HTML = `
+<div class="update">
+  <h2>YouTube songs on profiles</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="profile-youtube">
+    <h3><span class="icon">&#127925;</span>Whole songs on your profile</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> Add YouTube links to your profile music (<a href="#/settings">Settings</a>, Music). They play the whole song without signing in.</li>
+      <li><span class="tag changed">CHANGED</span> Spotify only plays a preview to people who aren't signed in to Spotify.</li>
+    </ul>
+  </section>
+</div>
 
 <div class="update">
   <h2>Tidier Menu Hub</h2>
