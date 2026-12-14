@@ -7,6 +7,16 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Fight Kiln fix</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="kiln-fix">
+    <h3><span class="icon">&#128293;</span>Fight Kiln</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> With the start-at-wave-10 donator perk, the Kiln kept repeating wave 10 and could not be finished. It now carries on to wave 11 and beyond.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>YouTube songs on profiles</h2>
   <div class="date">December 13, 2026</div>
   <section id="profile-youtube">
