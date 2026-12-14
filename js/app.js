@@ -110,10 +110,10 @@
     view.classList.toggle('account-view', /^\/(register|forgot|finish)$/.test(path));
     view.classList.toggle('donation-view', /^\/donate(?:\/|$)/.test(path));
     const nav = [['#/', 'Home', /^\/$/], ['#/forums', 'Forums', /^\/(forums|forum|thread|new)/], ['#/community', 'Community', /^\/community/],
-      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide/], ['#/features', 'Features', /^\/features/], ['#/events', 'Events', /^\/events/], ['#/donate', 'Donate', /^\/donate/],
+      ['#/members', 'Members', /^\/members/], ['#/highscores', 'High Scores', /^\/highscores/], ['#/guide', 'Guide', /^\/guide(\/|$)/], ['#/features', 'Features', /^\/features/], ['#/events', 'Events', /^\/events/], ['#/donate', 'Donate', /^\/donate/],
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
     // the rest sit under the More button so the menu stays on one line
-    const more = [['#/items', 'Item lookup', /^\/items/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/]];
+    const more = [['#/guides', 'Raid Guides', /^\/guides/], ['#/items', 'Item lookup', /^\/items/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/]];
     if (S.me?.role === 'owner') more.push(['#/admin', 'Owner controls', /^\/admin/], ['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
     else if (S.beta) more.push(['#/beta', 'My Tests', /^\/beta/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
@@ -1462,6 +1462,19 @@
     } catch (e) { /* the vote table is not set up yet */ }
   };
 
+  views.guides = async () => {
+    setTitle('Raid Guides');
+    // a new address every ten minutes, so an updated picture is not hidden by the browser's saved copy
+    const fresh = Math.floor(Date.now() / 600000);
+    const pic = (file, title) => `<a href="img/guides/${file}.jpg?t=${fresh}" target="_blank" rel="noopener"><img class="guide-pic" src="img/guides/${file}.jpg?t=${fresh}" alt="${title}" loading="lazy"></a>`;
+    const raid = (title, id) => `<div><h3>${title}</h3>${pic(id + '-setup', title + ': inventory, potions and prayers')}${pic(id + '-rooms', title + ': every room and boss')}
+      <p><a class="btn" href="img/guides/${id}-guide.pdf?t=${fresh}" target="_blank" rel="noopener">Full written guide (PDF)</a></p></div>`;
+    view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Raid Guides</div>
+      <div class="panel pad"><h2>Raid guides</h2><p class="muted">Tap any picture to see it full size.</p>
+        <div class="guide-gear">${pic('gear', 'What to wear for both raids')}</div>
+        <div class="guide-cols">${raid('Theatre of Blood', 'theatre-of-blood')}${raid('Chambers of Xeric', 'chambers-of-xeric')}</div></div>`;
+  };
+
   views.vote = async () => {
     setTitle('Vote');
     view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Vote</div>
@@ -1611,6 +1624,7 @@
     [/^\/events$/, views.events],
     [/^\/halloffame$/, views.halloffame],
     [/^\/roadmap$/, views.roadmap],
+    [/^\/guides$/, views.guides],
     [/^\/vote$/, views.vote],
     [/^\/items$/, views.items],
     [/^\/?$/, views.home],
