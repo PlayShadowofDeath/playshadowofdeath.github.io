@@ -7,13 +7,24 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Chambers of Xeric: the full raid</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="cox-full">
+    <h3><span class="icon">&#128142;</span>Eight rooms before the Olm</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> Tekton, the Shamans, the Vanguards, Vespula, Vasa, the Muttadile, the Mystics and the Ice demon now stand before the Great Olm.</li>
+      <li><span class="tag new">NEW</span> Choose Full raid or Boss only. A full raid has 3x the chance of a rare item and the pet, here and in the Theatre of Blood.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>Theatre of Blood: the full raid</h2>
   <div class="date">December 13, 2026</div>
   <section id="tob-full">
     <h3><span class="icon">&#129656;</span>Five rooms before Verzik</h3>
     <ul>
       <li><span class="tag new">NEW</span> The Maiden, Pestilent Bloat, the Nylocas, Sotetseg and Xarpus now stand before Verzik. Each room gives supplies and a small drop.</li>
-      <li><span class="tag new">NEW</span> Choose Full raid or Boss only (straight to Verzik), on Normal or Easy. Verzik's chest is the same either way.</li>
+      <li><span class="tag new">NEW</span> Choose Full raid or Boss only (straight to Verzik), on Normal or Easy. A full raid has 3x the chance of a rare item.</li>
     </ul>
   </section>
 </div>
