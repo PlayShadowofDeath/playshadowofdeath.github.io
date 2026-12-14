@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>New guides</h2>
+  <div class="date">December 14, 2026</div>
+  <section id="new-guides">
+    <h3><span class="icon">&#128214;</span>Guides for new players, money and drops</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The website's New Guides page (under More) now has New player guides: game modes, your starter kit, your first hour and a map of home.</li>
+      <li><span class="tag new">NEW</span> A Money making guide: daily money, bosses, slayer, skilling prices and thieving stalls.</li>
+      <li><span class="tag new">NEW</span> Boss drop guides with the chance of every rare item, raid chests included.</li>
+      <li><span class="tag new">NEW</span> The same guides are in the guides channel on Discord.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>Raid guides</h2>
   <div class="date">December 13, 2026</div>
   <section id="raid-guides">

@@ -656,3 +656,5 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .guide-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 .guide-cols h3 { text-align: center; color: var(--gold-hi); }
 @media (max-width: 800px) { .guide-cols { grid-template-columns: 1fr; } }
+.guide-section { margin-top: 18px; scroll-margin-top: 80px; }
+.guide-jump { display: flex; flex-wrap: wrap; gap: 10px; }
