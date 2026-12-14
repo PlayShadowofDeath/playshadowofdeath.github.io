@@ -7,6 +7,28 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Scythe of vitur charges</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="scythe-charges">
+    <h3><span class="icon">&#129656;</span>Feed it blood</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> Charge the Scythe with vials of blood and blood runes. While charged it heals you for half the damage you deal to monsters.</li>
+      <li><span class="tag new">NEW</span> It now hits every enemy next to your target three times. Hover over it to see your charges.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
+  <h2>Theatre of Blood: the Maiden</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="tob-maiden">
+    <h3><span class="icon">&#129656;</span>A new first room</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The Maiden of Sugadinti now stands before Verzik. Move off her blood and kill the Nylocas before they reach her.</li>
+      <li><span class="tag new">NEW</span> Beating her gives supplies and a small drop. The big chest is still after Verzik.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>Cape gamble</h2>
   <div class="date">December 13, 2026</div>
   <section id="cape-gamble">

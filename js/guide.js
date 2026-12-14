@@ -514,6 +514,8 @@ window.GUIDE_HTML = `
       <li><code>::bosskc</code> shows your boss kill counts.</li>
       <li><b>Warriors' Guild</b> (Teleport Manager &gt; Minigames, needs 130 Attack + Strength combined): earn guild points on the dummies, shot put, catapult, kegs and animated armour, then talk to Kamfreena on the top floor to fight cyclopes. They drop the next <b>defender</b> up from your best (1 in 30), bronze to rune, then dragon. Keep your current defender on you.</li>
       <li><b>Fight Caves</b> (Teleport Manager &gt; Minigames): beat TzTok-Jad for a <b>fire cape</b> and Tokkul. <b>Phantom</b> rank and up can skip every wave and fight Jad straight away; the top rank gets double Tokkul.</li>
+      <li><b>Theatre of Blood</b> now has two rooms: the <b>Maiden of Sugadinti</b> first (move off the blood, kill her Nylocas before they reach her), then Verzik. The Maiden gives supplies and a small drop; the big chest is still after Verzik.</li>
+      <li><b>Scythe of vitur charges</b>: use vials of blood on the Scythe (10 vials + 200 blood runes = 250 attacks). While charged it heals you for 50% of the damage you deal to monsters. It hits three times with or without charges, and now hits every enemy next to your target three times too. Hover over it to see your charges.</li>
       <li><b>Cape gamble</b>: use a <b>fire cape</b> on <b>TzHaar-Mej-Jal</b> (by the cave) for a 1 in 200 chance at a baby Jad pet, or an <b>Infernal cape</b> for a 1 in 100 chance at a Zuk pet. The cape is gone either way.</li>
       <li><b>Fight Kiln</b>: beat it for a <b>TokHaar-Kal</b>. Right-click it &gt; <b>Exchange</b> to swap it for the melee, mage or range version, or <b>sacrifice it for an Infernal cape</b> (the only way to get one; it can't be undone).</li>
     </ul>
