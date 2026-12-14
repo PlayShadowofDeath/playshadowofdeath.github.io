@@ -7,6 +7,17 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Cape gamble</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="cape-gamble">
+    <h3><span class="icon">&#127922;</span>Gamble your cape for a pet</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> Use a Fire cape on TzHaar-Mej-Jal by the Fight Caves for a 1 in 200 chance at a baby Jad, or an Infernal cape for a 1 in 100 chance at a Zuk pet. The cape is gone either way.</li>
+      <li><span class="tag changed">CHANGED</span> Shops no longer sell the Fire cape or TokHaar-Kal. Earn them from Jad and the Fight Kiln.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>Fight Kiln fix</h2>
   <div class="date">December 13, 2026</div>
   <section id="kiln-fix">

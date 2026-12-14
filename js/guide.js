@@ -514,6 +514,7 @@ window.GUIDE_HTML = `
       <li><code>::bosskc</code> shows your boss kill counts.</li>
       <li><b>Warriors' Guild</b> (Teleport Manager &gt; Minigames, needs 130 Attack + Strength combined): earn guild points on the dummies, shot put, catapult, kegs and animated armour, then talk to Kamfreena on the top floor to fight cyclopes. They drop the next <b>defender</b> up from your best (1 in 30), bronze to rune, then dragon. Keep your current defender on you.</li>
       <li><b>Fight Caves</b> (Teleport Manager &gt; Minigames): beat TzTok-Jad for a <b>fire cape</b> and Tokkul. <b>Phantom</b> rank and up can skip every wave and fight Jad straight away; the top rank gets double Tokkul.</li>
+      <li><b>Cape gamble</b>: use a <b>fire cape</b> on <b>TzHaar-Mej-Jal</b> (by the cave) for a 1 in 200 chance at a baby Jad pet, or an <b>Infernal cape</b> for a 1 in 100 chance at a Zuk pet. The cape is gone either way.</li>
       <li><b>Fight Kiln</b>: beat it for a <b>TokHaar-Kal</b>. Right-click it &gt; <b>Exchange</b> to swap it for the melee, mage or range version, or <b>sacrifice it for an Infernal cape</b> (the only way to get one; it can't be undone).</li>
     </ul>
     <div class="tip"><b>Dragons:</b> Teleport Manager &gt; Monsters has green, blue, black, red, metal, frost and adamant/rune dragons. None of them are in the Wilderness.</div>
@@ -593,7 +594,7 @@ window.GUIDE_HTML = `
       <tr><td><b>Supplies tab</b></td><td>General store, food, potions, clothes</td></tr>
       <tr><td><b>Skilling tab</b></td><td>All skill shops, skillcapes, hoods and master capes</td></tr>
       <tr><td><b>Points tab</b></td><td>Vote, Shadow points, trivia, slayer points, boss slayer, loyalty, skilling points</td></tr>
-      <tr><td><b>Smiddi &ndash; Legendary gear</b></td><td>Full Torva (helm 375M, body 560M, legs 500M, gloves/boots 100M) and Primal (310M / 500M / 440M / 125M / 125M). Also whip 20M, vine whip 50M, Korasi 110M, BGS 100M, AGS 150M, rapier 125M, claws 190M, DFS 65M, Fire cape 75M, TokHaar-Kal 190M, Bandos and more</td></tr>
+      <tr><td><b>Smiddi &ndash; Legendary gear</b></td><td>Full Torva (helm 375M, body 560M, legs 500M, gloves/boots 100M) and Primal (310M / 500M / 440M / 125M / 125M). Also whip 20M, vine whip 50M, Korasi 110M, BGS 100M, AGS 150M, rapier 125M, claws 190M, DFS 65M, Bandos and more (capes are not sold: earn them)</td></tr>
       <tr><td><b>Smiddi &ndash; Dragon &amp; Barrows</b></td><td>The step up from rune: dragon armour (2M&ndash;10M) and all four Barrows sets (Dharok's, Guthan's, Torag's, Verac's) at 3&ndash;5M a piece</td></tr>
       <tr><td><b>Halloween candy shop</b></td><td>Cosmetics bought with candy from the AFK tree</td></tr>
     </table></div>
