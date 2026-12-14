@@ -12,6 +12,7 @@ window.makeSupabaseBackend = (cfg) => {
   let live = null;         // realtime channel (presence + typing)
   let inbox = null;        // realtime channel (my messages / friend requests)
   let avatarPhotosAvailable = false;
+  let ranksAvailable = false; // supabase/ranks.sql has been run
   let P = profileColumns;
 
   const ok = ({ data, error }) => { if (error) throw error; return data; };
@@ -29,12 +30,15 @@ window.makeSupabaseBackend = (cfg) => {
 
     // ---------- accounts ----------
     async init() {
-      const [{ data }, avatarColumn] = await Promise.all([
+      const [{ data }, avatarColumn, rankTable] = await Promise.all([
         sb.auth.getSession(),
         sb.from('profiles').select('avatar_photo').limit(0),
+        sb.from('profile_ranks').select('rank_id').limit(0),
       ]);
+      ranksAvailable = !rankTable.error;
       avatarPhotosAvailable = !avatarColumn.error;
       P = avatarPhotosAvailable ? 'avatar_photo,' + profileColumns : profileColumns;
+      if (ranksAvailable) P += ',ranks:profile_ranks(rank:forum_ranks(id,name,color,badge,sort))';
       return loadMe(data.session);
     },
     me: () => me,
@@ -240,7 +244,29 @@ window.makeSupabaseBackend = (cfg) => {
 
     // ---------- forums ----------
     async forumIndex() { return ok(await sb.from('forum_overview').select('*').order('sort')); },
-    async category(id) { return ok(await sb.from('forum_categories').select('*').eq('id', id).single()); },
+    async category(id) { return ok(await sb.from('forum_categories').select('*').eq('id', id).maybeSingle()); },
+
+    // ---------- custom ranks, board permissions, board manager (supabase/ranks.sql) ----------
+    ranksReady: () => ranksAvailable,
+    async ranks() { return ok(await sb.from('forum_ranks').select('*').order('sort').order('id')); },
+    async saveRank({ id, ...rank }) {
+      ok(await (id ? sb.from('forum_ranks').update(rank).eq('id', id) : sb.from('forum_ranks').insert(rank)));
+    },
+    async deleteRank(id) { ok(await sb.from('forum_ranks').delete().eq('id', id)); },
+    async setProfileRank(profileId, rankId, on) {
+      const t = sb.from('profile_ranks');
+      ok(await (on ? t.upsert({ profile_id: profileId, rank_id: rankId }) : t.delete().eq('profile_id', profileId).eq('rank_id', rankId)));
+    },
+    async boardPerms() { return ok(await sb.from('forum_board_perms').select('*')); },
+    async saveBoardPerm(row) { ok(await sb.from('forum_board_perms').upsert(row)); },
+    async myBoardPerms() { return ok(await sb.rpc('my_board_perms')); },
+    async canBan() { return !!ok(await sb.rpc('forum_can_ban')); },
+    async categories() { return ok(await sb.from('forum_categories').select('*').order('sort').order('id')); },
+    async saveCategory({ id, ...board }) {
+      ok(await (id ? sb.from('forum_categories').update(board).eq('id', id) : sb.from('forum_categories').insert(board)));
+    },
+    async deleteCategory(id) { ok(await sb.from('forum_categories').delete().eq('id', id)); },
+    async moveThreads(from, to) { ok(await sb.from('forum_threads').update({ category_id: to }).eq('category_id', from)); },
     async threads(catId, page = 0, size = 25) {
       const { data, error, count } = await sb.from('forum_threads')
         .select(`*, author:profiles!author_id(${P}), last_poster:profiles!last_post_by(${P})`, { count: 'exact' })

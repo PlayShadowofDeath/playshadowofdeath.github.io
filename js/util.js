@@ -58,10 +58,14 @@ window.U = (() => {
     moderator: 'staff-moderator-crown.png',
   });
   const staffEmblem = (p) => Object.hasOwn(staffEmblems, p?.role) ? staffEmblems[p.role] : null;
+  // the ranks the owner made (live: nested under profile_ranks; demo: plain)
+  const customRanks = (p) => (p?.ranks || []).map((x) => x.rank || x).filter((r) => r && r.name).sort((a, b) => (a.sort - b.sort) || (a.id - b.id));
+  const customBadges = (p) => customRanks(p).map((r) => `<span class="rank custom" style="--rank:${/^#[0-9a-f]{6}$/i.test(r.color) ? r.color : '#b3131b'}">${r.badge ? esc(r.badge) + ' ' : ''}${esc(r.name)}</span>`).join('');
   const badge = (p) => {
-    if (!p || p.role === 'member') return '';
+    if (!p) return '';
+    if (p.role === 'member') return customBadges(p);
     const emblem = staffEmblem(p);
-    return `<span class="rank ${rank(p).cls}">${emblem ? `<img class="staff-emblem" src="img/cinematic/${emblem}" alt="">` : ''}${rank(p).label}</span>`;
+    return `<span class="rank ${rank(p).cls}">${emblem ? `<img class="staff-emblem" src="img/cinematic/${emblem}" alt="">` : ''}${rank(p).label}</span>` + customBadges(p);
   };
 
   const donorRanks = new Set(['lost-soul', 'wraith', 'phantom', 'shade', 'revenant', 'reaper', 'death', 'eternal', 'oblivion']);
@@ -103,5 +107,5 @@ window.U = (() => {
 
   const errText = (e) => (e && (e.message || e.error_description)) || String(e);
 
-  return { esc, fmt, ago, date, time, full, rank, badge, donor, serverUp, inGame, played, avatar, validAvatarPhoto, userLink, toast, errText };
+  return { esc, fmt, ago, date, time, full, rank, customRanks, badge, donor, serverUp, inGame, played, avatar, validAvatarPhoto, userLink, toast, errText };
 })();

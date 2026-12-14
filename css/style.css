@@ -632,3 +632,12 @@ tr.pinned td { background: rgba(212, 166, 58, .04); }
 .event-body span { display: block; font-size: 13px; }
 .event-body p { margin: 6px 0 0; }
 .event-add { margin-top: 22px; }
+
+/* custom ranks and the owner controls page */
+.rank.custom { color: var(--rank); border: 1px solid var(--rank); background: rgba(0, 0, 0, .35); margin-left: 4px; }
+.adm-tabs { margin-bottom: 14px; }
+.adm-rank input, .adm-board input, .adm-rank select, #perm-rank { width: auto; }
+.adm-rank input[name="color"] { width: 52px; height: 36px; padding: 2px; }
+.adm-num { max-width: 80px; }
+.adm-board .adm-wide { flex: 1 1 260px; }
+.adm-perms td.num input { width: 20px; height: 20px; }

@@ -8,6 +8,17 @@
 window.UPDATES_HTML = `
 
 <div class="update">
+  <h2>Tidier Menu Hub</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="hub-wrap">
+    <h3><span class="icon">&#128196;</span>Easier to read</h3>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Long lines in Menu Hub lists now wrap onto a second line instead of being cut off.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Boss events</h2>
   <div class="date">December 13, 2026</div>
   <section id="boss-events">

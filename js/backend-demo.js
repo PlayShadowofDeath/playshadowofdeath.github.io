@@ -140,7 +140,39 @@ window.makeDemoBackend = () => {
   let cache = withDemoExamples(load() || seed());
   const db = () => (cache = withDemoExamples(load() || cache));
   const save = (d) => { cache = d; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* full or blocked */ } };
-  const pub = (u) => { if (!u) return null; const { password, email, ...p } = u; return p; };
+  // custom ranks and board permissions, the demo copy of supabase/ranks.sql
+  const BUILTIN = [['guest', 'Visitors', '#8a8a8a'], ['member', 'Members', '#b9aeb2'], ['moderator', 'Moderators', '#2fb37a'], ['admin', 'Administrators', '#e0602a']];
+  const defaultPerms = (d, c) => d.ranks.filter((r) => r.builtin).forEach((r) => {
+    if (!d.perms.some((p) => p.category_id === c.id && p.rank_id === r.id)) d.perms.push({ category_id: c.id, rank_id: r.id, can_see: true,
+      can_post: r.builtin === 'guest' ? false : r.builtin === 'member' ? !c.staff_only : true, can_reply: r.builtin !== 'guest', can_mod: r.builtin === 'moderator' || r.builtin === 'admin' });
+  });
+  function withRanks(d) {
+    if (!d.ranks) {
+      d.ranks = BUILTIN.map(([builtin, name, color], i) => ({ id: i + 1, builtin, name, color, badge: '', sort: i + 1, can_ban: i > 1 }));
+      d.perms = []; d.profileRanks = [];
+    }
+    d.categories.forEach((c) => defaultPerms(d, c));
+    return d;
+  }
+  const can = (d, cat, what, who = me) => {
+    if (who?.role === 'owner') return true;
+    return d.perms.some((p) => {
+      if (p.category_id !== +cat || !p['can_' + what]) return false;
+      const r = d.ranks.find((x) => x.id === p.rank_id);
+      if (r?.builtin === 'guest') return true;
+      if (!who || (what !== 'see' && who.status !== 'active')) return false;
+      return r && (r.builtin === 'member' || r.builtin === who.role || d.profileRanks.some((x) => x.profile_id === who.id && x.rank_id === r.id));
+    });
+  };
+  const canBan = (d) => !!me && (me.role === 'owner' || d.ranks.some((r) => r.can_ban && (r.builtin === me.role || d.profileRanks.some((x) => x.profile_id === me.id && x.rank_id === r.id))));
+  const ownerOnly = () => { if (me?.role !== 'owner') throw new Error('Only the owner can do that.'); };
+  const pub = (u) => {
+    if (!u) return null;
+    const { password, email, ...p } = u;
+    const d = withRanks(cache);
+    p.ranks = d.profileRanks.filter((x) => x.profile_id === u.id).map((x) => d.ranks.find((r) => r.id === x.rank_id)).filter(Boolean);
+    return p;
+  };
   const prof = (d, id) => pub(d.users.find((u) => u.id === id));
   const need = () => { if (!me) throw new Error('Log in first.'); if (me.status === 'banned') throw new Error('Your account is banned.'); };
   const isStaff = (p = me) => p && ['moderator', 'admin', 'owner'].includes(p.role);
@@ -263,9 +295,55 @@ window.makeDemoBackend = () => {
       const d = db(); d.users.find((u) => u.id === id).role = role; save(d);
     },
     async setBanned(id, banned) {
-      if (!isStaff()) throw new Error('Staff only.');
-      const d = db(); d.users.find((u) => u.id === id).status = banned ? 'banned' : 'active'; save(d);
+      const d = withRanks(db()), u = d.users.find((x) => x.id === id);
+      if (!canBan(d) || (me.role !== 'owner' && u.role !== 'member')) throw new Error('Your rank can\'t ban.');
+      u.status = banned ? 'banned' : 'active'; save(d);
     },
+    ranksReady: () => true,
+    async ranks() { return [...withRanks(db()).ranks].sort((a, b) => (a.sort - b.sort) || (a.id - b.id)); },
+    async saveRank(rank) {
+      ownerOnly(); const d = withRanks(db());
+      if (d.ranks.some((r) => r.id !== rank.id && r.name.toLowerCase() === rank.name.toLowerCase())) throw new Error('There is already a rank with that name.');
+      if (rank.id) Object.assign(d.ranks.find((r) => r.id === rank.id), rank);
+      else d.ranks.push({ ...rank, id: Math.max(...d.ranks.map((r) => r.id)) + 1, builtin: null });
+      save(d);
+    },
+    async deleteRank(id) {
+      ownerOnly(); const d = withRanks(db());
+      d.ranks = d.ranks.filter((r) => r.id !== id); d.profileRanks = d.profileRanks.filter((x) => x.rank_id !== id);
+      d.perms = d.perms.filter((p) => p.rank_id !== id); save(d);
+    },
+    async setProfileRank(pid, rid, on) {
+      ownerOnly(); const d = withRanks(db());
+      d.profileRanks = d.profileRanks.filter((x) => !(x.profile_id === pid && x.rank_id === rid));
+      if (on) d.profileRanks.push({ profile_id: pid, rank_id: rid });
+      save(d);
+    },
+    async boardPerms() { return withRanks(db()).perms.map((p) => ({ ...p })); },
+    async saveBoardPerm(row) {
+      ownerOnly(); const d = withRanks(db());
+      d.perms = d.perms.filter((p) => !(p.category_id === row.category_id && p.rank_id === row.rank_id));
+      d.perms.push({ ...row }); save(d);
+    },
+    async myBoardPerms() {
+      const d = withRanks(db());
+      return d.categories.map((c) => ({ category_id: c.id, can_see: can(d, c.id, 'see'), can_post: can(d, c.id, 'post'), can_reply: can(d, c.id, 'reply'), can_mod: can(d, c.id, 'mod') }));
+    },
+    async canBan() { return canBan(withRanks(db())); },
+    async categories() { return [...withRanks(db()).categories].sort((a, b) => (a.sort - b.sort) || (a.id - b.id)); },
+    async saveCategory(board) {
+      ownerOnly(); const d = withRanks(db());
+      if (board.id) Object.assign(d.categories.find((c) => c.id === board.id), board);
+      else d.categories.push({ staff_only: false, ...board, id: Math.max(0, ...d.categories.map((c) => c.id)) + 1 });
+      save(withRanks(d));
+    },
+    async deleteCategory(id) {
+      ownerOnly(); const d = withRanks(db());
+      const gone = new Set(d.threads.filter((t) => t.category_id === id).map((t) => t.id));
+      d.categories = d.categories.filter((c) => c.id !== id); d.threads = d.threads.filter((t) => !gone.has(t.id));
+      d.posts = d.posts.filter((p) => !gone.has(p.thread_id)); d.perms = d.perms.filter((p) => p.category_id !== id); save(d);
+    },
+    async moveThreads(from, to) { ownerOnly(); const d = withRanks(db()); d.threads.forEach((t) => { if (t.category_id === from) t.category_id = to; }); save(d); },
     async members({ search = '', page: p = 0, size = 30 } = {}) {
       await delay(20);
       const rows = db().users.filter((u) => u.username.toLowerCase().includes(search.toLowerCase()))
@@ -335,7 +413,8 @@ window.makeDemoBackend = () => {
     async forumIndex() {
       await delay(20);
       const d = db();
-      return d.categories.map((c) => {
+      withRanks(d);
+      return d.categories.filter((c) => can(d, c.id, 'see')).sort((a, b) => a.sort - b.sort).map((c) => {
         const ts = d.threads.filter((t) => t.category_id === c.id).map((t) => threadView(d, t))
           .sort((a, b) => b.last_post_at.localeCompare(a.last_post_at));
         const lt = ts[0];
@@ -343,23 +422,26 @@ window.makeDemoBackend = () => {
           last_thread_id: lt?.id, last_thread_title: lt?.title, last_post_at: lt?.last_post_at, last_post_username: lt?.last_poster?.username };
       });
     },
-    async category(id) { return db().categories.find((c) => c.id === +id); },
+    async category(id) { const d = withRanks(db()); return can(d, id, 'see') ? d.categories.find((c) => c.id === +id) : null; },
     async threads(catId, p = 0, size = 25) {
       await delay(20);
       const d = db();
-      const rows = d.threads.filter((t) => t.category_id === +catId).map((t) => threadView(d, t))
+      withRanks(d);
+      const rows = d.threads.filter((t) => t.category_id === +catId && can(d, t.category_id, 'see')).map((t) => threadView(d, t))
         .sort((a, b) => (b.pinned - a.pinned) || b.last_post_at.localeCompare(a.last_post_at));
       return page(rows, p, size);
     },
     async recentThreads(n = 6, catId) {
       const d = db();
-      return d.threads.filter((t) => !catId || t.category_id === catId).map((t) => ({ ...threadView(d, t),
+      withRanks(d);
+      return d.threads.filter((t) => (!catId || t.category_id === catId) && can(d, t.category_id, 'see')).map((t) => ({ ...threadView(d, t),
         category: d.categories.find((c) => c.id === t.category_id) }))
         .sort((a, b) => catId ? b.created_at.localeCompare(a.created_at) : b.last_post_at.localeCompare(a.last_post_at)).slice(0, n);
     },
     async threadsBy(userId, n = 10) {
       const d = db();
-      return d.threads.filter((t) => t.author_id === userId).map((t) => ({ ...threadView(d, t),
+      withRanks(d);
+      return d.threads.filter((t) => t.author_id === userId && can(d, t.category_id, 'see')).map((t) => ({ ...threadView(d, t),
         category: d.categories.find((c) => c.id === t.category_id) }))
         .sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, n);
     },
@@ -367,7 +449,7 @@ window.makeDemoBackend = () => {
       await delay(20);
       const d = db();
       const t = d.threads.find((x) => x.id === +id);
-      if (!t) return null;
+      if (!t || !can(withRanks(d), t.category_id, 'see')) return null;
       t.view_count++; save(d);
       return { ...threadView(d, t), category: d.categories.find((c) => c.id === t.category_id) };
     },
@@ -384,7 +466,7 @@ window.makeDemoBackend = () => {
     async createThread(catId, title, body) {
       need(); await delay();
       const d = db();
-      if (d.categories.find((c) => c.id === +catId)?.staff_only && !isStaff()) throw new Error('Only staff can start threads in this forum.');
+      if (!can(withRanks(d), catId, 'post')) throw new Error('Your rank can\'t start threads in this forum.');
       const id = ++d.seq;
       d.threads.push({ id, category_id: +catId, author_id: me.id, title: title.trim(), pinned: false, locked: false, view_count: 0, created_at: now() });
       d.posts.push({ id: ++d.seq, thread_id: id, author_id: me.id, body, created_at: now(), edited_at: null });
@@ -394,29 +476,32 @@ window.makeDemoBackend = () => {
     async reply(threadId, body) {
       need(); await delay();
       const d = db();
-      if (d.threads.find((t) => t.id === +threadId)?.locked && !isStaff()) throw new Error('This thread is locked.');
+      const th = d.threads.find((t) => t.id === +threadId);
+      if (!can(withRanks(d), th.category_id, 'reply')) throw new Error('Your rank can\'t reply in this forum.');
+      if (th.locked && !can(d, th.category_id, 'mod')) throw new Error('This thread is locked.');
       const post = { id: ++d.seq, thread_id: +threadId, author_id: me.id, body, created_at: now(), edited_at: null };
       d.posts.push(post); save(d);
       return post;
     },
     async editPost(id, body) {
       need(); const d = db(); const p = d.posts.find((x) => x.id === id);
-      if (p.author_id !== me.id && !isStaff()) throw new Error('Not your post.');
+      if (p.author_id !== me.id && !can(withRanks(d), d.threads.find((t) => t.id === p.thread_id).category_id, 'mod')) throw new Error('Not your post.');
       p.body = body; p.edited_at = now(); save(d);
     },
     async deletePost(id) {
       need(); const d = db(); const p = d.posts.find((x) => x.id === id);
-      if (p.author_id !== me.id && !isStaff()) throw new Error('Not your post.');
+      if (p.author_id !== me.id && !can(withRanks(d), d.threads.find((t) => t.id === p.thread_id).category_id, 'mod')) throw new Error('Not your post.');
       d.posts = d.posts.filter((x) => x.id !== id); save(d);
     },
     async setThread(id, fields) {
-      if (!isStaff()) throw new Error('Staff only.');
-      const d = db(); Object.assign(d.threads.find((t) => t.id === id), fields); save(d);
+      const d = withRanks(db()), th = d.threads.find((t) => t.id === id);
+      if (!me || !can(d, th.category_id, 'mod')) throw new Error('Your rank can\'t do that here.');
+      Object.assign(th, fields); save(d);
     },
     async deleteThread(id) {
       need(); const d = db();
       const t = threadView(d, d.threads.find((x) => x.id === id));
-      if (!isStaff() && !(t.author_id === me.id && t.reply_count === 0)) throw new Error('Only staff can delete threads with replies.');
+      if (!can(withRanks(d), t.category_id, 'mod') && !(t.author_id === me.id && t.reply_count === 0)) throw new Error('Only staff can delete threads with replies.');
       d.threads = d.threads.filter((x) => x.id !== id); d.posts = d.posts.filter((p) => p.thread_id !== id); save(d);
     },
     async stats() {

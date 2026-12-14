@@ -40,6 +40,12 @@
   const $$ = (sel, root = view) => [...root.querySelectorAll(sel)];
   const isStaff = () => S.me && ['moderator', 'admin', 'owner'].includes(S.me.role);
   const canPost = () => S.me && S.me.status === 'active';
+  // what this visitor may do on a board (supabase/ranks.sql decides; before that script, the old staff rules)
+  async function boardRights(cat) {
+    if (!api.ranksReady()) return { post: !cat.staff_only || isStaff(), reply: true, mod: !!isStaff() };
+    const row = (await api.myBoardPerms()).find((r) => r.category_id === cat.id) || {};
+    return { post: !!row.can_post, reply: !!row.can_reply, mod: !!row.can_mod };
+  }
 
   async function busy(btn, fn) {
     const label = btn?.innerHTML;
@@ -108,7 +114,7 @@
       ['#/updates', 'New Updates', /^\/updates/], ['#/rules', 'Rules', /^\/rules$/]];
     // the rest sit under the More button so the menu stays on one line
     const more = [['#/items', 'Item lookup', /^\/items/], ['#/halloffame', 'Hall of Fame', /^\/halloffame/], ['#/roadmap', 'Roadmap', /^\/roadmap/], ['#/vote', 'Vote', /^\/vote/]];
-    if (S.me?.role === 'owner') more.push(['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
+    if (S.me?.role === 'owner') more.push(['#/admin', 'Owner controls', /^\/admin/], ['#/patches', 'Patches', /^\/patches/], ['#/tests', 'Feature Tests', /^\/tests/], ['#/skilling', 'Skilling', /^\/skilling/]);
     else if (S.beta) more.push(['#/beta', 'My Tests', /^\/beta/]);
     document.getElementById('nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')
       + `<details class="nav-more"><summary class="${more.some(([, , re]) => re.test(path)) ? 'on' : ''}">More ▾</summary><div class="menu-list">${more.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('')}</div></details>`
@@ -263,7 +269,7 @@
             ${cats.filter((c) => c.section === s).map((c) => `
               <tr>
                 <td class="ic big">${threadMark(c)}</td>
-                <td><a href="#/forum/${c.id}" class="f-name">${esc(c.name)}</a>${c.staff_only ? ' <span class="tag">Staff posts</span>' : ''}
+                <td><a href="#/forum/${c.id}" class="f-name">${esc(c.name)}</a>${c.staff_only && !api.ranksReady() ? ' <span class="tag">Staff posts</span>' : ''}
                   <div class="meta">${esc(c.description)}</div></td>
                 <td class="num">${c.thread_count}</td><td class="num">${c.post_count}</td>
                 <td class="last">${c.last_thread_id ? `<a href="#/thread/${c.last_thread_id}">${esc(c.last_thread_title)}</a>
@@ -279,7 +285,7 @@
     const [cat, list] = await Promise.all([api.category(+id), api.threads(+id, p)]);
     if (!cat) return notFound();
     setTitle(cat.name);
-    const canStart = canPost() && (!cat.staff_only || isStaff());
+    const canStart = canPost() && (await boardRights(cat)).post;
     view.innerHTML = `
       <div class="crumbs"><a href="#/">Home</a> › <a href="#/forums">Forums</a> › ${esc(cat.name)}</div>
       <div class="page-head realm-banner forums-banner">
@@ -306,6 +312,7 @@
     if (!S.me) return needLogin();
     const cat = await api.category(+catId);
     if (!cat) return notFound();
+    if (!(await boardRights(cat)).post) return notFound('Your rank can\'t start threads in this forum.');
     setTitle('New thread');
     view.innerHTML = `
       <div class="crumbs"><a href="#/">Home</a> › <a href="#/forums">Forums</a> › <a href="#/forum/${cat.id}">${esc(cat.name)}</a> › New thread</div>
@@ -335,15 +342,16 @@
     const posts = await api.posts(t.id, p, size);
     const counts = await api.postCounts(posts.rows.map((x) => x.author_id));
     setTitle(t.title);
-    const mine = (x) => S.me && (x.author_id === S.me.id || isStaff());
-    const canReply = canPost() && (!t.locked || isStaff());
+    const rights = await boardRights(t.category);
+    const mine = (x) => S.me && (x.author_id === S.me.id || rights.mod);
+    const canReply = canPost() && rights.reply && (!t.locked || rights.mod);
     view.innerHTML = `
       <div class="crumbs"><a href="#/">Home</a> › <a href="#/forums">Forums</a> › <a href="#/forum/${t.category.id}">${esc(t.category.name)}</a> › ${esc(t.title)}</div>
       <div class="page-head thread-heading realm-panel">
         <div><h1>${t.pinned || t.locked ? threadMark(t) + ' ' : ''}${esc(t.title)}</h1>
           <p class="meta">Started by ${userLink(t.author)} · ${full(t.created_at)} · ${t.view_count} views</p></div>
         ${canReply ? '<button class="btn" type="button" id="jump-reply">Reply</button>' : ''}
-        ${isStaff() ? `<div class="row staff-tools">
+        ${rights.mod ? `<div class="row staff-tools">
           <button class="btn ghost sm" id="pin">${t.pinned ? 'Unpin' : 'Pin'}</button>
           <button class="btn ghost sm" id="lock">${t.locked ? 'Unlock' : 'Lock'}</button>
           <button class="btn danger sm" id="del-thread">Delete thread</button></div>` : ''}
@@ -371,7 +379,7 @@
       ${pager(posts.total, size, p, `#/thread/${t.id}`)}
       ${canReply ? `<div class="panel pad realm-panel" id="reply-box"><h3>Reply</h3>
           <form id="reply" class="form">${editor('reply-body', 'Write a reply…')}<div class="row end"><button class="btn">Post reply</button></div></form></div>`
-        : `<div class="panel pad center muted">${t.locked ? '🔒 This thread is locked.' : !S.me ? '<a href="#/login">Log in</a> or <a href="#/register">register</a> to reply.' : 'Finish your sign-up to reply.'}</div>`}`;
+        : `<div class="panel pad center muted">${t.locked ? '🔒 This thread is locked.' : !S.me ? '<a href="#/login">Log in</a> or <a href="#/register">register</a> to reply.' : canPost() ? 'Your rank can\'t reply in this forum.' : 'Finish your sign-up to reply.'}</div>`}`;
     wireEditors();
     $('#jump-reply')?.addEventListener('click', () => $('#reply-body')?.focus());
     const byId = Object.fromEntries(posts.rows.map((x) => [x.id, x]));
@@ -495,6 +503,10 @@
     // the owner sees the Beta Tester tick (undefined = beta tables not set up yet)
     const tester = S.me?.role === 'owner' && !self ? await api.betaTesterOf(p.id).catch(() => undefined) : undefined;
     const isTester = await api.betaIsTester(p.id).catch(() => false); // everyone sees the badge
+    // custom ranks: the owner hands them out here; ban rights can come from a rank
+    const allRanks = S.me?.role === 'owner' && api.ranksReady() ? (await api.ranks()).filter((r) => !r.builtin) : [];
+    const has = new Set(window.U.customRanks(p).map((r) => r.id));
+    const canBan = !S.me ? false : api.ranksReady() ? await api.canBan().catch(() => false) : isStaff();
     const g = p.game;
     const coverColor = /^#[0-9a-f]{6}$/i.test(p.avatar_color) ? p.avatar_color : '#6e2a36';
     let friendBtn = '';
@@ -539,13 +551,14 @@
           </dl>
         </div>` : ''}
       </header>
-      ${isStaff() && !self && p.role === 'member' || S.me?.role === 'owner' && !self ? `<div class="panel pad row staff-tools">
+      ${canBan && !self && p.role === 'member' || S.me?.role === 'owner' && (!self || allRanks.length) ? `<div class="panel pad row staff-tools">
         <b>Staff:</b>
-        ${p.role === 'member' ? `<button class="btn ghost sm" id="ban">${p.status === 'banned' ? 'Unban' : 'Ban'}</button>` : ''}
-        ${S.me.role === 'owner' && tester !== undefined ? `<label class="row"><input type="checkbox" id="beta"${tester ? ' checked' : ''}> Beta Tester</label>
+        ${p.role === 'member' && canBan && !self ? `<button class="btn ghost sm" id="ban">${p.status === 'banned' ? 'Unban' : 'Ban'}</button>` : ''}
+        ${allRanks.map((r) => `<label class="row"><input type="checkbox" data-rank="${r.id}"${has.has(r.id) ? ' checked' : ''}> ${esc(r.name)}</label>`).join('')}
+        ${S.me.role === 'owner' && !self && tester !== undefined ? `<label class="row"><input type="checkbox" id="beta"${tester ? ' checked' : ''}> Beta Tester</label>
           <label class="row">Test character <input id="beta-name" maxlength="12" placeholder="in-game name" value="${esc(tester?.game_username || '')}"></label>
           <button class="btn ghost sm" id="beta-save">Save tester</button>` : ''}
-        ${S.me.role === 'owner' ? `<label class="row">Rank <select id="role">${['member', 'moderator', 'admin', 'owner'].map((r) => `<option ${r === p.role ? 'selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
+        ${S.me.role === 'owner' && !self ? `<label class="row">Rank <select id="role">${['member', 'moderator', 'admin', 'owner'].map((r) => `<option ${r === p.role ? 'selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
       </div>` : ''}
       <div class="cols profile-activity">
         <div class="main-col">
@@ -585,6 +598,7 @@
     if ($('#accept-req')) $('#accept-req').onclick = (e) => busy(e.target, async () => { await api.acceptRequest(rel.id); after(`You and ${p.username} are now friends!`); });
     if ($('#unfriend')) $('#unfriend').onclick = (e) => { if (confirm(`Remove ${p.username} from your friends?`)) busy(e.target, async () => { await api.removeRequest(rel.id); after('Friend removed.'); }); };
     if ($('#msg')) $('#msg').onclick = () => window.Messenger.open(p);
+    $$('[data-rank]').forEach((cb) => cb.onchange = () => busy(null, async () => { await api.setProfileRank(p.id, +cb.dataset.rank, cb.checked); toast(cb.checked ? 'Rank given.' : 'Rank removed.'); route(); }));
     if ($('#ban')) $('#ban').onclick = (e) => busy(e.target, async () => { await api.setBanned(p.id, p.status !== 'banned'); route(); });
     if ($('#beta-save')) $('#beta-save').onclick = (e) => {
       const on = $('#beta').checked, name = $('#beta-name').value.trim().toLowerCase().replace(/ /g, '_');
@@ -1244,6 +1258,7 @@
   const testViews = window.makeTestViews({ api, S, view, needLogin, notFound, setTitle });
   views.tests = testViews.tests;
   views.beta = testViews.beta;
+  views.admin = window.makeAdminViews({ api, S, view, needLogin, notFound, setTitle }).admin;
 
   // ---------- High Scores ----------
   // Filled by the game server every minute (supabase/highscores.sql). Tabs per game mode, Overall + 25 skills,
@@ -1622,6 +1637,7 @@
     [/^\/tests$/, views.tests],
     [/^\/skilling$/, views.skilling],
     [/^\/beta$/, views.beta],
+    [/^\/admin(?:\/(\w+))?$/, views.admin],
     [/^\/highscores(?:\/([\w-]+)(?:\/(\w+)(?:\/(\d+))?)?)?$/, views.highscores],
   ];
   let routeToken = 0;
