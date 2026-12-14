@@ -1448,8 +1448,10 @@
 
   views.roadmap = async () => {
     setTitle('Roadmap');
+    // a new address every ten minutes, so an updated picture is not hidden by the browser's saved copy
+    const fresh = Math.floor(Date.now() / 600000);
     const pic = (file, title) => `<h2>${title}</h2><p class="muted">Tap the picture to see it full size.</p>
-      <a href="img/roadmap/${file}" target="_blank" rel="noopener"><img class="road-pic" src="img/roadmap/${file}" alt="${title}"></a>`;
+      <a href="img/roadmap/${file}?t=${fresh}" target="_blank" rel="noopener"><img class="road-pic" src="img/roadmap/${file}?t=${fresh}" alt="${title}"></a>`;
     view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Roadmap</div>
       <div class="panel pad">${pic('roadmap-wide.png', 'The road so far')}${pic('roadmap-before-after.png', 'Before and after')}
         <h2>Coming next?</h2><div id="road-next"><p class="muted">You will be able to vote on what gets built next.</p></div>
