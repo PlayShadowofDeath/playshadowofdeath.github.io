@@ -35,11 +35,11 @@ window.makeTestViews = (ctx) => {
       <select aria-label="Priority"><option value="">Priority...</option><option>High</option><option>Medium</option><option>Low</option></select></div>
       <div class="ft-who"></div>${extra || ''}</li>`;
   const ownerOnly = (s, t) => !!(s.ownerOnly || t?.ownerOnly);
-  const sectionHtml = (s, open, tick) => `<details class="ft-sec" data-sec="${esc(s.id)}"${open ? ' open' : ''}>
+  const sectionHtml = (s, open, tick, me) => `<details class="ft-sec" data-sec="${esc(s.id)}"${open ? ' open' : ''}>
       <summary>${tick && !s.ownerOnly ? `<input type="checkbox" class="ft-assign-sec" aria-label="Assign all of ${esc(s.title)}">` : ''}
         <h2>${esc(s.title)} <small>${esc(s.tag || '')}</small></h2><span class="ft-num"></span>
         <p class="muted">${esc(s.intro || '')}</p></summary>
-      <ol class="ft-tests">${s.tests.map((t) => testRow(t, tick ? `${ownerOnly(s, t) ? '<span class="muted">Owner only: can\'t be given to a tester.</span>' : '<label class="ft-assign"><input type="checkbox" class="ft-assign-one"> Assigned</label>'}
+      <ol class="ft-tests">${s.tests.map((t) => testRow(t, tick ? `${ownerOnly(s, t) ? `<span class="muted">${me ? 'Already on your in-game list.' : 'Owner only: can\'t be given to a tester.'}</span>` : '<label class="ft-assign"><input type="checkbox" class="ft-assign-one"> Assigned</label>'}
         ${t.custom ? '<button type="button" class="ft-del">Delete this test</button>' : ''}` : '')).join('')}</ol></details>`;
 
   // who is testing right now: the game server writes owner_docs 'beta-live' every 20 seconds
@@ -65,7 +65,9 @@ window.makeTestViews = (ctx) => {
     if (!S.me) return needLogin();
     if (S.me.role !== 'owner') return notFound();
     let def = null, saved = null;
-    try { def = await api.ownerDoc('feature-tests'); saved = await api.ownerDoc('feature-test-marks'); }
+    let game = null;
+    const loadGame = async () => { try { game = JSON.parse((await api.ownerDoc('owner-game-marks'))?.html || 'null'); } catch (e) { /* no marks made in game yet */ } };
+    try { def = await api.ownerDoc('feature-tests'); saved = await api.ownerDoc('feature-test-marks'); await loadGame(); }
     catch (e) { console.warn('feature tests:', e); }
     view.innerHTML = `
       <div class="crumbs"><a href="#/">Home</a> › Feature tests</div>
@@ -90,7 +92,7 @@ window.makeTestViews = (ctx) => {
     await loadBeta();
 
     const KEY = 'sod-feature-tests-marks';
-    let st = { marks: {}, notes: {}, prio: {} };
+    let st = { marks: {}, notes: {}, prio: {}, mine: {}, gameSeen: {} };
     try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
     let who = ''; // the tester opened on the Assigned tab ('' = the list of names)
     let tab = '', picked = ''; // '' until the first draw picks Problems (if any) or To do
@@ -109,8 +111,8 @@ window.makeTestViews = (ctx) => {
         <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button><button type="button" data-tab="assigned">Assigned</button></div>
         <p class="ft-help muted"></p>
         ${beta ? `<div class="panel pad ft-beta">
-            <label>Give tests to <select class="ft-tester"><option value="">Nobody (just my own list)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
-            <span class="muted">${testers.length ? (picked ? 'Tick a heading for the whole section, or open it and tick single steps.' : '') : 'No beta testers yet: open a player\'s profile and tick Beta Tester.'}</span>
+            <label>Give tests to <select class="ft-tester"><option value="">Nobody</option><option value="me"${picked === 'me' ? ' selected' : ''}>Me, in game (Beta Panel)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
+            <span class="muted">${testers.length ? (picked === 'me' ? 'Owner-only steps are already on your in-game list. Tick any others you want there.' : picked ? 'Tick a heading for the whole section, or open it and tick single steps.' : '') : 'No beta testers yet: open a player\'s profile and tick Beta Tester.'}</span>
             <details class="ft-add"><summary>Add my own test</summary>
               <form><input name="section" placeholder="Heading (for example Herblore)" maxlength="100" required list="ft-headings"><datalist id="ft-headings">${sections.map((s) => `<option value="${esc(s.title)}">`).join('')}</datalist>
                 <textarea name="do" placeholder="What to do" maxlength="600" required></textarea>
@@ -119,7 +121,7 @@ window.makeTestViews = (ctx) => {
                 <button class="btn small" type="submit">Add test</button></form></details>
           </div>` : '<div class="panel pad muted ft-beta">Beta testers are not switched on yet: run <code>supabase/beta-testers.sql</code> in Supabase (once).</div>'}
         <div class="ft-cards"></div>
-        <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), !!picked)).join('')}</div>`;
+        <div class="ft-list">${sections.map((s) => sectionHtml(s, openSecs.has(s.id), !!picked, picked === 'me')).join('')}</div>`;
       refresh();
     };
 
@@ -225,7 +227,7 @@ window.makeTestViews = (ctx) => {
     const refresh = () => {
       if (!tab) tab = sections.some((s) => s.tests.some((t) => isBroken(t.id))) ? 'problems' : 'todo';
       const count = { todo: 0, problems: 0, done: 0, all: 0, assigned: assigned.filter((x) => x.test_id !== 'reward-account').length };
-      const mine = new Set(assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
+      const mine = new Set(picked === 'me' ? Object.keys(st.mine) : assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
         const n = { todo: 0, problems: 0, done: 0 };
@@ -280,6 +282,19 @@ window.makeTestViews = (ctx) => {
         catch (e) { status('Saved in this browser only (run owner-testrun.sql in Supabase to save to the server)'); }
       }, 700);
     };
+    // marks made in game come in once each; anything clicked here afterwards wins
+    const takeGame = () => {
+      let changed = false;
+      Object.entries(game || {}).forEach(([id, g]) => {
+        if (String(g.at) <= String(st.gameSeen[id] || '')) return;
+        if (g.mark === 'clear') delete st.marks[id]; else st.marks[id] = g.mark;
+        if (g.note || g.mark === 'clear') st.notes[id] = g.note || '';
+        st.gameSeen[id] = g.at;
+        changed = true;
+      });
+      if (changed) { persist(); refresh(); }
+    };
+    const forMe = (ids, on) => { ids.forEach((id) => { if (on) st.mine[id] = true; else delete st.mine[id]; }); persist(); refresh(); };
     const run = async (fn) => { // a beta change: do it, reload, redraw
       try { await fn(); await loadBeta(); draw(); }
       catch (e) { toast(errText(e), 'error'); }
@@ -316,10 +331,10 @@ window.makeTestViews = (ctx) => {
       const t = e.target.closest('[data-tab]');
       if (t) { tab = t.dataset.tab; who = ''; stay.clear(); draw(); return; }
       const act = e.target.closest('[data-act]')?.dataset.act;
-      if (act === 'refresh') return run(async () => {});
+      if (act === 'refresh') { await run(loadGame); return takeGame(); }
       if (act === 'clear') {
         if (!confirm('Clear every mark and note of YOUR OWN? Tester marks stay.')) return;
-        st = { marks: {}, notes: {}, prio: {} }; persist(); refresh();
+        st = { marks: {}, notes: {}, prio: {}, mine: st.mine, gameSeen: st.gameSeen }; persist(); refresh();
       } else if (act === 'copy') {
         const lines = ['FEATURE TESTS REPORT'];
         sections.forEach((s) => s.tests.forEach((t) => {
@@ -339,8 +354,11 @@ window.makeTestViews = (ctx) => {
       const sec = e.target.closest('.ft-sec');
       if (e.target.classList.contains('ft-assign-sec')) {
         const s = sections.find((x) => x.id === sec.dataset.sec), ids = s.tests.filter((t) => !ownerOnly(s, t)).map((t) => t.id);
+        if (picked === 'me') return forMe(ids, e.target.checked);
         return run(() => api.betaAssign(picked, ids, e.target.checked));
       }
+      if (e.target.classList.contains('ft-assign-one') && picked === 'me')
+        return forMe([e.target.closest('.ft-test').dataset.id], e.target.checked);
       if (e.target.classList.contains('ft-assign-one'))
         return run(() => api.betaAssign(picked, [e.target.closest('.ft-test').dataset.id], e.target.checked));
     });
@@ -359,6 +377,7 @@ window.makeTestViews = (ctx) => {
     });
     draw();
     status(saved ? 'Loaded from the server' : '');
+    takeGame();
   }
 
   // ---------------- beta tester ----------------
