@@ -95,6 +95,7 @@ window.makeTestViews = (ctx) => {
     let st = { marks: {}, notes: {}, prio: {}, mine: {}, gameSeen: {} };
     try { st = Object.assign(st, JSON.parse(saved?.html || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start empty */ }
     let who = ''; // the tester opened on the Assigned tab ('' = the list of names)
+    let showTaken = false; // while giving out tests: also show the steps someone else already has
     let tab = '', picked = ''; // '' until the first draw picks Problems (if any) or To do
     const stay = new Set(); // steps just touched stay on screen until you change tab (so a note can still be typed)
     const openSecs = new Set();
@@ -108,11 +109,12 @@ window.makeTestViews = (ctx) => {
       state = newest(events);
       root.innerHTML = `<div class="ft-score"><div class="ft-bar"><i class="g"></i><i class="r"></i></div><div class="ft-counts"></div><span class="ft-status muted"></span>
           <button class="btn small" data-act="refresh" type="button">Refresh</button><button class="btn small" data-act="copy" type="button">Copy report</button><button class="btn small" data-act="clear" type="button">Clear my marks</button></div>
-        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button><button type="button" data-tab="assigned">Assigned</button></div>
+        <div class="ft-tabs"><button type="button" data-tab="todo">To do</button><button type="button" data-tab="free">Not given out</button><button type="button" data-tab="problems">Problems</button><button type="button" data-tab="done">Done</button><button type="button" data-tab="all">Everything</button><button type="button" data-tab="assigned">Assigned</button></div>
         <p class="ft-help muted"></p>
         ${beta ? `<div class="panel pad ft-beta">
             <label>Give tests to <select class="ft-tester"><option value="">Nobody</option><option value="me"${picked === 'me' ? ' selected' : ''}>Me, in game (Beta Panel)</option>${testers.map((t) => `<option value="${esc(t.profile_id)}"${t.profile_id === picked ? ' selected' : ''}>${esc(t.username)} (${esc(t.game_username)})</option>`).join('')}</select></label>
             <span class="muted">${testers.length ? (picked === 'me' ? 'Owner-only steps are already on your in-game list. Tick any others you want there.' : picked ? 'Tick a heading for the whole section, or open it and tick single steps.' : '') : 'No beta testers yet: open a player\'s profile and tick Beta Tester.'}</span>
+            ${picked ? `<label class="ft-showtaken"><input type="checkbox" class="ft-show-taken"${showTaken ? ' checked' : ''}> Also show steps somebody else has</label>` : ''}
             <details class="ft-add"><summary>Add my own test</summary>
               <form><input name="section" placeholder="Heading (for example Herblore)" maxlength="100" required list="ft-headings"><datalist id="ft-headings">${sections.map((s) => `<option value="${esc(s.title)}">`).join('')}</datalist>
                 <textarea name="do" placeholder="What to do" maxlength="600" required></textarea>
@@ -147,6 +149,13 @@ window.makeTestViews = (ctx) => {
       return lines.join('');
     };
 
+    // one step, one person: who has it (a tester's id, or 'me' for the owner's own list)
+    const holderOf = (id) => assigned.find((x) => x.test_id === id)?.profile_id || (st.mine[id] ? 'me' : '');
+    const holderName = (h) => (h === 'me' ? 'you, in game' : testers.find((t) => t.profile_id === h)?.username || 'tester');
+    const takenByOther = (id) => { const h = holderOf(id); return !!h && h !== picked; };
+    const canGive = (s, t) => !ownerOnly(s, t) && !takenByOther(t.id);
+    const unassign = (h, ids) => (h === 'me' ? forMe(ids, false) : run(() => api.betaAssign(h, ids, false)));
+
     // every step is in exactly one place: a problem, done, or still to do
     const placeOf = (id) => (isBroken(id) ? 'problems' : done(id) ? 'done' : 'todo');
     const holders = (id) => assigned.filter((x) => x.test_id === id).map((x) => testers.find((t) => t.profile_id === x.profile_id)?.username || 'tester').join(', ');
@@ -163,7 +172,7 @@ window.makeTestViews = (ctx) => {
       if (testerEvents(id).some((e) => e.mark === 'retest' && assigned.some((x) => x.test_id === id && x.profile_id === e.profile_id))) return ['with', 'Retest waiting' + (with_ ? ': ' + with_ : '')];
       return with_ ? ['with', 'With ' + with_] : ['none', 'Not tested'];
     };
-    const HELP = { todo: 'Nobody has finished these yet. The label says who has each one.', problems: 'Marked Broken or Partly. Fixed ones wait here until you press Retest.',
+    const HELP = { free: 'Not finished and nobody has these. Pick a tester above and tick them.', todo: 'Nobody has finished these yet. The label says who has each one.', problems: 'Marked Broken or Partly. Fixed ones wait here until you press Retest.',
       done: 'Tested and working.', all: 'Every step.', assigned: 'Who has what. Only the steps each tester has been given.' };
 
     // the Problems tab: one card per complaint, worst first, with the person's words big
@@ -191,15 +200,16 @@ window.makeTestViews = (ctx) => {
     const assignedHtml = () => {
       const steps = [];
       sections.forEach((s) => s.tests.forEach((t, i) => steps.push({ s, t, i })));
-      const people = testers.map((p) => {
-        const got = new Set(assigned.filter((x) => x.profile_id === p.profile_id).map((x) => x.test_id));
+      const everyone = [...testers, ...(Object.keys(st.mine).length ? [{ profile_id: 'me', username: 'You', game_username: 'in game' }] : [])];
+      const people = everyone.map((p) => {
+        const got = new Set(p.profile_id === 'me' ? Object.keys(st.mine) : assigned.filter((x) => x.profile_id === p.profile_id).map((x) => x.test_id));
         const rows = steps.filter((x) => got.has(x.t.id)).map(({ s, t, i }) => {
-          const e = state[t.id]?.[p.profile_id], m = e?.mark;
+          const e = state[t.id]?.[p.profile_id], m = p.profile_id === 'me' ? st.marks[t.id] : e?.mark;
           const [kind, text, order] = !m || m === 'clear' ? ['none', 'Not done yet', 1] : m === 'retest' ? ['with', 'Retest waiting', 0]
             : m === 'part' && confused(e) ? ['part', 'Confusing', 2] : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
-          const note = m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
-          return { order, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
-              <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b></div>
+          const note = p.profile_id === 'me' ? st.notes[t.id] || '' : m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
+          return { order, id: t.id, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
+              <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b><button type="button" class="ft-unassign" data-h="${esc(p.profile_id)}">Unassign</button></div>
               ${note ? `<p class="ft-said">${said(note)}</p>` : ''}
               <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
         }).sort((a, b) => a.order - b.order);
@@ -213,20 +223,22 @@ window.makeTestViews = (ctx) => {
       });
       if (!people.length) return '<p class="muted">No beta testers yet.</p>';
       const one = people.find((p) => p.id === who);
+      const free = steps.filter(({ s, t }) => !ownerOnly(s, t) && !holderOf(t.id) && placeOf(t.id) === 'todo').length;
       const board = testers.map((p) => {
         const mine = events.filter((x) => x.profile_id === p.profile_id && x.test_id !== 'reward-account' && ['ok', 'part', 'bad'].includes(x.mark) && x.who !== 'Claude');
         return { name: p.username, done: new Set(mine.map((x) => x.test_id)).size, bugs: new Set(mine.filter((x) => x.mark !== 'ok').map((x) => x.test_id)).size };
       }).sort((a, b) => b.done - a.done);
-      if (!one) return `<div class="panel pad ft-board"><b>Tester leaderboard</b><ol>${board.map((b) => `<li><b>${esc(b.name)}</b> <span class="muted">${b.done} steps finished · ${b.bugs} problems found</span></li>`).join('')}</ol></div>` + people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
+      if (!one) return `<p class="muted"><b>${free}</b> ${free === 1 ? 'step is' : 'steps are'} not given to anybody yet. Click a name to see or take back what they have.</p><div class="panel pad ft-board"><b>Tester leaderboard</b><ol>${board.map((b) => `<li><b>${esc(b.name)}</b> <span class="muted">${b.done} steps finished · ${b.bugs} problems found</span></li>`).join('')}</ol></div>` + people.map((p) => `<button type="button" class="ft-person" data-who="${esc(p.id)}"><span>${p.head}</span><span class="muted">${p.sum} ›</span>${p.bar}</button>`).join('');
       return `<button type="button" class="btn sm" data-who="">‹ All testers</button>
         <h2>${one.head} <small class="muted">${one.sum}</small></h2>${one.bar}
-        <p class="muted">Reward account: <b>${one.account ? esc(one.account) : 'not picked yet'}</b></p>
+        ${one.rows.some((r) => !r.works) ? `<button type="button" class="btn sm ft-unassign-left" data-h="${esc(one.id)}">Unassign everything not finished (${one.rows.filter((r) => !r.works).length})</button>` : ''}
+        ${one.id === 'me' ? '' : `<p class="muted">Reward account: <b>${one.account ? esc(one.account) : 'not picked yet'}</b></p>`}
         ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
     };
 
     const refresh = () => {
       if (!tab) tab = sections.some((s) => s.tests.some((t) => isBroken(t.id))) ? 'problems' : 'todo';
-      const count = { todo: 0, problems: 0, done: 0, all: 0, assigned: assigned.filter((x) => x.test_id !== 'reward-account').length };
+      const count = { todo: 0, free: 0, problems: 0, done: 0, all: 0, assigned: assigned.filter((x) => x.test_id !== 'reward-account').length };
       const mine = new Set(picked === 'me' ? Object.keys(st.mine) : assigned.filter((x) => x.profile_id === picked).map((x) => x.test_id));
       sections.forEach((s) => {
         const sec = $(`.ft-sec[data-sec="${CSS.escape(s.id)}"]`, root);
@@ -235,20 +247,25 @@ window.makeTestViews = (ctx) => {
         s.tests.forEach((t) => {
           const li = $(`.ft-test[data-id="${CSS.escape(t.id)}"]`, sec), m = st.marks[t.id], place = placeOf(t.id);
           count.all++; count[place]++; n[place]++;
+          const free = place === 'todo' && !holderOf(t.id) && !ownerOnly(s, t);
+          if (free) count.free++;
           li.dataset.state = m || '';
           const ta = $('textarea', li), sel = $('select', li);
           if (document.activeElement !== ta) ta.value = st.notes[t.id] || '';
           sel.value = st.prio[t.id] || '';
-          $('.ft-who', li).innerHTML = whoHtml(t.id);
+          const h = holderOf(t.id);
+          $('.ft-who', li).innerHTML = (h ? `<div class="ft-ev with">Given to <b>${esc(holderName(h))}</b> <button type="button" class="ft-unassign" data-h="${esc(h)}">Unassign</button></div>` : '') + whoHtml(t.id);
           const [kind, text] = badgeOf(t.id);
           let badge = $('.ft-badge', li);
           if (!badge) { badge = document.createElement('span'); li.prepend(badge); }
           badge.className = 'ft-badge ' + kind;
           badge.textContent = text;
-          li.hidden = tab !== 'all' && place !== tab && !stay.has(t.id);
+          li.hidden = (tab === 'free' ? !free : tab !== 'all' && place !== tab) && !stay.has(t.id);
+          // giving out tests: what somebody else has is out of the way, unless asked for
+          if (picked && !showTaken && takenByOther(t.id) && tab !== 'done' && tab !== 'problems') li.hidden = true;
           if (!li.hidden) shown++;
           const box = $('.ft-assign-one', li);
-          if (box) { box.checked = mine.has(t.id); if (box.checked) a++; }
+          if (box) { box.checked = mine.has(t.id); box.disabled = takenByOther(t.id); if (box.checked) a++; }
         });
         sec.hidden = !shown;
         if (tab === 'problems' && shown) sec.open = true;
@@ -256,12 +273,12 @@ window.makeTestViews = (ctx) => {
           n.done ? `<b class="c-done">${n.done} done</b>` : '', a ? `${a} assigned` : ''].filter(Boolean).join(' · ');
         sec.classList.toggle('all-done', n.done === s.tests.length);
         const box = $('.ft-assign-sec', sec);
-        if (box) { const can = s.tests.filter((t) => !ownerOnly(s, t)).length; box.checked = a > 0 && a === can; box.indeterminate = a > 0 && a < can; }
+        if (box) { const can = s.tests.filter((t) => canGive(s, t)).length; box.disabled = !can; box.checked = a > 0 && a === can; box.indeterminate = a > 0 && a < can; }
       });
       $('.ft-counts', root).innerHTML = `<b>${count.done}</b> done · <b>${count.problems}</b> problems · <b>${count.todo}</b> to do`;
       $('.ft-bar .g', root).style.width = (count.done / count.all * 100) + '%';
       $('.ft-bar .r', root).style.width = (count.problems / count.all * 100) + '%';
-      const NAMES = { todo: 'To do', problems: 'Problems', done: 'Done', all: 'Everything', assigned: 'Assigned' };
+      const NAMES = { free: 'Not given out', todo: 'To do', problems: 'Problems', done: 'Done', all: 'Everything', assigned: 'Assigned' };
       $$('.ft-tabs button', root).forEach((bt) => { bt.classList.toggle('on', bt.dataset.tab === tab); bt.textContent = `${NAMES[bt.dataset.tab]} (${count[bt.dataset.tab]})`; });
       $('.ft-help', root).textContent = count[tab] || tab === 'assigned' ? HELP[tab] : 'Nothing here.';
       const cards = $('.ft-cards', root);
@@ -315,6 +332,15 @@ window.makeTestViews = (ctx) => {
         stay.add(id);
         persist(); refresh(); return;
       }
+      const drop = e.target.closest('.ft-unassign');
+      if (drop) return unassign(drop.dataset.h, [drop.closest('[data-id]').dataset.id]);
+      const rest = e.target.closest('.ft-unassign-left');
+      if (rest) {
+        const h = rest.dataset.h, ids = (h === 'me' ? Object.keys(st.mine) : assigned.filter((x) => x.profile_id === h).map((x) => x.test_id))
+          .filter((id) => (h === 'me' ? st.marks[id] !== 'ok' : state[id]?.[h]?.mark !== 'ok'));
+        if (ids.length && confirm(`Unassign ${ids.length} unfinished step${ids.length === 1 ? '' : 's'} from ${holderName(h)}?`)) unassign(h, ids);
+        return;
+      }
       const back = e.target.closest('.ft-retest');
       if (back) {
         const id = back.closest('[data-id]').dataset.id, p = back.dataset.p || null;
@@ -351,9 +377,10 @@ window.makeTestViews = (ctx) => {
     });
     root.addEventListener('change', (e) => {
       if (e.target.classList.contains('ft-tester')) { picked = e.target.value; draw(); return; }
+      if (e.target.classList.contains('ft-show-taken')) { showTaken = e.target.checked; refresh(); return; }
       const sec = e.target.closest('.ft-sec');
       if (e.target.classList.contains('ft-assign-sec')) {
-        const s = sections.find((x) => x.id === sec.dataset.sec), ids = s.tests.filter((t) => !ownerOnly(s, t)).map((t) => t.id);
+        const s = sections.find((x) => x.id === sec.dataset.sec), ids = s.tests.filter((t) => canGive(s, t)).map((t) => t.id);
         if (picked === 'me') return forMe(ids, e.target.checked);
         return run(() => api.betaAssign(picked, ids, e.target.checked));
       }

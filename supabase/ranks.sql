@@ -67,9 +67,10 @@ create trigger forum_category_added after insert on public.forum_categories
 -- ---------------------------------------------------------------------
 --  WHO MAY DO WHAT
 -- ---------------------------------------------------------------------
-create or replace function public.is_owner() returns boolean
+-- the same function beta-testers.sql makes (never add a second one without arguments: calls become ambiguous)
+create or replace function public.is_owner(uid uuid default auth.uid()) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from profiles where id = auth.uid() and role = 'owner');
+  select exists (select 1 from profiles where id = uid and role = 'owner');
 $$;
 
 -- p_what: see, post, reply or mod. Banned and unfinished accounts can only ever "see".
@@ -234,6 +235,6 @@ end $$;
 grant select on public.forum_ranks, public.profile_ranks, public.forum_board_perms to anon, authenticated;
 grant insert, update, delete on public.forum_ranks, public.profile_ranks, public.forum_board_perms to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
-grant execute on function public.is_owner(), public.forum_can(int, text), public.forum_can_thread(bigint, text),
+grant execute on function public.is_owner(uuid), public.forum_can(int, text), public.forum_can_thread(bigint, text),
   public.forum_can_ban(), public.my_board_perms() to anon, authenticated;
 notify pgrst, 'reload schema';

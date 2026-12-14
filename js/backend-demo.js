@@ -378,7 +378,8 @@ window.makeDemoBackend = () => {
     },
     async betaAssignments() { return beta().assigned; },
     async betaAssign(id, ids, on) {
-      const b = beta(); b.assigned = b.assigned.filter((a) => a.profile_id !== id || !ids.includes(a.test_id));
+      const b = beta();
+      if (on && b.assigned.some((a) => a.profile_id !== id && ids.includes(a.test_id))) throw new Error('Somebody else already has that step. Unassign it first.'); b.assigned = b.assigned.filter((a) => a.profile_id !== id || !ids.includes(a.test_id));
       if (on) ids.forEach((t) => b.assigned.push({ profile_id: id, test_id: t }));
       betaSave(b);
     },

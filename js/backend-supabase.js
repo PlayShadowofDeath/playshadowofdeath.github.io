@@ -227,8 +227,11 @@ window.makeSupabaseBackend = (cfg) => {
     },
     async betaAssignments() { return ok(await sb.from('beta_assignments').select('profile_id,test_id').range(0, 9999)); },
     async betaAssign(profileId, testIds, on) {
-      if (on) ok(await sb.from('beta_assignments').upsert(testIds.map((t) => ({ profile_id: profileId, test_id: t })), { onConflict: 'profile_id,test_id', ignoreDuplicates: true }));
-      else ok(await sb.from('beta_assignments').delete().eq('profile_id', profileId).in('test_id', testIds));
+      if (on) {
+        const res = await sb.from('beta_assignments').upsert(testIds.map((t) => ({ profile_id: profileId, test_id: t })), { onConflict: 'profile_id,test_id', ignoreDuplicates: true });
+        if (res.error?.code === '23505') throw new Error('Somebody else already has that step. Press Refresh, or unassign it first.');
+        ok(res);
+      } else ok(await sb.from('beta_assignments').delete().eq('profile_id', profileId).in('test_id', testIds));
     },
     async betaEvents() { return ok(await sb.from('beta_events').select('*').order('id', { ascending: false }).limit(5000)); },
     async betaAddEvent(row) { ok(await sb.from('beta_events').insert(row)); },
