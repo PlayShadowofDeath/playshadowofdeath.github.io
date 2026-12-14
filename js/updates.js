@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Every boss pet can be got, and new guides</h2>
+  <div class="date">December 14, 2026</div>
+  <section>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Many boss pets could never drop (Nex, Zulrah, Vorkath, Kraken, Hydra, the group bosses and more). They can now.</li>
+      <li><span class="tag new">NEW</span> More Bosses teleports, so every boss with a pet is easy to reach (F1 &gt; Teleports &gt; Bosses).</li>
+      <li><span class="tag new">NEW</span> The Bloodied Dragon can now be fought, and drops its pet.</li>
+      <li><span class="tag new">NEW</span> New Guides on the website: capes and defenders, boxes and key chests, every shop, Slayer and Elite Slayer, every pet, and how to get bonds free.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>New guides</h2>
   <div class="date">December 14, 2026</div>
   <section id="new-guides">

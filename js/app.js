@@ -1469,7 +1469,7 @@
     const pic = (file, title) => `<a href="img/guides/${file}.jpg?t=${fresh}" target="_blank" rel="noopener"><img class="guide-pic" src="img/guides/${file}.jpg?t=${fresh}" alt="${title}" loading="lazy"></a>`;
     const raid = (title, id) => `<div><h3>${title}</h3>${pic(id + '-setup', title + ': inventory, potions and prayers')}${pic(id + '-rooms', title + ': every room and boss')}
       <p><a class="btn" href="img/guides/${id}-guide.pdf?t=${fresh}" target="_blank" rel="noopener">Full written guide (PDF)</a></p></div>`;
-    const parts = [['raids', 'Raids'], ['new-player', 'New player'], ['money', 'Money making'], ['bosses', 'Boss drops']];
+    const parts = [['raids', 'Raids'], ['new-player', 'New player'], ['money', 'Money making'], ['bosses', 'Boss drops'], ['capes', 'Capes'], ['boxes', 'Boxes and keys'], ['shops', 'Shops'], ['slayer', 'Slayer'], ['pets', 'Pets'], ['donations', 'Donations']];
     const section = (id, title, body) => `<div class="panel pad guide-section" id="guides-${id}"><h2>${title}</h2>${body}</div>`;
     view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › New Guides</div>
       <div class="panel pad"><h2>New guides</h2><p class="muted">Tap any picture to see it full size.</p>
@@ -1478,7 +1478,13 @@
         <div class="guide-cols">${raid('Theatre of Blood', 'theatre-of-blood')}${raid('Chambers of Xeric', 'chambers-of-xeric')}</div>`) +
       section('new-player', 'New player', `<div class="guide-cols"><div>${pic('new-player-start', 'Pick a mode, starter kit and first hour')}</div><div>${pic('new-player-home', 'Where everything is at home')}</div></div>`) +
       section('money', 'Money making', `<div class="guide-gear">${pic('money-making', 'Every good way to earn coins')}</div>`) +
-      section('bosses', 'Boss drops', `<div class="guide-cols"><div>${pic('boss-drops-big', 'Big boss drops and chances')}</div><div>${pic('boss-drops-fast', 'Fast boss drops and chances')}${pic('raid-drops', 'Raid chest drops and chances')}</div></div>`);
+      section('bosses', 'Boss drops', `<div class="guide-cols"><div>${pic('boss-drops-big', 'Big boss drops and chances')}</div><div>${pic('boss-drops-fast', 'Fast boss drops and chances')}${pic('raid-drops', 'Raid chest drops and chances')}</div></div>`) +
+      section('capes', 'Capes and defenders', `<div class="guide-gear">${pic('capes-and-defenders', 'How to get them, what to wear and pray')}</div>`) +
+      section('boxes', 'Mystery boxes and key chests', `<div class="guide-cols"><div>${pic('mystery-boxes', 'Mystery boxes and chances')}</div><div>${pic('key-chests', 'Keys and chests')}${pic('slayer-caskets', 'Slayer caskets')}</div></div>`) +
+      section('shops', 'Where to buy', `<div class="guide-cols"><div>${pic('shops-melee', 'Melee shops')}${pic('shops-supplies', 'Supply shops')}${pic('shops-points', 'Points shops')}</div><div>${pic('shops-ranged-and-magic', 'Ranged and magic shops')}${pic('shops-skilling', 'Skilling shops')}${pic('shops-top-gear', 'Top gear shops')}</div></div>`) +
+      section('slayer', 'Slayer', `<div class="guide-cols"><div>${pic('slayer', 'Slayer masters, teleports and duo')}</div><div>${pic('elite-slayer', 'Elite Slayer and Boss Slayer')}</div></div>`) +
+      section('pets', 'Pets', `<div class="guide-gear">${pic('pets', 'Every pet, source and chance')}</div>`) +
+      section('donations', 'Donations and free bonds', `<div class="guide-gear">${pic('donations-and-bonds', 'Bonds, ranks and how to get bonds free')}</div>`);
     view.querySelectorAll('[data-part]').forEach((b) => b.addEventListener('click', () => document.getElementById('guides-' + b.dataset.part).scrollIntoView({ behavior: 'smooth' })));
   };
 

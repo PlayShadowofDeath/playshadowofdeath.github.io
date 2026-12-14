@@ -172,7 +172,7 @@ window.GUIDE_HTML = `
       <li><b>Get a Slayer task</b> from a slayer master at home. Tasks give XP, coins per kill, a big payout at the end and box chances. Use <b>Teleport to task</b> in the Slayer Task window.</li>
       <li><b>Pick a Skilling contract</b> (<code>::contracts</code>) for whatever skill you're training. It pays about 40% more than selling.</li>
       <li><b>Sell spare loot</b> at the Trading Post (Quick Sell) for fast cash, and buy upgrades from the shops (<code>::shops</code>).</li>
-      <li>Once your combat is decent, start <b>bossing</b>: God Wars, Vorkath, Zulrah and the rest, all in the Teleport Manager. Then get a <b>Reaper task</b> from Death.</li>
+      <li>Once your combat is decent, start <b>bossing</b>: God Wars, Vorkath, Zulrah and the rest, all in the Teleport Manager. Then get a <b>Reaper task</b> from Death. Every boss with a pet is in <b>F1 &gt; Teleports &gt; Bosses</b>.</li>
       <li>Team up for <b>raids</b> at the Raid Board for the best loot in the game.</li>
     </ol>
     <div class="good"><b>The goal:</b> the economy is tuned so a dedicated player can afford a full <b>Torva or Primal</b> set in about a week of play.</div>
