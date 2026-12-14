@@ -208,7 +208,7 @@ window.makeTestViews = (ctx) => {
           const [kind, text, order] = !m || m === 'clear' ? ['none', 'Not done yet', 1] : m === 'retest' ? ['with', 'Retest waiting', 0]
             : m === 'part' && confused(e) ? ['part', 'Confusing', 2] : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
           const note = p.profile_id === 'me' ? st.notes[t.id] || '' : m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
-          return { order, id: t.id, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
+          return { order, id: t.id, section: s.title, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
               <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b><button type="button" class="ft-unassign" data-h="${esc(p.profile_id)}">Unassign</button></div>
               ${note ? `<p class="ft-said">${said(note)}</p>` : ''}
               <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
@@ -219,7 +219,13 @@ window.makeTestViews = (ctx) => {
         const account = events.filter((x) => x.profile_id === p.profile_id && x.test_id === 'reward-account').sort((a, b) => b.id - a.id)[0]?.note;
         const last = events.filter((x) => x.profile_id === p.profile_id && x.test_id !== 'reward-account' && ['ok', 'part', 'bad'].includes(x.mark)).sort((a, b) => b.id - a.id)[0];
         const bar = `<span class="ft-bar ft-person-bar"><i class="g" style="width:${works / n * 100}%"></i><i class="r" style="width:${bad / n * 100}%"></i></span>`;
-        return { id: p.profile_id, head, rows, bar, account, sum: `${works} work · ${bad} problems · ${left} to do · ${last ? 'last tested ' + when(last.created_at) : 'not tested yet'}` };
+        // what they finished, by heading; a heading is complete when every step they have in it works
+        const headings = [...new Set(rows.map((r) => r.section))].map((title) => {
+          const all = rows.filter((r) => r.section === title), ok = all.filter((r) => r.works);
+          return { title, ok, total: all.length, complete: ok.length === all.length };
+        }).filter((h) => h.ok.length).sort((a, b) => b.complete - a.complete);
+        const complete = headings.filter((h) => h.complete).length;
+        return { id: p.profile_id, head, rows, headings, bar, account, sum: `${works} work${complete ? ` · ${complete} ${complete === 1 ? 'heading' : 'headings'} complete` : ''} · ${bad} problems · ${left} to do · ${last ? 'last tested ' + when(last.created_at) : 'not tested yet'}` };
       });
       if (!people.length) return '<p class="muted">No beta testers yet.</p>';
       const one = people.find((p) => p.id === who);
@@ -233,7 +239,9 @@ window.makeTestViews = (ctx) => {
         <h2>${one.head} <small class="muted">${one.sum}</small></h2>${one.bar}
         ${one.rows.some((r) => !r.works) ? `<button type="button" class="btn sm ft-unassign-left" data-h="${esc(one.id)}">Unassign everything not finished (${one.rows.filter((r) => !r.works).length})</button>` : ''}
         ${one.id === 'me' ? '' : `<p class="muted">Reward account: <b>${one.account ? esc(one.account) : 'not picked yet'}</b></p>`}
-        ${one.rows.map((r) => r.html).join('') || '<p class="muted">Nothing assigned.</p>'}`;
+        ${one.headings.length ? `<h3>Completed</h3>${one.headings.map((h) => `<details class="panel pad ft-finished"><summary><span class="ft-badge done">${h.complete ? 'Complete' : `${h.ok.length} of ${h.total}`}</span> <b>${esc(h.title)}</b> <span class="muted">${h.ok.length} work</span></summary>${h.ok.map((r) => r.html).join('')}</details>`).join('')}` : ''}
+        ${one.rows.some((r) => !r.works) ? `<h3>Still to do</h3>${one.rows.filter((r) => !r.works).map((r) => r.html).join('')}` : ''}
+        ${one.rows.length ? '' : '<p class="muted">Nothing assigned.</p>'}`;
     };
 
     const refresh = () => {
