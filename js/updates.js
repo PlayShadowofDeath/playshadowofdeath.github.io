@@ -7,6 +7,17 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Theatre of Blood: the full raid</h2>
+  <div class="date">December 13, 2026</div>
+  <section id="tob-full">
+    <h3><span class="icon">&#129656;</span>Five rooms before Verzik</h3>
+    <ul>
+      <li><span class="tag new">NEW</span> The Maiden, Pestilent Bloat, the Nylocas, Sotetseg and Xarpus now stand before Verzik. Each room gives supplies and a small drop.</li>
+      <li><span class="tag new">NEW</span> Choose Full raid or Boss only (straight to Verzik), on Normal or Easy. Verzik's chest is the same either way.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>Scythe of vitur charges</h2>
   <div class="date">December 13, 2026</div>
   <section id="scythe-charges">
