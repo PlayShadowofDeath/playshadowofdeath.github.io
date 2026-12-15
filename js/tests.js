@@ -196,6 +196,27 @@ window.makeTestViews = (ctx) => {
       return cards.sort((a, b) => order[a.kind] - order[b.kind]).map((c) => c.html).join('');
     };
 
+    // "Give to..." on an assigned card: move that step to another tester, or onto your own list
+    const moveHtml = (s, t, from) => {
+      const to = [...(ownerOnly(s, t) ? [] : testers.map((p) => [p.profile_id, p.username])), ['me', 'Me, in game']].filter(([id]) => id !== from);
+      return to.length ? `<select class="ft-move" data-h="${esc(from)}" aria-label="Give this step to someone else"><option value="">Give to…</option>${to.map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}</select>` : '';
+    };
+    const move = async (id, from, to) => {
+      if (from === 'me') { // theirs first, so a failure leaves it with you
+        try { await api.betaAssign(to, [id], true); } catch (e) { toast(errText(e), 'error'); return refresh(); }
+        delete st.mine[id]; persist();
+      } else {
+        try {
+          await api.betaAssign(from, [id], false); // one step, one person: free it first
+          if (to === 'me') { st.mine[id] = true; persist(); } else {
+            try { await api.betaAssign(to, [id], true); } catch (e) { await api.betaAssign(from, [id], true); throw e; }
+          }
+        } catch (e) { toast(errText(e), 'error'); }
+      }
+      await loadBeta(); draw();
+      toast(`Given to ${holderName(to)}`);
+    };
+
     // the Assigned tab: each tester with only the steps they were given, unanswered ones first
     const assignedHtml = () => {
       const steps = [];
@@ -209,7 +230,7 @@ window.makeTestViews = (ctx) => {
             : m === 'part' && confused(e) ? ['part', 'Confusing', 2] : m === 'ok' ? ['done', 'Works', 4] : m === 'fixed' ? ['fixed', 'Fixed: send it back', 3] : m === 'bad' ? ['bad', 'Broken', 2] : ['part', 'Partly', 2];
           const note = p.profile_id === 'me' ? st.notes[t.id] || '' : m && m !== 'ok' && m !== 'clear' ? e.note || lastNote(t.id, p.profile_id) : '';
           return { order, id: t.id, section: s.title, left: order < 2, works: m === 'ok', bad: order === 2 || order === 3, html: `<div class="ft-card ${kind}" data-id="${esc(t.id)}">
-              <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b><button type="button" class="ft-unassign" data-h="${esc(p.profile_id)}">Unassign</button></div>
+              <div class="ft-card-top"><span class="ft-badge ${kind}">${text}</span><b>${esc(s.title)}, step ${i + 1}</b>${moveHtml(s, t, p.profile_id)}<button type="button" class="ft-unassign" data-h="${esc(p.profile_id)}">Unassign</button></div>
               ${note ? `<p class="ft-said">${said(note)}</p>` : ''}
               <details><summary>Show the step</summary><div>${t.do}</div><p class="ft-expect"><b>Should:</b> ${t.should}</p></details></div>` };
         }).sort((a, b) => a.order - b.order);
@@ -384,6 +405,10 @@ window.makeTestViews = (ctx) => {
       }
     });
     root.addEventListener('change', (e) => {
+      if (e.target.classList.contains('ft-move')) {
+        if (e.target.value) { e.target.disabled = true; move(e.target.closest('[data-id]').dataset.id, e.target.dataset.h, e.target.value); }
+        return;
+      }
       if (e.target.classList.contains('ft-tester')) { picked = e.target.value; draw(); return; }
       if (e.target.classList.contains('ft-show-taken')) { showTaken = e.target.checked; refresh(); return; }
       const sec = e.target.closest('.ft-sec');
