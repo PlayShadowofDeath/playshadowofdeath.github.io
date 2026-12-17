@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Drop parties: a real balloon rain</h2>
+  <div class="date">December 16, 2026</div>
+  <section>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> Drop parties work like the Falador ones: balloons keep raining for the whole party (2 to 10 minutes, longer with more loot). Some hold loot, most are empty, and stacks are split across several balloons.</li>
+      <li><span class="tag fixed">FIXED</span> Loot is no longer dumped on the floor. A loot balloon nobody bursts comes down again later; anything still unclaimed 5 minutes after the end goes back in the chest.</li>
+      <li><span class="tag fixed">FIXED</span> Balloons no longer drop outside the Party Room walls.</li>
+      <li><span class="tag new">NEW</span> Lucky bond chest: right-click <b>Check drops</b> to see the chance of each bond.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Day and night menu, darker nights</h2>
   <div class="date">December 16, 2026</div>
   <section>
