@@ -7,6 +7,18 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Neater Help tiles and less glare in HD</h2>
+  <div class="date">December 16, 2026</div>
+  <section>
+    <ul>
+      <li><span class="tag fixed">FIXED</span> Menu Hub tiles: a long line of small text now wraps onto a second line instead of spilling out of the tile.</li>
+      <li><span class="tag fixed">FIXED</span> The Features and Suggest an Idea tiles have pictures now.</li>
+      <li><span class="tag changed">CHANGED</span> HD: less glow on bright floors, and the brightest colours are toned down so white rooms keep their detail.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Every boss pet can be got, and new guides</h2>
   <div class="date">December 14, 2026</div>
   <section>
