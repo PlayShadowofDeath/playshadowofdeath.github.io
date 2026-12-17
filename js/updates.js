@@ -7,6 +7,17 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Day and night menu, darker nights</h2>
+  <div class="date">December 16, 2026</div>
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> HD: right-click the sun/moon button by the minimap to pick <b>Auto, Day or Night</b>.</li>
+      <li><span class="tag changed">CHANGED</span> HD: night is much darker away from the new home areas, so bright rooms no longer look like daytime.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Neater Help tiles and less glare in HD</h2>
   <div class="date">December 16, 2026</div>
   <section>
