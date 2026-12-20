@@ -1367,8 +1367,8 @@
           </article>
           <article class="client-platform client-mac" tabindex="0">
             <h2>Mac</h2>
-            <p><b>NEW build, December 11:</b> new launcher look with the latest updates on the front. Same client as Windows with the HD on/off switch (type <code>::hd</code> in game). On a Mac the full HD effects can't run yet, so it uses the basic graphics. Already have it? No need to download again: your game keeps updating itself.</p>
-            <a class="btn client-download" href="download/Shadow-of-Death-HD-TEST-Mac.tar.gz?v=2026121113" download="Shadow-of-Death-HD-TEST-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 92 MB</span></a>
+            <p>Same game as Windows. The launcher keeps the game up to date by itself every time you press Play. On a Mac the game uses the basic graphics: the HD effects (glow, sky, lighting) are Windows-only for now. Already installed? No need to download again.</p>
+            <a class="btn client-download" href="download/Shadow-of-Death-Mac.tar.gz?v=2026122017" download="Shadow-of-Death-Mac.tar.gz">Download for Mac <span>.tar.gz &middot; about 77 MB</span></a>
           </article>
           <article class="client-platform client-mobile" tabindex="0">
             <h2>Mobile</h2>
