@@ -19,7 +19,7 @@ window.soulGuideHtml = function (fresh) {
       </div></li>
     <li><b class="t">Fill them with souls</b>Carry each fragment and kill the right monsters. The journal shows every count. Lose a fragment or the hilt? Vaelor replaces them.</li>
     <li><b class="t">The ritual</b>With all four full, talk to Vaelor or click the <b>Shadow altar</b> beside him. He runs the ritual.</li>
-    <li><b class="t">Face the Shadow of Vaelor</b>He calls the shadow and it appears next to you, in the open. It cannot kill you: when you are badly hurt it retreats. It speeds up when hurt, and below a fifth of its health it winds up a huge <b>SOUL SLAM</b>. Beat it and take the Shadow's Fragment.</li>
+    <li><b class="t">Face the Shadow of Vaelor</b>He calls the shadow and it appears next to you, in the open. It can kill you, but dying to it is safe: you keep everything and respawn as normal. It swings the Awakened Soulblade, gathers the dark for a huge <b>SOUL SLAM</b> every few attacks, and when hurt uses <b>SOUL DRAIN</b> to heal itself. Beat it and take the Shadow's Fragment.</li>
     <li><b class="t">Choose his fate</b>Free Captain Vaelor, or bind him into the blade. Either way you get the Soulblade, and you can give it a name. Lost it? Vaelor gives it back, and it is never lost when you die.</li>
   </ol>
   <div class="sg-note"><b>Hard mode.</b> After the quest, ask Vaelor to call the shadow on hard. It has far more health and hits much harder. Win once for a glowing <b>aura</b> around your blade and a message to the whole server.</div>
