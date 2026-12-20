@@ -137,6 +137,16 @@
       ],
     },
     {
+      id: 'f-soulblade', title: 'The Soulblade',
+      lead: 'A sword that grows with you, earned through its own quest.',
+      points: [
+        'The quest Soul of the Shadow Knight: find four soul fragments, fill them with kills, then face the Shadow of Vaelor and choose his fate. Talk to Captain Vaelor on the home island (combat level 70).',
+        'The sword grows to soul level 10, heals you on every hit and has a special attack, Soul Rend, from soul level 5.',
+        'At soul levels 3, 6 and 9 you pick a path (Hungry or Furious, Hunter or Giant-slayer, Reaper or Guardian). All three stack.',
+        'At level 10, finish the awakening tasks to make it the Awakened Soulblade. Beat the hard-mode shadow for a glowing aura.',
+      ],
+    },
+    {
       id: 'f-more', title: 'And more',
       lead: 'Things you will notice as you play.',
       cards: [

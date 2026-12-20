@@ -1469,7 +1469,7 @@
     const pic = (file, title) => `<a href="img/guides/${file}.jpg?t=${fresh}" target="_blank" rel="noopener"><img class="guide-pic" src="img/guides/${file}.jpg?t=${fresh}" alt="${title}" loading="lazy"></a>`;
     const raid = (title, id) => `<div><h3>${title}</h3>${pic(id + '-setup', title + ': inventory, potions and prayers')}${pic(id + '-rooms', title + ': every room and boss')}
       <p><a class="btn" href="img/guides/${id}-guide.pdf?t=${fresh}" target="_blank" rel="noopener">Full written guide (PDF)</a></p></div>`;
-    const parts = [['raids', 'Raids'], ['new-player', 'New player'], ['money', 'Money making'], ['bosses', 'Boss drops'], ['capes', 'Capes'], ['boxes', 'Boxes and keys'], ['shops', 'Shops'], ['slayer', 'Slayer'], ['pets', 'Pets'], ['donations', 'Donations']];
+    const parts = [['raids', 'Raids'], ['new-player', 'New player'], ['money', 'Money making'], ['bosses', 'Boss drops'], ['capes', 'Capes'], ['boxes', 'Boxes and keys'], ['shops', 'Shops'], ['slayer', 'Slayer'], ['pets', 'Pets'], ['donations', 'Donations'], ['soulblade', 'Soulblade']];
     const section = (id, title, body) => `<div class="panel pad guide-section" id="guides-${id}"><h2>${title}</h2>${body}</div>`;
     view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › New Guides</div>
       <div class="panel pad"><h2>New guides</h2><p class="muted">Tap any picture to see it full size.</p>
@@ -1484,7 +1484,25 @@
       section('shops', 'Where to buy', `<div class="guide-cols"><div>${pic('shops-melee', 'Melee shops')}${pic('shops-supplies', 'Supply shops')}${pic('shops-points', 'Points shops')}</div><div>${pic('shops-ranged-and-magic', 'Ranged and magic shops')}${pic('shops-skilling', 'Skilling shops')}${pic('shops-top-gear', 'Top gear shops')}</div></div>`) +
       section('slayer', 'Slayer', `<div class="guide-cols"><div>${pic('slayer', 'Slayer masters, teleports and duo')}</div><div>${pic('elite-slayer', 'Elite Slayer and Boss Slayer')}</div></div>`) +
       section('pets', 'Pets', `<div class="guide-gear">${pic('pets', 'Every pet, source and chance')}</div>`) +
-      section('donations', 'Donations and free bonds', `<div class="guide-gear">${pic('donations-and-bonds', 'Bonds, ranks and how to get bonds free')}</div>`);
+      section('donations', 'Donations and free bonds', `<div class="guide-gear">${pic('donations-and-bonds', 'Bonds, ranks and how to get bonds free')}</div>`) +
+      section('soulblade', 'The Soulblade: quest and sword', `<p class="muted">Built, not tested in the game yet.</p>    <div class="soul-part"><h3>The Soulblade quest, start to finish</h3><p><b>Soul of the Shadow Knight</b> gives you the Soulblade. You need combat level 70. Talk to <b>Captain Vaelor</b> in the chapel on the home island (the quest is also in the Quests tab, with a teleport). He gives you a <b>Cracked Hilt</b> and a <b>Soul Journal</b>. Read the journal any time and a pop-up tells you your next step.</p>
+      <p><b>1. Find four fragments.</b> <b>Rage</b>: kill any demon. <b>Sorrow</b>: mine the Weeping stone by Vaelor (30 Mining). <b>Hunger</b>: kill any monster of combat level 20 or more. <b>Silence</b>: use the Silent stone by Vaelor. Each find gives a line of memory from a fallen Shadow Knight.</p>
+      <p><b>2. Fill them with souls.</b> Carry each fragment and kill: 40 demons (Rage), 40 undead (Sorrow), 60 monsters of combat 20+ (Hunger), 25 dragons (Silence). The journal shows each count.</p>
+      <p><b>3. The ritual.</b> With all four full, talk to Vaelor (or click the Shadow altar next to him) and he runs the ritual.</p>
+      <p><b>4. The Shadow of Vaelor.</b> Ask Vaelor to call the shadow. It appears next to you in the open and fights only you. It cannot kill you: when you are badly hurt, or it is low, it retreats. It speeds up when hurt, and below a fifth of its health it winds up a big <b>SOUL SLAM</b>. Beat it to win the Shadow's Fragment.</p>
+      <p><b>5. The ending.</b> Take the fragment to Vaelor and choose: <b>free him</b> or <b>bind him into the blade</b>. You get the Soulblade, 3 Quest Points, 50,000 coins and 2 Squeal of Fortune spins, and you can name your blade. Lost the sword? Ask Vaelor for it back. It is never lost on death.</p>
+      <p><b>Hard mode.</b> After the quest, ask Vaelor to <b>call the shadow (hard mode)</b>. It is much tougher. The first win gives your sword a glowing <b>aura</b> and a world message. <i>Built, not tested in the game yet.</i></p></div>
+    <div class="soul-part"><h3>How the Soulblade works</h3><p>The sword grows from <b>soul level 1 to 10</b>. Every kill with it feeds it (the monster's health divided by 10 in soul XP, at most 10,000 a kill). The totals for levels 2 to 10 are 5,000, 20,000, 50,000, 100,000, 180,000, 300,000, 500,000, 800,000 and 1,200,000. Right-click it and click <b>Check soul</b> to see its level, name, paths, heal and awakening progress. The green bar on screen shows its progress while you hold it.</p>
+      <p><b>Stats.</b> Level 1 is 69 slash, 50 crush, +70 strength. Level 10 is 215 slash, 110 crush, +211 strength, about a fifth above the best raid weapon. It grows evenly between.</p>
+      <p><b>Healing.</b> Every melee hit heals you a share of the damage: 2% at level 1 up to 10% at level 10.</p>
+      <p><b>Special attack, Soul Rend</b> (soul level 5). Costs 50% special energy. A strong swing, up to 1.5 times your top hit, that heals you for half of what it deals.</p>
+      <p><b>Awakening</b> (soul level 10). Kill 5 bosses (2,300+ health), 3 mega bosses (10,000+ health) and finish 1 raid with the sword, all after level 10. Then carry it in your backpack, talk to Vaelor and click <b>Awaken my blade</b>. It becomes the <b>Awakened Soulblade</b> with +10% attack and strength, and the server announces it. <i>Built, not tested in the game yet.</i></p></div>
+    <div class="soul-part"><h3>Soulblade paths: every choice</h3><p>At soul levels 3, 6 and 9 the sword opens a new <b>path</b>. Right-click it, click <b>Paths</b>, <b>Choose my next path</b>. You keep the earlier ones: <b>all three stack</b>. Each choice gives something and costs something.</p>
+      <p><b>Choice 1 (level 3).</b> <b>Hungry</b>: 25% more soul XP, but strength bonus 10% lower. <b>Furious</b>: strength bonus 10% higher, but 25% less soul XP.</p>
+      <p><b>Choice 2 (level 6).</b> <b>Hunter</b>: 15% more damage on your Slayer task, 10% less on bosses. <b>Giant-slayer</b>: 15% more damage on bosses (2,300+ health), 10% less on normal monsters.</p>
+      <p><b>Choice 3 (level 9).</b> <b>Reaper</b>: heal 3% more of every hit, but you take 10% more damage. <b>Guardian</b>: you take 5% less damage, but deal 10% less damage.</p>
+      <p>Total bonus damage never goes over +40%. To change your mind, click <b>Paths</b> then <b>Forget my paths</b> for 5,000,000 coins. <i>Built, not tested in the game yet.</i></p></div>
+`);
     view.querySelectorAll('[data-part]').forEach((b) => b.addEventListener('click', () => document.getElementById('guides-' + b.dataset.part).scrollIntoView({ behavior: 'smooth' })));
   };
 

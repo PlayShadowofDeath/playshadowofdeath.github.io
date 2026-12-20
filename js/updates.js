@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>The Soulblade: quest, paths and awakening</h2>
+  <div class="date">December 20, 2026</div>
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> A new quest, <b>Soul of the Shadow Knight</b>, gives you the Soulblade. Talk to Captain Vaelor on the home island (combat level 70). Find four soul fragments, fill them with kills, then face the Shadow of Vaelor and choose his fate. A Soul Journal shows your next step.</li>
+      <li><span class="tag new">NEW</span> The sword grows to soul level 10 and heals you on every hit. At levels 3, 6 and 9 you pick <b>paths</b> (Hungry or Furious, Hunter or Giant-slayer, Reaper or Guardian) and they all stack.</li>
+      <li><span class="tag new">NEW</span> <b>Soul Rend</b>, a special attack from soul level 5, and an <b>awakening</b> at level 10 with +10% attack and strength.</li>
+      <li><span class="tag new">NEW</span> Beat the Shadow of Vaelor on hard mode for a glowing aura on your blade.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Drop parties: a real balloon rain</h2>
   <div class="date">December 16, 2026</div>
   <section>
