@@ -12,6 +12,8 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag changed">CHANGED</span> <b>The on-screen boxes hide while your bank is open</b> (quest and Soulblade tracker, snow imp tracker, timers) and come back where they were when you close it.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Squeal of Fortune spin count</b>: with more than 31 daily spins saved up, the window didn't count them, so the number seemed stuck. It now shows your real total.</li>
       <li><span class="tag new">NEW</span> <b>Quest Shop</b> (::shops, Supplies tab): doogle leaves, raw sardines and empty buckets for Gertrude's Cat.</li>
       <li><span class="tag fixed">FIXED</span> <b>Dairy cows can be milked by anyone</b> with an empty bucket, not only during Cook's Assistant, so Gertrude's Cat can be finished.</li>
     </ul>
