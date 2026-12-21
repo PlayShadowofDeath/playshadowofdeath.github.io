@@ -245,7 +245,7 @@ window.GUIDE_HTML = `
     <div class="card"><h3>Trading Post <span class="how">booth at home</span></h3>
       <p>Player-owned shops: browse everyone's shops, search by item or player, run your own shop, see market history, and <b>Quick Sell</b> anything instantly.</p></div>
     <div class="card"><h3>Quests <span class="how">::quests / Quests tab</span></h3>
-      <p>Tabs: All, To do, Started, Done, Other. Colours: <span style="color:#ff6b6b">red</span> = not started, <span style="color:#ffd84d">yellow</span> = started, <span style="color:var(--green)">green</span> = done. Click one for <b>View quest</b> (where it starts, what you need, the reward) or <b>Teleport to start</b>.</p></div>
+      <p>Quests are listed down the left: ones you are doing first, finished ones last. Click one to see <b>your next step</b>, the items you still need, and the reward, then press <b>Teleport to next step</b>.</p></div>
     <div class="card"><h3>Drop tables <span class="how">::drops name</span></h3>
       <p>E.g. <code>::drops general graardor</code>, <code>::drops tob</code>, <code>::drops cox</code>. Shows every drop with its chance ("1/300"), sorted Common to Super Rare. Hover for the exact %. Drops can change over time, and this window always shows the current ones.</p></div>
     <div class="card"><h3>Tool Belt <span class="how">::toolbelt</span></h3>

@@ -16,6 +16,8 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> The sword grows to soul level 10 and heals you on every hit. At levels 3, 6 and 9 you pick <b>paths</b> (Hungry or Furious, Hunter or Giant-slayer, Reaper or Guardian) and they all stack.</li>
       <li><span class="tag new">NEW</span> <b>Soul Rend</b>, a special attack from soul level 5, and an <b>awakening</b> at level 10 with +10% attack and strength.</li>
       <li><span class="tag new">NEW</span> Beat the Shadow of Vaelor on hard mode for a glowing aura on your blade.</li>
+      <li><span class="tag new">NEW</span> A <b>Quest Journal</b> (F1 then Quests): it shows your next step for each quest and teleports you there.</li>
+      <li><span class="tag fixed">FIXED</span> Several old quests that could not be finished now can be, including Cook's Assistant, Imp Catcher, Lost City and Restless Ghost.</li>
     </ul>
   </section>
 </div>
