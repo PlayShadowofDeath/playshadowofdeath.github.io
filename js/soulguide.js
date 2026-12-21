@@ -48,6 +48,15 @@ window.soulGuideHtml = function (fresh) {
   </div>
   <p class="muted">Changed your mind? Click <b>Paths</b>, then <b>Forget my paths</b>, for 5,000,000 coins.</p>
 
+  <h3 class="sg-h">Where to find the monsters</h3>
+  <p>Open <b>F1 &gt; Teleports</b>. Every place below is a teleport. A monster can count for more than one fragment (a dragon is also a monster of combat 20+).</p>
+  <table class="sg-table"><tr><th>Fragment</th><th>What counts</th><th>Teleport to</th></tr>
+  <tr><td><b>Rage</b> (40)</td><td>Any monster with &ldquo;demon&rdquo; in its name</td><td>Bosses tab: Tormented Demons, Dark Demon, Demonic Gorillas. Monsters tab &gt; Slayer: Taverley Slayer Dungeon, Brimhaven Dungeon</td></tr>
+  <tr><td><b>Sorrow</b> (40)</td><td>Skeletons, zombies, ghosts, banshees, shades, wraiths, revenants</td><td>Monsters tab &gt; Slayer: Edgeville Dungeon (easiest), Slayer Tower (stronger players)</td></tr>
+  <tr><td><b>Hunger</b> (60)</td><td>Any monster of combat level 20 or more</td><td>Monsters tab &gt; Training: Yaks, Experiments, Goraks. Rock Crabs and the Bandit Camp are too weak</td></tr>
+  <tr><td><b>Silence</b> (25)</td><td>Any monster with &ldquo;dragon&rdquo; in its name, baby dragons too</td><td>Monsters tab &gt; Dragons: Green (baby dragons, the gentlest start), Blue, Black, Red, Metal, Frost, Adamant and Rune</td></tr></table>
+  <p class="muted">Written from the teleport menus, not tested in the game yet.</p>
+
   <h3 class="sg-h">The awakening</h3>
   <p>At soul level 10, the sword can awaken. After reaching level 10 you must, with the sword in hand:</p>
   <table class="sg-table"><tr><th>Task</th><th>Amount</th></tr><tr><td>Kill bosses (2,300+ health)</td><td>5</td></tr><tr><td>Kill mega bosses (10,000+ health)</td><td>3</td></tr><tr><td>Finish a raid</td><td>1</td></tr></table>
