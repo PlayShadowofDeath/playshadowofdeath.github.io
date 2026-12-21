@@ -7,6 +7,18 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Quest Shop and Gertrude's Cat</h2>
+  <div class="date">December 21, 2026</div>
+  <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Quest Shop</b> (::shops, Supplies tab): doogle leaves, raw sardines and empty buckets for Gertrude's Cat.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Dairy cows can be milked by anyone</b> with an empty bucket, not only during Cook's Assistant, so Gertrude's Cat can be finished.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>The Soulblade: quest, paths and awakening</h2>
   <div class="date">December 20, 2026</div>
   <!-- launcher: A quest, a sword that grows with you and a captain who never wanted to leave. -->
