@@ -17,6 +17,8 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> <b>Soul Rend</b>, a special attack from soul level 5, and an <b>awakening</b> at level 10 with +10% attack and strength.</li>
       <li><span class="tag new">NEW</span> Beat the Shadow of Vaelor on hard mode for a glowing aura on your blade.</li>
       <li><span class="tag new">NEW</span> A <b>Quest Journal</b> (F1 then Quests): it shows your next step for each quest and teleports you there.</li>
+      <li><span class="tag new">NEW</span> <b>Track any quest</b> from the journal: a box on screen keeps your next step in view.</li>
+      <li><span class="tag fixed">FIXED</span> Quests now give the rewards they list, and show which step you are on. Finishing Threat of Kharzard adds 100,000 coins to every Crystal Chest.</li>
       <li><span class="tag fixed">FIXED</span> Several old quests that could not be finished now can be, including Cook's Assistant, Imp Catcher, Lost City and Restless Ghost.</li>
     </ul>
   </section>
