@@ -22,6 +22,7 @@ window.UPDATES_HTML = `
       <li><span class="tag new">NEW</span> <b>Gertrude's Cat gives you a kitten</b>. Grow it, catch 10 hell-rats, and it becomes a hell cat.</li>
       <li><span class="tag changed">CHANGED</span> <b>What's New has a cleaner layout</b>: pick an update on the left and read it on the right.</li>
       <li><span class="tag new">NEW</span> <b>See your cat grow</b>: the box on screen shows the percent grown and minutes left. Hungry cats no longer run away.</li>
+      <li><span class="tag changed">CHANGED</span> <b>A new Teleport panel</b>: search, more favourites, recent places and a Pets tab that takes you to each pet's boss.</li>
       <li><span class="tag fixed">FIXED</span> Several old quests that could not be finished now can be, including Cook's Assistant, Imp Catcher, Lost City and Restless Ghost.</li>
     </ul>
   </section>
