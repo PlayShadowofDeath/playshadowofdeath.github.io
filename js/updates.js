@@ -9,6 +9,7 @@ window.UPDATES_HTML = `
 <div class="update">
   <h2>The Soulblade: quest, paths and awakening</h2>
   <div class="date">December 20, 2026</div>
+  <!-- launcher: A quest, a sword that grows with you and a captain who never wanted to leave. -->
   <section>
     <ul>
       <li><span class="tag new">NEW</span> A new quest, <b>Soul of the Shadow Knight</b>, gives you the Soulblade. Talk to Captain Vaelor on the home island (combat level 70). Find four soul fragments, fill them with kills, then face the Shadow of Vaelor and choose his fate. A Soul Journal shows your next step.</li>
