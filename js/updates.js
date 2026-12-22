@@ -12,6 +12,8 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag new">NEW</span> <b>Quest cape</b>: finish every working quest, then buy the cape and hood in the Quest Shop (::shops, Supplies). If a new quest is added it goes back to your bag or bank until you finish that one.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Ernest the Chicken</b> now gives its reward: 1 quest point, 10,000,000 coins and 2 Squeal of Fortune spins. A second player can also finish it now.</li>
       <li><span class="tag new">NEW</span> <b>Gertrude's Cat</b>: once the quest is done, its page in the Quest Journal shows how to turn your cat into a Hell Cat.</li>
       <li><span class="tag fixed">FIXED</span> <b>Gertrude's Cat</b>: a grown cat can chase hell-rats again (right-click > Interact-with > Chase-vermin), so you can get the hell cat.</li>
       <li><span class="tag fixed">FIXED</span> <b>Dwarf Cannon</b>: talking to Nulodion now gives you the mould and notes instead of opening a shop, so the quest can be finished. Right-click and Trade for the shop.</li>
