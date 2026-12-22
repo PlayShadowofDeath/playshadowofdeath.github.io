@@ -7,6 +7,30 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Easier-to-read hub windows</h2>
+  <div class="date">December 21, 2026</div>
+  <!-- launcher: The hub windows are easier to read. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Last teleport</b>: Menu Hub > Teleports > Last Teleport takes you back to where you last teleported.</li>
+      <li><span class="tag fixed">FIXED</span> The <b>Pick your Slayer task</b> window now matches the other hub windows, with the Blood skin on or off.</li>
+      <li><span class="tag new">NEW</span> The <b>quest box</b> has a new look: a slim red border with the Blood skin, your hub colour with a soft glow without it, a progress bar for quest steps, tick boxes for the items you carry, and small buttons to shrink or hide it.</li>
+      <li><span class="tag fixed">FIXED</span> Item pictures no longer cover the names on short Menu Hub tiles.</li>
+      <li><span class="tag fixed">FIXED</span> Slanted doors and gates open again, including the Wizards' Tower ground floor door during Imp Catcher.</li>
+      <li><span class="tag new">NEW</span> <b>Hide everything</b>: Menu Hub > Settings > Display clears our buttons, boxes and hotbars; press Show to bring them back.</li>
+      <li><span class="tag fixed">FIXED</span> The Home boxes (Double XP, World boss) no longer have text under the edge.</li>
+      <li><span class="tag new">NEW</span> <b>Full screen</b> (PC): Menu Hub > Settings > Display. Covers the whole screen, taskbar included, without changing your resolution.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Teleport Manager</b>: the grey buttons now match the red buttons on the other hub windows.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Features, New Player Guide and Money Guide</b> now look like the Quest Journal: a list on the left and a page on the right.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Login Streak</b> is now a 30-day calendar with one big Claim button.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Slayer Task and Reaper Task</b>: the text sits neatly inside the boxes and is easier to read.</li>
+      <li><span class="tag fixed">FIXED</span> Hub windows always have a <b>&lt; Hub</b> button, including the Money Guide.</li>
+      <li><span class="tag new">NEW</span> The Money Guide now lists the <b>AFK tree</b>.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Quest Shop and Gertrude's Cat</h2>
   <div class="date">December 21, 2026</div>
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
