@@ -12,6 +12,10 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Gertrude's Cat</b>: a grown cat can chase hell-rats again (right-click > Interact-with > Chase-vermin), so you can get the hell cat.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Dwarf Cannon</b>: talking to Nulodion now gives you the mould and notes instead of opening a shop, so the quest can be finished. Right-click and Trade for the shop.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Dwarf Cannon</b>: you now need to finish the Dwarf Cannon quest before you can buy cannon parts or set a cannon up.</li>
+      <li><span class="tag fixed">FIXED</span> <b>What's New</b>: the scrollbar beside the update you are reading now moves as you scroll, and you can click it to jump.</li>
       <li><span class="tag fixed">FIXED</span> <b>Ernest the Chicken</b>: a lost fish food, poison, small key or rubber tube can be got again, so the quest can't get stuck.</li>
       <li><span class="tag fixed">FIXED</span> <b>Restless Ghost</b>: the quest tracker now sends you to the right place for the skull (the skull rock in Lumbridge Swamp), and getting a new amulet from Father Urhney no longer undoes your progress.</li>
       <li><span class="tag changed">CHANGED</span> <b>The on-screen boxes hide while your bank is open</b> (area name, quest and Soulblade tracker, snow imp tracker, timers) and come back where they were when you close it.</li>
