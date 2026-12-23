@@ -36,6 +36,7 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag changed">CHANGED</span> <b>TokHaar-Kal Exchange</b>: the choices now say melee, magic and ranged.</li>
       <li><span class="tag changed">CHANGED</span> <b>Settings</b>: switch rows in the Blood style instead of tiles. The category buttons are the same.</li>
       <li><span class="tag new">NEW</span> <b>Order your teleport favourites</b>: on the Favourites tab, press Change order, click places in the order you want, then Done.</li>
       <li><span class="tag fixed">FIXED</span> <b>Settings tiles and What&#39;s New</b>: the Settings pages use the same textured tiles as Home with the Blood skin, and What&#39;s New no longer lags.</li>
