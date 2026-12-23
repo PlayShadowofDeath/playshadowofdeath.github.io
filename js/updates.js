@@ -36,7 +36,7 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
-      <li><span class="tag new">NEW</span> <b>Order your teleport favourites</b>: on the Favourites tab, press Top, Up or Down. The first ones show in the row at the top.</li>
+      <li><span class="tag new">NEW</span> <b>Order your teleport favourites</b>: on the Favourites tab, press Change order, click places in the order you want, then Done.</li>
       <li><span class="tag fixed">FIXED</span> <b>Settings tiles and What&#39;s New</b>: the Settings pages use the same textured tiles as Home with the Blood skin, and What&#39;s New no longer lags.</li>
       <li><span class="tag fixed">FIXED</span> <b>Boxes give working items</b>: crystals, the Smouldering stone, Kraken tentacle and Dragon hunter crossbow from boxes and caskets are now the real ones. Cerberus and Kraken collection logs count boss drops.</li>
       <li><span class="tag changed">CHANGED</span> <b>Keys and boxes have real prices</b>: crystal and muddy keys, key halves, mystery boxes, the toxic bow kit and the rainbow dye were worth only a few coins.</li>
