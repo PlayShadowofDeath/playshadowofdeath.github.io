@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Wave counter for the Fight Caves and Kiln</h2>
+  <div class="date">December 23, 2026</div>
+  <!-- launcher: Wave counter and countdown in the Fight Caves and Kiln. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> A box at the top of the screen shows <b>which wave you are on</b> and how many monsters are left, in the Fight Caves and Fight Kiln.</li>
+      <li><span class="tag changed">CHANGED</span> The Fight Caves give you a <b>5 second countdown</b> before each wave.</li>
+      <li><span class="tag new">COMING SOON</span> <b>The Inferno</b>: new waves, TzKal-Zuk and the Infernal cape, in testing now.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Easier-to-read hub windows</h2>
   <div class="date">December 21, 2026</div>
   <!-- launcher: The hub windows are easier to read. -->
