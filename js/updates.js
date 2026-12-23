@@ -36,6 +36,7 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag changed">CHANGED</span> <b>Death Shop food</b>: sharks now cost 2,000 and dark crabs 2,500, so they can no longer be bought and sold back for a profit.</li>
       <li><span class="tag fixed">FIXED</span> <b>Light mystic set</b>: it now gives the robe top instead of a second robe bottom.</li>
       <li><span class="tag fixed">FIXED</span> <b>All other armour and set boxes</b> (32 of them, from Bronze to Third-age) were priced at 60 to 150 coins. Each is now worth the same as the pieces inside.</li>
       <li><span class="tag fixed">FIXED</span> <b>Barrows set boxes</b> were priced at 60 coins. Each is now worth the same as its four pieces together (12,800,000 to 16,000,000).</li>
