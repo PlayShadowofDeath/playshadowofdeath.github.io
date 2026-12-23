@@ -36,6 +36,8 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Light mystic set</b>: it now gives the robe top instead of a second robe bottom.</li>
+      <li><span class="tag fixed">FIXED</span> <b>All other armour and set boxes</b> (32 of them, from Bronze to Third-age) were priced at 60 to 150 coins. Each is now worth the same as the pieces inside.</li>
       <li><span class="tag fixed">FIXED</span> <b>Barrows set boxes</b> were priced at 60 coins. Each is now worth the same as its four pieces together (12,800,000 to 16,000,000).</li>
       <li><span class="tag new">NEW</span> <b>Quest cape</b>: finish every working quest, then buy the cape and hood in the Quest Shop (::shops, Supplies). If a new quest is added it goes back to your bag or bank until you finish that one.</li>
       <li><span class="tag fixed">FIXED</span> <b>Ernest the Chicken</b> now gives its reward: 1 quest point, 10,000,000 coins and 2 Squeal of Fortune spins. A second player can also finish it now.</li>
