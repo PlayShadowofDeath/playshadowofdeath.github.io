@@ -36,6 +36,7 @@ window.UPDATES_HTML = `
   <!-- launcher: A shop for quest supplies, and the cows give milk again. -->
   <section>
     <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Boxes give working items</b>: crystals, the Smouldering stone, Kraken tentacle and Dragon hunter crossbow from boxes and caskets are now the real ones. Cerberus and Kraken collection logs count boss drops.</li>
       <li><span class="tag changed">CHANGED</span> <b>Keys and boxes have real prices</b>: crystal and muddy keys, key halves, mystery boxes, the toxic bow kit and the rainbow dye were worth only a few coins.</li>
       <li><span class="tag fixed">FIXED</span> <b>High Alch amount</b>: the item info message now shows what High Alchemy really pays.</li>
       <li><span class="tag changed">CHANGED</span> <b>Death Shop food</b>: sharks now cost 2,000 and dark crabs 2,500, so they can no longer be bought and sold back for a profit.</li>
