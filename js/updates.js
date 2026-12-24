@@ -12,6 +12,9 @@ window.UPDATES_HTML = `
   <!-- launcher: Wave counter and countdown in the Fight Caves and Kiln. -->
   <section>
     <ul>
+      <li><span class="tag fixed">FIXED</span> <b>Snow imp hunt</b>: all 10 imps are now on the home island, so everyone can finish it. Catches you already have still count.</li>
+      <li><span class="tag new">NEW</span> A snow imp you have caught <b>disappears for you</b>, so any imp you see is one you still need.</li>
+      <li><span class="tag changed">CHANGED</span> Santa gives a <b>hint about one imp every 12 hours</b>.</li>
       <li><span class="tag new">NEW</span> A box at the top of the screen shows <b>which wave you are on</b> and how many monsters are left, in the Fight Caves and Fight Kiln.</li>
       <li><span class="tag changed">CHANGED</span> The Fight Caves give you a <b>5 second countdown</b> before each wave.</li>
       <li><span class="tag new">COMING SOON</span> <b>The Inferno</b>: new waves, TzKal-Zuk and the Infernal cape, in testing now.</li>
