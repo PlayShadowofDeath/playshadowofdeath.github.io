@@ -25,6 +25,16 @@
       images: [['hub-home.png', 'The Menu Hub home page'], ['hub-teleports.png', 'The Teleports page of the Menu Hub']],
     },
     {
+      id: 'f-styles', title: 'Three looks for the whole screen',
+      lead: 'Crimson Gold is the normal look: dark crimson with gold edges on everything, from the map to the bank.',
+      points: [
+        'The hub, map, inventory, chat, hotbars, bank, shops, trading and pop-ups all match.',
+        'Prefer something else? Pick <b>Classic</b> or <b>Blood Art</b> in Menu Hub &rsaquo; Settings &rsaquo; UI. One click changes everything.',
+        'Switch single parts off if you only want some of it, and Shift + drag the map, chat and inventory where you like them.',
+      ],
+      images: [['style-crimson.jpg', 'Crimson Gold on the whole screen'], ['style-crimson-hub.jpg', 'The Menu Hub in Crimson Gold']],
+    },
+    {
       id: 'f-shop', title: 'Shop from anywhere',
       lead: 'The Hub\'s shop button lets you open the shops without walking to them. Buy supplies in the middle of a task, a boss trip or a skilling session.',
       points: [
