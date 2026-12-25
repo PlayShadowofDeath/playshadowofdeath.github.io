@@ -19,7 +19,7 @@
         'Home, Teleports, Tasks, Shops &amp; Money, My Account, Donator, Fun &amp; Events, Help and Settings, all in one place.',
         'A search box finds any tile, teleport, setting or command by name.',
         'Recent and favourite tiles for the things you use most. Right-click a tile to pin it.',
-        'Pick your own hub colour, or switch on the red Blood skin.',
+        'Pick your own hub colour, or pick a whole style: Classic, Blood Art or Crimson Gold.',
         'Turn the round buttons and on-screen boxes you want on or off in Settings &rsaquo; Widgets, and Shift + drag them anywhere on screen.',
       ],
       images: [['hub-home.png', 'The Menu Hub home page'], ['hub-teleports.png', 'The Teleports page of the Menu Hub']],

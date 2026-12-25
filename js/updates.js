@@ -7,6 +7,23 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Crimson Gold: a new look for everything</h2>
+  <div class="date">December 25, 2026</div>
+  <!-- launcher: New look: Crimson Gold. Pick it in Menu Hub, Settings, UI. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Crimson Gold</b>: a new look for the whole screen, in dark crimson with gold edges and new lettering. It covers the Menu Hub and every window opened from it, the map, health and prayer strip, inventory and tabs, chat, hotbars, bank, shops, talk boxes, pop-ups and right-click menus.</li>
+      <li><span class="tag new">NEW</span> <b>Pick a style</b> in Menu Hub &gt; Settings &gt; <b>UI</b>: <b>Classic</b>, <b>Blood Art</b> or <b>Crimson Gold</b>. One click changes everything together, and each part (hub, minimap, chat, inventory, hotbars, name box) can still be switched off by itself.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Crimson Gold is now the normal look for everyone.</b> Your game switches to it once after this update. Want the old look? Pick <b>Classic</b> or <b>Blood Art</b> and it stays.</li>
+      <li><span class="tag new">NEW</span> <b>Name box</b> (Crimson Gold): your name, level, health and prayer points at the top left.</li>
+      <li><span class="tag changed">CHANGED</span> Crimson Gold <b>bank</b>: every item has its own square, and the tabs, buttons and frame match.</li>
+      <li><span class="tag changed">CHANGED</span> Crimson Gold <b>Grand Exchange</b>, player trading, equipment bonuses, price checker, items kept on death, bank PIN and quest finished windows use the new panels and buttons.</li>
+      <li><span class="tag changed">CHANGED</span> The <b>&lt; Hub</b> button now has a real drawn arrow.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Wave counter for the Fight Caves and Kiln</h2>
   <div class="date">December 23, 2026</div>
   <!-- launcher: Wave counter and countdown in the Fight Caves and Kiln. -->
