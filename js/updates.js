@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Painted Menu Hub and tidier screen</h2>
+  <div class="date">December 26, 2026</div>
+  <!-- launcher: The Menu Hub has painted pictures on every page. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>The Menu Hub has painted pictures on every page.</b> Teleports, Tasks, Shops &amp; Money, My Account, Donator, Fun &amp; Events and Help now show a painting for each button, on bigger cards that are easier to read. Every button still does the same thing. (Crimson Gold style.)</li>
+      <li><span class="tag fixed">FIXED</span> The chat, map and inventory now sit right against the edges of the window and line up with each other. Shift + drag still moves them, and they snap to an edge when dropped close to it.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Bank:</b> the first row of every tab after the first was a little too far left and got cut off. It now lines up, and the tab names show whole.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Smoother HD sky</h2>
   <div class="date">December 26, 2026</div>
   <!-- launcher: HD graphics run much smoother: the sky is all new. -->
