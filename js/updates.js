@@ -7,6 +7,19 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Smoother HD sky</h2>
+  <div class="date">December 26, 2026</div>
+  <!-- launcher: HD graphics run much smoother: the sky is all new. -->
+  <section>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> <b>HD graphics run a lot smoother.</b> The day and night sky is now drawn by your graphics card. On our test PC the game went from about 15 frames a second to about 45. Turn HD on or off with <code>::hd</code>, then close and reopen the game.</li>
+      <li><span class="tag fixed">FIXED</span> The HD sky no longer slides around or looks painted over the land when you turn the camera.</li>
+      <li><span class="tag fixed">FIXED</span> Some areas had a pale glow along the horizon on HD nights. They now fade into a dark night haze.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Crimson Gold: a new look for everything</h2>
   <div class="date">December 25, 2026</div>
   <!-- launcher: New look: Crimson Gold. Pick it in Menu Hub, Settings, UI. -->
