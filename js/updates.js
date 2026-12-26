@@ -15,6 +15,7 @@ window.UPDATES_HTML = `
       <li><span class="tag changed">CHANGED</span> <b>HD graphics run a lot smoother.</b> The day and night sky is now drawn by your graphics card. On our test PC the game went from about 15 frames a second to about 45. Turn HD on or off with <code>::hd</code>, then close and reopen the game.</li>
       <li><span class="tag fixed">FIXED</span> The HD sky no longer slides around or looks painted over the land when you turn the camera.</li>
       <li><span class="tag fixed">FIXED</span> Some areas had a pale glow along the horizon on HD nights. They now fade into a dark night haze.</li>
+      <li><span class="tag fixed">FIXED</span> <b>HD torches no longer wash things out.</b> The crystal chest at the old home glowed solid white; now you can see its crystal panels, lock and shining edges. White stone tables and walls near torches keep their detail too, day and night.</li>
     </ul>
   </section>
 </div>
