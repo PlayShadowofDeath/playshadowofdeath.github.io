@@ -7,6 +7,20 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>New look for the Inbox</h2>
+  <div class="date">December 27, 2026</div>
+  <!-- launcher: A new look for the Inbox, with a picture for every message. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>The Inbox has a new look.</b> Every message is now a card with its own painting, a clear title and the time it came in. World bosses such as the Pumpkin brute, Amethyst dragon and Enraged Olm have their own pictures. (Crimson Gold style.)</li>
+      <li><span class="tag new">NEW</span> <b>See at a glance what was fixed.</b> Bug reports and ideas show their status next to the number, like a green Fixed or Added. New messages have a gold bar and the word NEW.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Long messages are never cut off.</b> The card grows to fit. A gold arrow means you can click a message, and messages you can answer say Reply.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Clear all is on its own under the filters.</b> It still asks before it deletes anything.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>New login screen and lobby</h2>
   <div class="date">December 27, 2026</div>
   <!-- launcher: A new login screen and lobby, with Discord and Website buttons. -->
