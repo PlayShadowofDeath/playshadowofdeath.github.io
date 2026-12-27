@@ -713,6 +713,7 @@ $LINE
       <tr><th>Command</th><th>What it does</th></tr>
       <tr><td><code>::home</code></td><td>Teleport home</td></tr>
       <tr><td><code>::hd</code></td><td>Turn HD graphics on or off (takes effect when you close and reopen the game). HD gives a day/night sky, sun, clouds and richer colours</td></tr>
+      <tr><td><b>Beta HD</b></td><td>The brand-new graphics, as a test (Windows PCs). Press F1, then Settings &gt; Display &gt; Beta HD, and reopen the game. The first time it downloads about 100 MB. F9 switches to the old HD look and back, Shift + F9 is a lighter setting for slower PCs. Turn it off in the same place</td></tr>
       <tr><td><code>::daycycle 10</code> / <code>::daycycle off</code></td><td>HD only: pick Day or Night yourself with <code>::day</code> / <code>::night</code> (or the Time button on the Options tab); <code>::daycycle auto</code> goes back to the shared automatic clock</td></tr>
       <tr><td><code>::welcome</code></td><td>Welcome window (same as the M button)</td></tr>
       <tr><td><code>::pickmode</code></td><td>Opens the game mode picker again (only before you've picked, or if your mode was removed)</td></tr>

@@ -7,6 +7,22 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>Beta HD: brand-new graphics</h2>
+  <div class="date">December 26, 2026</div>
+  <!-- launcher: Try the brand-new graphics: Settings, Display, Beta HD. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Beta HD: brand-new graphics.</b> New light and shadows, water, grass, beaches, trees, stone and buildings, with new models for many things in the world. It is a test, so it is <b>off until you turn it on</b>. Windows PCs only.</li>
+      <li><span class="tag new">NEW</span> <b>Turn it on:</b> press F1, then <b>Settings</b> &gt; <b>Display</b> &gt; <b>Beta HD</b>. Close the game and open it again. The first time it downloads about 100 MB. You don't need to install anything.</li>
+      <li><span class="tag new">NEW</span> <b>F9</b> switches between the new graphics and the old HD look while you play. <b>Shift + F9</b> turns a lighter setting for slower PCs on or off.</li>
+      <li><span class="tag new">NEW</span> Turn Beta HD off in the same place and reopen the game to get your old graphics back. If it can't start on your PC, it turns itself off and the normal game opens.</li>
+      <li><span class="tag new">NEW</span> Seeing something odd? Press the <b>!</b> button and send a report. Tell us which graphics card you have if you know it.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Picking flax, wheat, potatoes, cabbages and onions</b> with full bags now tells you your bags are full.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Painted Menu Hub and tidier screen</h2>
   <div class="date">December 26, 2026</div>
   <!-- launcher: The Menu Hub has painted pictures on every page. -->

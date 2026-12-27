@@ -35,6 +35,16 @@
       images: [['style-crimson.jpg', 'Crimson Gold on the whole screen'], ['style-crimson-hub.jpg', 'The Menu Hub in Crimson Gold']],
     },
     {
+      id: 'f-betahd', title: 'Beta HD: brand-new graphics',
+      lead: 'New light, shadows, water, grass, trees and buildings for the whole world. It is a test, so it is off until you turn it on. Windows PCs only.',
+      points: [
+        'Turn it on in Menu Hub &rsaquo; Settings &rsaquo; Display &rsaquo; <b>Beta HD</b>, then close and reopen the game. The first time it downloads about 100 MB.',
+        'Press <b>F9</b> to switch between the new graphics and the old HD look while you play.',
+        'Slower PC? <b>Shift + F9</b> turns on a lighter setting.',
+      ],
+      images: [['beta-hd-varrock.jpg', 'Varrock square in Beta HD'], ['beta-hd-beach.jpg', 'Catherby beach in Beta HD']],
+    },
+    {
       id: 'f-shop', title: 'Shop from anywhere',
       lead: 'The Hub\'s shop button lets you open the shops without walking to them. Buy supplies in the middle of a task, a boss trip or a skilling session.',
       points: [
