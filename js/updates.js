@@ -7,16 +7,31 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>New login screen and lobby</h2>
+  <div class="date">December 27, 2026</div>
+  <!-- launcher: A new login screen and lobby, with Discord and Website buttons. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>New login screen and lobby.</b> A painted scene with the hooded knight and the red moon, a new logo, and clearer boxes, cards and pictures.</li>
+      <li><span class="tag new">NEW</span> <b>Discord and Website buttons</b> on the login screen and in the lobby.</li>
+      <li><span class="tag new">NEW</span> <b>Back to login from the lobby</b> with the button or the Esc key.</li>
+      <li><span class="tag changed">CHANGED</span> Saved accounts show a picture and the first letter of the name. Click one to log in, as before.</li>
+      <li><span class="tag new">NEW</span> <b>New teleport ball at home</b> in Beta HD: a round, polished stone with sharp glowing cracks.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>Beta HD: brand-new graphics</h2>
   <div class="date">December 26, 2026</div>
   <!-- launcher: Try the brand-new graphics: Settings, Display, Beta HD. -->
   <section>
     <ul>
       <li><span class="tag new">NEW</span> <b>Beta HD: brand-new graphics.</b> New light and shadows, water, grass, beaches, trees, stone and buildings, with new models for many things in the world. It is a test, so it is <b>off until you turn it on</b>. Windows PCs only.</li>
-      <li><span class="tag new">NEW</span> <b>Turn it on:</b> press F1, then <b>Settings</b> &gt; <b>Display</b> &gt; <b>Beta HD</b>. Close the game and open it again. The first time it downloads about 100 MB. You don't need to install anything.</li>
-      <li><span class="tag new">NEW</span> <b>F9</b> switches between the new graphics and the old HD look while you play. <b>Shift + F9</b> turns a lighter setting for slower PCs on or off.</li>
+      <li><span class="tag new">NEW</span> <b>Turn it on in Settings, Display.</b> Press F1, then Settings &gt; Display &gt; Beta HD. Close the game and open it again. The first time it downloads about 100 MB. You don't need to install anything.</li>
+      <li><span class="tag new">NEW</span> <b>F9 switches</b> between the new graphics and the old HD look while you play. <b>Shift + F9</b> turns a lighter setting for slower PCs on or off.</li>
       <li><span class="tag new">NEW</span> Turn Beta HD off in the same place and reopen the game to get your old graphics back. If it can't start on your PC, it turns itself off and the normal game opens.</li>
-      <li><span class="tag new">NEW</span> Seeing something odd? Press the <b>!</b> button and send a report. Tell us which graphics card you have if you know it.</li>
+      <li><span class="tag new">NEW</span> Seeing something odd? Press the ! button and send a report. Tell us which graphics card you have if you know it.</li>
       <li><span class="tag fixed">FIXED</span> <b>Picking flax, wheat, potatoes, cabbages and onions</b> with full bags now tells you your bags are full.</li>
     </ul>
   </section>
