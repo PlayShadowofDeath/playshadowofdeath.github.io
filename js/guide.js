@@ -82,11 +82,11 @@ window.GUIDE_HTML = `
         <li>It can't contain <b>mod</b>, <b>admin</b> or <b>owner</b> (so nobody can fake a staff name)</li>
       </ul>
     </div>
-    <p><b>Saved accounts:</b> after your first successful login, a card with your name shows under the login box. Next time just click the card to log in. The small X forgets it. Up to 4 accounts can be saved.</p>
+    <p><b>Saved accounts:</b> after your first successful login, a card with your name shows under the login box. Next time just click the card to log in. The small X forgets it. Up to 4 accounts can be saved. The Discord and Website buttons are at the top left.</p>
   </div>
   <div class="card">
     <h3>The Lobby &amp; Welcome window</h3>
-    <p>After logging in you see the <b>Lobby</b>. It shows your character, players online, any double XP or drops running, the latest news and the latest big drop. Click <b>Click here to play</b> (or press <kbd>Enter</kbd>).</p>
+    <p>After logging in you see the <b>Lobby</b>. It shows your character, players online, any double XP or drops running, the latest news and the latest big drop. Click <b>Enter world</b> (or press <kbd>Enter</kbd>).</p>
     <p>In game, the <b>Welcome window</b> pops up. It lists everything worth doing right now (double XP, events, daily tasks, slayer, Reaper task, contracts), and each row opens its window. Reopen it any time with the round <span class="btn-ico">M</span> button, <code>::welcome</code> or the Menu Hub's <b>Help &gt; New Player Guide</b> tile.</p>
     <h3>Join the Discord</h3>
     <p>News, patch notes, events, help and the community are on our Discord: <a href="https://discord.gg/NMSgZaPEKT">discord.gg/NMSgZaPEKT</a> (also the <b>Discord</b> button at the top of the website, <code>::discord</code> in game, or the Menu Hub's <b>Help &gt; Discord</b> tile).</p>
