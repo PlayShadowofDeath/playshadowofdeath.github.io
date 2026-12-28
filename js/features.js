@@ -40,6 +40,7 @@
       points: [
         'Turn it on in Menu Hub &rsaquo; Settings &rsaquo; Display &rsaquo; <b>Beta HD</b>, then close and reopen the game. The first time it downloads about 100 MB.',
         'Press <b>F9</b> to switch between the new graphics and the old HD look while you play.',
+        'At home the minimap is a real picture of the island from above.',
         'Slower PC? <b>Shift + F9</b> turns on a lighter setting.',
       ],
       images: [['beta-hd-varrock.jpg', 'Varrock square in Beta HD'], ['beta-hd-beach.jpg', 'Catherby beach in Beta HD']],
@@ -173,6 +174,8 @@
         ['Change My Look', 'Change your hair, skin, clothes and colours any time, free, with the full character editor.'],
         ['Mystery boxes', 'Boxes with their own opening effects when you open them.'],
         ['Ore Box and Metal Bank', 'Store ores and wood, and bank metals, without filling your bag.'],
+        ['Elite Slayer', 'From 99 Slayer: its own window with your Elite task, level 99 to 120, unlocks and points.'],
+        ['Upgrade workbench', 'Turn strong items into stronger ones. A guide shows what each upgrade needs and where to get it.'],
         ['Duo Slayer', 'Take a Slayer task with a partner and keep your own tasks.'],
         ['Custom items and models', 'Items, NPCs and objects with their own looks, made for this server.'],
         ['Your Player Info', 'Your levels, streaks, money pouch and play time in one tab.'],

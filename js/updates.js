@@ -7,6 +7,25 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>New minimap, task windows and Elite Slayer</h2>
+  <div class="date">December 27, 2026</div>
+  <!-- launcher: A new minimap, painted task windows and an Elite Slayer window. -->
+  <section>
+    <ul>
+      <li><span class="tag new">NEW</span> <b>Elite Slayer has its own window.</b> Open it from the Menu Hub or type <code>::eliteslayer</code>. See your Elite task, your level from 99 to 120, what you unlock next and your points, with a button for everything the Elite Slayer Master does.</li>
+      <li><span class="tag changed">CHANGED</span> <b>Normal and Elite tasks are kept apart.</b> Slayer Task shows normal tasks and Elite Slayer shows Elite ones. You can still have one task at a time.</li>
+      <li><span class="tag changed">CHANGED</span> <b>New look for Login Streak, Slayer Task, Reaper Task and the Quest Journal.</b> Painted banners, reward pictures, progress bars and a picture for every quest. (Crimson Gold style.)</li>
+      <li><span class="tag new">NEW</span> <b>Upgrade workbench guide.</b> Type <code>::upgrades</code>, or click Where to get on the workbench. It shows what each upgrade needs, how many you have and where to get the rest.</li>
+      <li><span class="tag new">NEW</span> <b>The minimap has a new look.</b> New gold and red buttons, and a bright line under Run or Prayer when it is switched on. The time button shows a sun by day and a moon by night. (Crimson Gold style.)</li>
+      <li><span class="tag new">NEW</span> <b>A real picture of home on the minimap.</b> In Beta HD the minimap at Shadow Home shows the island itself from above.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Beta HD on AMD and Intel graphics cards.</b> The game kept showing the old graphics on them.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Clicking the inventory, chat or minimap frame</b> no longer walks you or clicks what is behind it.</li>
+      <li><span class="tag fixed">FIXED</span> <b>Your pet can be clicked again</b> when another player nearby has the same one, and Pick-up works.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="update">
   <h2>New look for the Inbox</h2>
   <div class="date">December 27, 2026</div>
   <!-- launcher: A new look for the Inbox, with a picture for every message. -->
