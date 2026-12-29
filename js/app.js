@@ -1493,7 +1493,7 @@
     setTitle('Vote');
     view.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › Vote</div>
       <div class="panel pad vote-page"><h1>What should we build next?</h1>
-        <p class="muted">One vote each. You can change it any time. Votes on the Discord post count too.</p>
+        <p class="muted">One vote each. You can change it any time, or click <b>Your vote</b> to take it back. Votes on the Discord post count too.</p>
         <div id="vote-root"><p class="muted">Loading...</p></div></div>`;
     const box = $('#vote-root');
     const draw = async () => {
@@ -1508,7 +1508,13 @@
       const v = e.target.closest('[data-vote]'), c = e.target.closest('[data-close]');
       if (!v && !c) return;
       if (!S.me) return go('#/login');
-      try { if (v) await api.castVote(Number(v.dataset.vote)); else await api.closeIdea(Number(c.dataset.close)); await draw(); }
+      if (c && !confirm('Remove "' + c.closest('.vote-row').querySelector('b').textContent + '" for everyone? This hides the whole idea, not just your vote.')) return;
+      try {
+        if (c) await api.closeIdea(Number(c.dataset.close));
+        else if (v.textContent === 'Your vote') await api.removeVote(); // clicking your own vote takes it back
+        else await api.castVote(Number(v.dataset.vote));
+        await draw();
+      }
       catch (err) { toast('Could not save that. Try again.', 'error'); }
     });
     box.addEventListener('submit', async (e) => {

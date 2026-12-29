@@ -189,6 +189,9 @@ window.makeSupabaseBackend = (cfg) => {
     async castVote(option) {
       return ok(await sb.from('poll_votes').upsert({ profile_id: uid(), option_id: option }));
     },
+    async removeVote() {
+      return ok(await sb.from('poll_votes').delete().eq('profile_id', uid()));
+    },
     async addIdea(title) {
       return ok(await sb.from('poll_options').insert({ title }));
     },
