@@ -7,6 +7,17 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>A new Profile page</h2>
+  <div class="date">January 2, 2027</div>
+  <!-- launcher: A new Profile page, with portraits and backgrounds you pick yourself. -->
+  <section>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> <b>Your Profile has a new look.</b> A banner with your portrait, your levels and play time, your progress, top boss kills and best drop. Open the Menu Hub, then My Account, then Profile. (Crimson Gold style.) Restart your game to get it.</li>
+      <li><span class="tag new">NEW</span> <b>Customize your profile.</b> Pick from four new portraits and four backgrounds, and other players see your choice when they view your profile. The portrait is also the picture by your name.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>A new Shops menu</h2>
   <div class="date">January 2, 2027</div>
   <!-- launcher: A new Shops menu with a painting for every shop. -->
