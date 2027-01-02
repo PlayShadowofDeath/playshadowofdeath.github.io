@@ -7,6 +7,16 @@
 // =====================================================================
 window.UPDATES_HTML = `
 <div class="update">
+  <h2>A new Shops menu</h2>
+  <div class="date">January 2, 2027</div>
+  <!-- launcher: A new Shops menu with a painting for every shop. -->
+  <section>
+    <ul>
+      <li><span class="tag changed">CHANGED</span> <b>Every shop now has its own painting.</b> Open the Menu Hub, then Shops &amp; Money, then Shops, or type <code>::shops</code>. The tabs now run along the top. Same shops, same prices. (Crimson Gold style.) Restart your game to get it.</li>
+    </ul>
+  </section>
+</div>
+<div class="update">
   <h2>New minimap, task windows and Elite Slayer</h2>
   <div class="date">December 27, 2026</div>
   <!-- launcher: A new minimap, painted task windows and an Elite Slayer window. -->

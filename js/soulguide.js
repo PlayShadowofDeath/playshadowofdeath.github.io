@@ -4,7 +4,7 @@ window.soulGuideHtml = function (fresh) {
   return `
   <div class="sg-hero">${img('shadow-knight', 'The Shadow Knight')}
     <div class="sg-cap"><h3>Soul of the Shadow Knight</h3><p>A quest, a sword that grows with you, and a captain who never wanted to leave.</p></div></div>
-  <div class="sg-chips"><span class="sg-chip">Needs <b>combat level 70</b></span><span class="sg-chip">Takes about <b>30 to 45 minutes</b></span><span class="sg-chip">Reward: <b>Soulblade</b>, 3 Quest Points, 50,000 coins, 2 spins</span><span class="sg-chip">Start: <b>Captain Vaelor</b>, home island</span></div>
+  <div class="sg-chips"><span class="sg-chip">Needs <b>combat level 70</b></span><span class="sg-chip">Takes about <b>30 to 45 minutes</b></span><span class="sg-chip">Reward: <b>Soulblade</b>, 3 Quest Points, 50,000,000 coins, 2 spins</span><span class="sg-chip">Start: <b>Captain Vaelor</b>, home island</span></div>
   <p class="muted">The quest and the sword are built but not tested in the game yet. Numbers may change.</p>
 
   <h3 class="sg-h">The quest, step by step</h3>
